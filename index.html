@@ -1,0 +1,3160 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>美国利率和多资产周度看板</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-soft: #f8fafd;
+      --border: #d9e2f0;
+      --brand: #244f8f;
+      --brand-2: #3568b0;
+      --brand-light: #e8f0fa;
+      --brand-hover: #dce8f7;
+      --text: #162033;
+      --muted: #5a6b82;
+      --up-cn: #cf2a2a;
+      --down-cn: #14804a;
+      --warn-bg: #fff7ed;
+      --warn-border: #fed7aa;
+      --warn-text: #9a3412;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 22px 18px 48px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    /* Top App Header */
+    .topbar {
+      background: linear-gradient(120deg, #1f457e, #2f62ab);
+      color: #fff;
+      border-radius: 14px;
+      padding: 18px 22px;
+      box-shadow: 0 8px 24px rgba(24, 52, 94, 0.14);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+    .topbar-title h1 {
+      margin: 0;
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+    }
+    .topbar-title .sub {
+      margin-top: 4px;
+      font-size: 12.5px;
+      color: rgba(255,255,255,0.84);
+    }
+    .topbar-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    select.week-select {
+      appearance: none;
+      background: rgba(255,255,255,0.16);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.38);
+      border-radius: 7px;
+      padding: 6px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    select.week-select option { color: #162033; background: #fff; }
+    .btn {
+      border: 1px solid rgba(255,255,255,0.36);
+      background: rgba(255,255,255,0.14);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 6px 11px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .btn:hover { background: rgba(255,255,255,0.26); }
+    .btn-light {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--brand);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn-light:hover { background: var(--brand-light); border-color: #b7cbe6; }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 10px;
+      position: sticky;
+      top: 10px;
+      z-index: 20;
+      box-shadow: 0 4px 14px rgba(24, 52, 94, 0.05);
+    }
+    .tab-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .tab-btn:hover { background: var(--brand-light); color: var(--brand); }
+    .tab-btn.active {
+      background: var(--brand);
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(36, 79, 143, 0.25);
+    }
+
+    /* Executive Summary Categorized Card */
+    .exec-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--brand);
+      border-radius: 12px;
+      padding: 14px 18px 16px;
+      box-shadow: 0 4px 14px rgba(24, 52, 94, 0.045);
+    }
+    .exec-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #e6edf7;
+    }
+    .exec-header .exec-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--brand);
+    }
+    .exec-header .exec-date {
+      font-size: 12px;
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+    }
+    .exec-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .exec-item {
+      background: var(--surface-soft);
+      border: 1px solid #e3ebf6;
+      border-radius: 9px;
+      padding: 9px 12px;
+      font-size: 13.2px;
+      line-height: 1.6;
+      color: var(--text);
+    }
+    .exec-item .cat-pill {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1.5px 7px;
+      border-radius: 4px;
+      margin-right: 7px;
+      vertical-align: 1px;
+    }
+    .cat-theme { background: #dbeafe; color: #1e40af; }
+    .cat-rates { background: #e0f2fe; color: #0369a1; }
+    .cat-risk  { background: #fee2e2; color: #991b1b; }
+    .cat-views { background: #ede9fe; color: #5b21b6; }
+    @media (max-width: 720px) {
+      .exec-grid { grid-template-columns: 1fr; }
+    }
+
+    /* KPI Row */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 13px 15px;
+    }
+    .kpi .label { font-size: 12px; color: var(--muted); }
+    .kpi .val {
+      font-size: 21px;
+      font-weight: 700;
+      margin-top: 4px;
+      font-variant-numeric: tabular-nums;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+    }
+    .kpi .sub { font-size: 12px; margin-top: 3px; color: var(--muted); }
+
+    /* Module Card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 22px 20px;
+      box-shadow: 0 4px 16px rgba(24, 52, 94, 0.045);
+    }
+    .card.hidden { display: none; }
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--brand);
+      margin-bottom: 14px;
+    }
+    .card-title-group {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .card-title-group h2 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--brand);
+    }
+    .card-title-group .en {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .card-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    /* Overview Table */
+    table.overview-table {
+      width: 100%;
+      border-collapse: collapse;
+      border-bottom: 2px solid var(--brand);
+      font-size: 14px;
+    }
+    table.overview-table thead th {
+      color: var(--brand);
+      font-weight: 700;
+      padding: 10px 12px;
+      border-bottom: 1.5px solid var(--brand);
+      text-align: right;
+    }
+    table.overview-table thead th:first-child { text-align: left; }
+    table.overview-table tbody tr.data-row:nth-child(odd) { background: var(--brand-light); }
+    table.overview-table tbody tr.data-row:hover { background: var(--brand-hover); }
+    table.overview-table tbody td {
+      padding: 9px 12px;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+    }
+    table.overview-table tbody td:first-child {
+      text-align: left;
+      color: var(--brand);
+      font-weight: 700;
+      font-family: inherit;
+    }
+    tr.divider td {
+      background: #f1f5fb;
+      color: var(--muted);
+      font-family: inherit !important;
+      font-size: 12px;
+      font-weight: 600;
+      text-align: left !important;
+      padding: 6px 12px;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* Module Weekly Metrics Strip */
+    .metrics-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .metric-pill {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 10px 13px;
+    }
+    .metric-pill .m-name {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .metric-pill .m-main {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-top: 4px;
+      gap: 8px;
+    }
+    .metric-pill .m-close {
+      font-size: 18px;
+      font-weight: 700;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+      color: var(--text);
+    }
+    .metric-pill .m-wow {
+      font-size: 13.5px;
+      font-weight: 700;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+    }
+    .metric-pill .m-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 3px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+    }
+
+    /* 5-Year Historical Percentile Bar */
+    .pct-wrap {
+      margin-top: 7px;
+      padding-top: 6px;
+      border-top: 1px dashed #dde6f3;
+    }
+    .pct-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 4px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+    }
+    .pct-badge {
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 11px;
+    }
+    .pct-low  { background: #dcfce7; color: #166534; }
+    .pct-mid  { background: #dbeafe; color: #1e40af; }
+    .pct-high { background: #fee2e2; color: #991b1b; }
+    .pct-track {
+      position: relative;
+      height: 6px;
+      border-radius: 4px;
+      background: #e2e9f4;
+      overflow: visible;
+    }
+    .pct-fill {
+      height: 100%;
+      border-radius: 4px;
+    }
+    .pct-dot {
+      position: absolute;
+      top: 50%;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #fff;
+      border: 2.5px solid var(--brand);
+      transform: translate(-50%, -50%);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+    }
+    .rates-pct-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      background: #f0f5fc;
+      border: 1px solid #c9dbf2;
+      border-radius: 9px;
+      padding: 10px 14px;
+      margin: -4px 0 14px;
+    }
+    .rates-pct-item .rp-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--brand);
+    }
+    .rates-pct-item .rp-val {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+      color: var(--text);
+    }
+    @media (max-width: 720px) {
+      .rates-pct-strip { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    /* FedWatch Callout */
+    .fedwatch-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      background: #f0f5fc;
+      border: 1px solid #c9dbf2;
+      border-radius: 9px;
+      padding: 10px 14px;
+      margin: -4px 0 14px;
+      font-size: 12.5px;
+    }
+    .fedwatch-bar .fw-label { color: var(--muted); font-size: 11.5px; }
+    .fedwatch-bar .fw-val { color: var(--brand); font-weight: 700; margin-top: 2px; font-size: 13px; line-height: 1.4; }
+    .fedwatch-bar .fw-note { grid-column: 1 / -1; font-size: 11px; color: var(--muted); border-top: 1px dashed #c9dbf2; padding-top: 6px; margin-top: 2px; }
+
+    /* Forward Valuation Bar (Equities) */
+    .valuation-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      background: #f5f3ff;
+      border: 1px solid #ddd6fe;
+      border-radius: 9px;
+      padding: 10px 14px;
+      margin: -4px 0 14px;
+      font-size: 12.5px;
+    }
+    .valuation-bar .val-k { color: #5b21b6; font-size: 11.5px; font-weight: 600; }
+    .valuation-bar .val-v {
+      color: #1e1b4b;
+      font-weight: 700;
+      margin-top: 3px;
+      font-size: 16px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+    }
+    .valuation-bar .val-sub { color: #5a6b82; font-size: 11.5px; margin-top: 2px; line-height: 1.45; }
+    @media (max-width: 720px) {
+      .valuation-bar { grid-template-columns: 1fr; }
+    }
+
+    /* YTD Chart Container */
+    .chart-box {
+      position: relative;
+      background: #fcfdff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px 10px;
+      margin-bottom: 16px;
+    }
+    .chart-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .chart-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .chart-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .legend-item { display: inline-flex; align-items: center; gap: 5px; }
+    .legend-dot { width: 10px; height: 3px; border-radius: 2px; display: inline-block; }
+    .chart-canvas-wrap {
+      position: relative;
+      width: 100%;
+      height: 230px;
+    }
+    canvas.ytd-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: crosshair;
+    }
+    .chart-tooltip {
+      position: absolute;
+      pointer-events: none;
+      background: rgba(22, 32, 51, 0.92);
+      color: #fff;
+      font-size: 11.5px;
+      line-height: 1.5;
+      padding: 7px 10px;
+      border-radius: 7px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      display: none;
+      z-index: 10;
+      white-space: nowrap;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+    }
+
+    /* Multi-Year Draggable Range Slider Below Charts */
+    .range-bar {
+      margin-top: 10px;
+      padding-top: 9px;
+      border-top: 1px dashed #dde6f3;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .range-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .range-presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .range-pill {
+      border: 1px solid #cfdbe9;
+      background: #fff;
+      color: var(--muted);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: all 0.14s;
+    }
+    .range-pill:hover { background: var(--brand-light); color: var(--brand); border-color: #9fbce0; }
+    .range-pill.active { background: var(--brand); color: #fff; border-color: var(--brand); }
+    .range-dates {
+      font-size: 11.5px;
+      color: var(--brand);
+      font-weight: 600;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+    }
+    .dual-slider {
+      position: relative;
+      height: 22px;
+      display: flex;
+      align-items: center;
+    }
+    .dual-track {
+      position: absolute;
+      left: 0; right: 0;
+      height: 5px;
+      border-radius: 4px;
+      background: #e2e9f4;
+    }
+    .dual-fill {
+      position: absolute;
+      height: 5px;
+      border-radius: 4px;
+      background: var(--brand-2);
+    }
+    .dual-slider input[type="range"] {
+      position: absolute;
+      left: 0; top: 0;
+      width: 100%;
+      height: 22px;
+      margin: 0;
+      background: none;
+      pointer-events: none;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    .dual-slider input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      pointer-events: auto;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: #fff;
+      border: 2.5px solid var(--brand);
+      box-shadow: 0 1px 4px rgba(24,52,94,0.28);
+      cursor: grab;
+    }
+    .dual-slider input[type="range"]::-webkit-slider-thumb:active {
+      cursor: grabbing;
+      background: var(--brand);
+    }
+
+    /* Attribution Commentary */
+    .analysis-box {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .headline-bar {
+      background: var(--brand-light);
+      color: var(--brand);
+      font-weight: 700;
+      font-size: 14px;
+      padding: 9px 13px;
+      border-radius: 8px;
+      line-height: 1.5;
+    }
+    .drivers-list {
+      margin: 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 13.8px;
+      line-height: 1.65;
+      color: var(--text);
+    }
+    .drivers-list li strong { color: #0f294d; }
+    .watch-box {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      border-radius: 8px;
+      padding: 9px 13px;
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--warn-text);
+    }
+    .watch-box strong { color: #7c2d12; }
+
+    /* Fed Speak Tracker Table & NFCI Sub-section inside Fed Watch */
+    .sub-block {
+      margin-top: 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .sub-block-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--brand);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 4px;
+    }
+    table.fedspeak-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.8px;
+      border-top: 1.5px solid var(--brand);
+      border-bottom: 1.5px solid var(--brand);
+    }
+    table.fedspeak-table thead th {
+      text-align: left;
+      color: var(--brand);
+      font-weight: 700;
+      padding: 8px 10px;
+      background: #f1f5fb;
+      border-bottom: 1px solid var(--border);
+    }
+    table.fedspeak-table tbody tr:nth-child(even) { background: #fafcff; }
+    table.fedspeak-table tbody td {
+      padding: 8px 10px;
+      border-bottom: 1px solid #edf2f8;
+      vertical-align: top;
+      line-height: 1.55;
+    }
+    .stance-hawk { background: #fee2e2; color: #991b1b; }
+    .stance-neutral { background: #e0f2fe; color: #075985; }
+    .stance-dove { background: #dcfce7; color: #166534; }
+    .voter-tag {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #475569;
+      background: #e2e8f0;
+      padding: 1px 5px;
+      border-radius: 3px;
+      margin-left: 4px;
+    }
+    .nfci-card {
+      background: #f8fafd;
+      border: 1px solid #d9e2f0;
+      border-radius: 9px;
+      padding: 11px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .nfci-stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      font-size: 12.5px;
+    }
+    .nfci-stats-row .ns-k { color: var(--brand); font-size: 11.5px; font-weight: 700; }
+    .nfci-stats-row .ns-v {
+      color: #162033;
+      font-weight: 700;
+      font-size: 15.5px;
+      margin-top: 2px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+    }
+    .nfci-note {
+      font-size: 13px;
+      line-height: 1.68;
+      color: #1e293b;
+      border-top: 1px dashed #d5e0ef;
+      padding-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .nfci-note-line { padding-left: 2px; }
+    .nfci-subs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      border-top: 1px dashed #d5e0ef;
+      padding-top: 8px;
+    }
+    .nfci-sub-pill {
+      background: #ffffff;
+      border: 1px solid #dce5f2;
+      border-radius: 7px;
+      padding: 7px 10px;
+      font-size: 12px;
+    }
+    .nfci-sub-pill .nsp-k { color: var(--brand); font-weight: 700; font-size: 11.5px; }
+    .nfci-sub-pill .nsp-v {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-top: 3px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+      font-weight: 700;
+      font-size: 13.5px;
+      color: #162033;
+    }
+    .nfci-sub-pill .nsp-d { font-size: 11px; color: var(--muted); margin-top: 2px; line-height: 1.4; }
+    @media (max-width: 720px) {
+      .nfci-stats-row, .nfci-subs-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Institutional Bull / Bear Views */
+    .views-block {
+      margin-top: 2px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .views-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--brand);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .views-split-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      align-items: start;
+    }
+    .views-col {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: #fcfdff;
+      border: 1px solid #e3ebf6;
+      border-radius: 10px;
+      padding: 10px;
+    }
+    .views-col-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 6px;
+    }
+    .views-col-head.bull { background: #dcfce7; color: #166534; }
+    .views-col-head.bear { background: #fee2e2; color: #991b1b; }
+    .views-summary-strip {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+      margin: 6px 0 10px;
+    }
+    .vs-pill {
+      background: #f8fafd;
+      border: 1px solid #d9e2f0;
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 12px;
+    }
+    .vs-pill .vs-k { font-weight: 700; color: var(--brand); font-size: 11.5px; }
+    .vs-pill .vs-v { margin-top: 3px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; font-weight: 700; }
+    @media (max-width: 820px) {
+      .views-split-grid { grid-template-columns: 1fr; }
+      .views-summary-strip { grid-template-columns: repeat(2, 1fr); }
+    }
+    .view-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 11px 15px;
+      font-size: 13.5px;
+      line-height: 1.65;
+    }
+    .view-card.bull { border-left: 3.5px solid #14804a; }
+    .view-card.bear { border-left: 3.5px solid #cf2a2a; }
+    .view-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 5px;
+      flex-wrap: wrap;
+    }
+    .view-inst {
+      font-weight: 700;
+      color: var(--text);
+      font-size: 13px;
+    }
+    .view-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .stance-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1.5px 7px;
+      border-radius: 4px;
+    }
+    .stance-pill.bull { background: #dcfce7; color: #166534; }
+    .stance-pill.bear { background: #fee2e2; color: #991b1b; }
+    .view-date {
+      font-size: 11px;
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+    }
+    .view-text { color: #2a374b; }
+    .view-src {
+      margin-top: 4px;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .view-src a {
+      color: var(--brand-2);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .view-src a:hover { text-decoration: underline; }
+    @media (max-width: 720px) {
+      .views-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Data Sources & Audit Table */
+    .audit-meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      font-size: 12px;
+    }
+    .audit-meta .am-k { color: var(--muted); font-size: 11px; }
+    .audit-meta .am-v {
+      color: var(--brand);
+      font-weight: 700;
+      margin-top: 2px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+    }
+    table.sources-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      border-top: 1.5px solid var(--brand);
+      border-bottom: 1.5px solid var(--brand);
+    }
+    table.sources-table thead th {
+      text-align: left;
+      color: var(--brand);
+      font-weight: 700;
+      padding: 8px 10px;
+      background: #f1f5fb;
+      border-bottom: 1px solid var(--border);
+    }
+    table.sources-table tbody tr:nth-child(even) { background: #fafcff; }
+    table.sources-table tbody td {
+      padding: 7px 10px;
+      border-bottom: 1px solid #edf2f8;
+      color: var(--text);
+      vertical-align: middle;
+    }
+    table.sources-table .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+      font-size: 12px;
+    }
+    table.sources-table a.src-link {
+      color: var(--brand-2);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    table.sources-table a.src-link:hover { text-decoration: underline; }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #162033;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 16px;
+      border-radius: 8px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+      z-index: 100;
+    }
+    @media (max-width: 720px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .fedwatch-bar { grid-template-columns: 1fr; }
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .nav-tabs, .topbar-controls, .card-actions, .toast { display: none !important; }
+      .card { box-shadow: none; break-inside: avoid; page-break-inside: avoid; margin-bottom: 14px; }
+      .card.hidden { display: block !important; }
+      .topbar { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- Top Banner -->
+    <div class="topbar">
+      <div class="topbar-title">
+        <h1>美国利率和多资产周度看板</h1>
+        <div id="topbar-sub" class="sub">周五收盘对比上周五收盘 · 当年全年走势图 + 机构级变动归因</div>
+      </div>
+      <div class="topbar-controls">
+        <select id="week-select" class="week-select" title="切换历史周报"></select>
+        <button id="mode-btn" class="btn">配色：绿涨红跌（利率绿降红升）</button>
+        <button id="copy-all-md-btn" class="btn">复制完整周报 (Markdown)</button>
+        <button id="print-btn" class="btn">导出完整 PDF</button>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="nav-tabs" id="nav-tabs">
+      <button class="tab-btn active" data-tab="all">全部展开 (6大模块)</button>
+      <button class="tab-btn" data-tab="overview">每周资产走势</button>
+      <button class="tab-btn" data-tab="fed">美联储观察</button>
+      <button class="tab-btn" data-tab="rates">利率周报</button>
+      <button class="tab-btn" data-tab="mbs">机构MBS周报</button>
+      <button class="tab-btn" data-tab="credit">信用周报</button>
+      <button class="tab-btn" data-tab="equities">美股周报</button>
+      <button class="tab-btn" data-tab="sources">数据源与时间点</button>
+    </div>
+
+    <!-- Executive Summary -->
+    <div id="exec-box" class="exec-box"></div>
+
+    <!-- KPI Strip (2 x 4 Symmetrical Weekly Snapshot) -->
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="label">数据截止日 (周五收盘)</div>
+        <div id="kpi-date" class="val" style="color:var(--brand)">—</div>
+        <div id="kpi-prev-date" class="sub">对比上周五：—</div>
+      </div>
+      <div class="kpi">
+        <div class="label">2Y 美债本周变化</div>
+        <div id="kpi-2y-w" class="val">—</div>
+        <div id="kpi-2y-sub" class="sub">收盘 — · YTD —</div>
+      </div>
+      <div class="kpi">
+        <div class="label">10Y 美债本周变化</div>
+        <div id="kpi-10y-w" class="val">—</div>
+        <div id="kpi-10y-sub" class="sub">收盘 — · 2s10s —</div>
+      </div>
+      <div class="kpi">
+        <div class="label">30Y 美债本周变化</div>
+        <div id="kpi-30y-w" class="val">—</div>
+        <div id="kpi-30y-sub" class="sub">收盘 — · YTD —</div>
+      </div>
+      <div class="kpi">
+        <div class="label">美国投资级利差 (IG OAS)</div>
+        <div id="kpi-ig-w" class="val">—</div>
+        <div id="kpi-ig-sub" class="sub">收盘 — · YTD —</div>
+      </div>
+      <div class="kpi">
+        <div class="label">美国高收益利差 (HY OAS)</div>
+        <div id="kpi-hy-w" class="val">—</div>
+        <div id="kpi-hy-sub" class="sub">收盘 — · YTD —</div>
+      </div>
+      <div class="kpi">
+        <div class="label">标普 500 本周变化</div>
+        <div id="kpi-spx-w" class="val">—</div>
+        <div id="kpi-spx-sub" class="sub">收盘 — · YTD —</div>
+      </div>
+      <div class="kpi">
+        <div class="label">纳斯达克 100 本周变化</div>
+        <div id="kpi-ndx-w" class="val">—</div>
+        <div id="kpi-ndx-sub" class="sub">收盘 — · VIX —</div>
+      </div>
+    </div>
+
+    <!-- Module 1: Weekly Cross-Asset Overview -->
+    <section class="card" data-module="overview">
+      <div class="card-header">
+        <div class="card-title-group">
+          <h2>一、每周资产走势</h2>
+          <span class="en">Weekly Cross-Asset Performance</span>
+        </div>
+        <div class="card-actions">
+          <button class="btn-light" id="copy-table-btn">复制表格 (Excel/PPT)</button>
+          <button class="btn-light" id="export-overview-btn">导出本模块 PNG</button>
+        </div>
+      </div>
+      <table class="overview-table">
+        <thead>
+          <tr>
+            <th style="width:24%">资产 / 指标</th>
+            <th>本周五收盘</th>
+            <th>上周五收盘</th>
+            <th>本周变化</th>
+            <th>本月至今 (MTD)</th>
+            <th>年初至今 (YTD)</th>
+          </tr>
+        </thead>
+        <tbody id="rates-body"></tbody>
+        <tbody>
+          <tr class="divider">
+            <td colspan="6">主要大类资产（汇率 / 商品 / 权益 · 变动单位 %）</td>
+          </tr>
+        </tbody>
+        <tbody id="markets-body"></tbody>
+      </table>
+      <div class="meta-row">
+        <div>数据来源：美债取自 <strong>美国财政部官网 (home.treasury.gov)</strong>；DXY / 黄金 / WTI / 标普500 取自全球市场官方日线收盘。</div>
+      </div>
+    </section>
+
+    <!-- Dynamic 5 Analytical Modules Container -->
+    <div id="modules-container" style="display:flex;flex-direction:column;gap:18px;"></div>
+
+    <!-- Appendix: Original Data Sources & Timestamps -->
+    <section class="card" data-module="sources" id="sources-card">
+      <div class="card-header">
+        <div class="card-title-group">
+          <h2>附、数据源与时间点</h2>
+          <span class="en">Official Data Sources &amp; Timestamps</span>
+        </div>
+        <div class="card-actions">
+          <button class="btn-light" id="copy-sources-btn">复制数据源清单</button>
+        </div>
+      </div>
+      <div id="audit-meta" class="audit-meta"></div>
+      <div style="font-size:13px;font-weight:700;color:var(--brand);margin:6px 0 8px;">1. 量化市场指标原始数据源与截止日</div>
+      <table class="sources-table">
+        <thead>
+          <tr>
+            <th style="width:14%">所属模块</th>
+            <th style="width:24%">指标名称</th>
+            <th style="width:13%">本周数据日</th>
+            <th style="width:13%">上周对比日</th>
+            <th style="width:14%">官方代码 / ID</th>
+            <th>原始数据源（点击直达核对）</th>
+          </tr>
+        </thead>
+        <tbody id="sources-body"></tbody>
+      </table>
+      <div id="views-sources-title" style="font-size:13px;font-weight:700;color:var(--brand);margin:18px 0 6px;">2. 当周全球机构官网多空统计与观点出处</div>
+      <div id="views-summary-strip" class="views-summary-strip"></div>
+      <table class="sources-table">
+        <thead>
+          <tr>
+            <th style="width:14%">所属模块</th>
+            <th style="width:22%">机构名称</th>
+            <th style="width:16%">多空立场</th>
+            <th style="width:13%">发布日期</th>
+            <th>观点出处与查阅入口（点击直达）</th>
+          </tr>
+        </thead>
+        <tbody id="view-sources-body"></tbody>
+      </table>
+      <div style="font-size:13px;font-weight:700;color:var(--brand);margin:18px 0 8px;">3. 美联储纪要与官员讲话出处及时间点</div>
+      <table class="sources-table">
+        <thead>
+          <tr>
+            <th style="width:22%">官员 / 文件</th>
+            <th style="width:20%">职务 / 票委身份</th>
+            <th style="width:14%">倾向</th>
+            <th style="width:13%">讲话/发布日期</th>
+            <th>官方场合与原始出处（点击直达）</th>
+          </tr>
+        </thead>
+        <tbody id="speech-sources-body"></tbody>
+      </table>
+      <div class="meta-row">
+        <div>说明：所有指标均按「本周五收盘 vs 上周五收盘」自动对齐（遇美股休市取前一交易日）；房地美 30Y 固定房贷利率（PMMS）为每周四公布之官方周度数据。</div>
+      </div>
+    </section>
+  </div>
+
+  <div id="toast" class="toast">已完成</div>
+
+  <!-- Load offline archive bundle generated by fetch_macro_data.py -->
+  <script src="./data.js"></script>
+  <script>
+    const MODULE_META = [
+      { id: "fed",      num: "二", title: "美联储观察",   en: "Federal Reserve Watch",  source: "FRED (EFFR / SOFR) · 美国财政部 · CME FedWatch" },
+      { id: "rates",    num: "三", title: "利率周报",     en: "US Rates Weekly",        source: "美国财政部官网 · FRED (DFII10 / T10YIE)" },
+      { id: "mbs",      num: "四", title: "机构MBS周报",  en: "Agency MBS Weekly",      source: "FRED (MORTGAGE30US) · 美国财政部 · iShares MBB" },
+      { id: "credit",   num: "五", title: "信用周报",     en: "US Credit Weekly",       source: "FRED ICE BofA (BAMLC0A0CM / BAMLH0A0HYM2)" },
+      { id: "equities", num: "六", title: "美股周报",     en: "US Equities Weekly",     source: "全球市场日线 (S&P 500 / NDX) · FRED (VIXCLS)" }
+    ];
+
+    const MODES = [
+      { id: "us",   label: "配色：绿涨红跌（利率绿降红升）" },
+      { id: "cn",   label: "配色：红涨绿跌（利率红降绿升）" },
+      { id: "mono", label: "配色：原版素色" }
+    ];
+
+    let modeIdx = 0;
+    let activeTab = "all";
+    let archive = window.MACRO_WEEKLY_ARCHIVE || null;
+    let currentWeekKey = archive ? archive.latest : null;
+    let activeData = archive && currentWeekKey ? archive.weeks[currentWeekKey] : null;
+    const chartStates = {};
+
+    // kind = "price" (equities/commodities/FX/ETF: up=good) | "rate" (yields/spreads/vol/NFCI: down=green, up=red)
+    function deltaColor(val, kind = "rate") {
+      const m = MODES[modeIdx].id;
+      if (m === "mono" || val === 0 || val === null || val === undefined) return "#162033";
+      const isPositive = val > 0;
+      // For yields/spreads/vol ("rate"), downward movement is constructive (mapped to "up" color)
+      const isGoodMove = kind === "price" ? isPositive : !isPositive;
+      if (m === "us") return isGoodMove ? "#14804a" : "#cf2a2a";
+      return isGoodMove ? "#cf2a2a" : "#14804a";
+    }
+
+    function fmtDelta(val, unit) {
+      if (val === null || val === undefined) return "—";
+      const sign = val > 0 ? "+" : "";
+      if (unit === "bp") return `${sign}${Math.round(val)} bp`;
+      if (unit === "%") return `${sign}${Number(val).toFixed(1)}%`;
+      if (unit === "pt") return `${sign}${Number(val).toFixed(2)} pt`;
+      return `${sign}${val}`;
+    }
+
+    function fmtClose(val, unit) {
+      if (val === null || val === undefined) return "—";
+      if (unit === "%") return `${Number(val).toFixed(2)}%`;
+      if (unit === "bp") return `${Math.round(val)} bp`;
+      return String(val);
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.style.opacity = "1";
+      clearTimeout(el._t);
+      el._t = setTimeout(() => { el.style.opacity = "0"; }, 2200);
+    }
+
+    function renderPctBar(pct, rangeText, prefix = "近5年分位") {
+      if (pct === null || pct === undefined) return "";
+      const p = Math.max(0, Math.min(100, Number(pct)));
+      const cls = p <= 30 ? "pct-low" : (p >= 70 ? "pct-high" : "pct-mid");
+      const fillCol = p <= 30 ? "#14804a" : (p >= 70 ? "#cf2a2a" : "#2c5b9c");
+      const lvl = p <= 30 ? "偏低" : (p >= 70 ? "偏高" : "中性");
+      return `
+        <div class="pct-wrap">
+          <div class="pct-head">
+            <span>${escapeHtml(prefix)} ${rangeText ? `(${escapeHtml(rangeText)})` : ""}</span>
+            <span class="pct-badge ${cls}">${p}% · ${lvl}</span>
+          </div>
+          <div class="pct-track">
+            <div class="pct-fill" style="width:${p}%;background:${fillCol}"></div>
+            <div class="pct-dot" style="left:${p}%;border-color:${fillCol}"></div>
+          </div>
+        </div>
+      `;
+    }
+
+    function escapeHtml(s) {
+      return String(s || "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+    }
+
+    function formatBulletHtml(text) {
+      return escapeHtml(text);
+    }
+
+    // ---------- SOFR Term Structure Curve Renderer ----------
+    function drawSofrCurveChart(canvas, sc) {
+      if (!canvas || !sc || !sc.latest_values) return;
+      const dpr = window.devicePixelRatio || 2;
+      const rect = canvas.getBoundingClientRect();
+      const W = Math.max(rect.width || 800, 320);
+      const H = Math.max(rect.height || 200, 175);
+      canvas.width = Math.round(W * dpr);
+      canvas.height = Math.round(H * dpr);
+      const ctx = canvas.getContext("2d");
+      ctx.scale(dpr, dpr);
+
+      ctx.fillStyle = "#fcfdff";
+      ctx.fillRect(0, 0, W, H);
+
+      const padL = 58, padR = 36, padT = 26, padB = 30;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+      const tenors = sc.tenors || [];
+      const allVals = [...(sc.latest_values || []), ...(sc.friday_values || [])].filter(v => v !== null && v !== undefined);
+      if (!allVals.length || tenors.length < 2) return;
+
+      let mn = Math.min(...allVals), mx = Math.max(...allVals);
+      const span = mx - mn || 0.2;
+      mn -= span * 0.26;
+      mx += span * 0.30;
+
+      const innerPad = Math.min(36, plotW * 0.07);
+      const xOf = i => padL + innerPad + (i / (tenors.length - 1)) * (plotW - innerPad * 2);
+      const yOf = v => padT + plotH - ((v - mn) / (mx - mn)) * plotH;
+
+      // Gridlines
+      ctx.font = "11px ui-monospace, SFMono-Regular, Menlo, sans-serif";
+      for (let i = 0; i <= 4; i++) {
+        const ratio = i / 4;
+        const y = padT + plotH * (1 - ratio);
+        ctx.strokeStyle = "#e6edf7";
+        ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(W - padR, y); ctx.stroke();
+        const lv = mn + (mx - mn) * ratio;
+        ctx.fillStyle = "#5a6b82";
+        ctx.textAlign = "right";
+        ctx.fillText(lv.toFixed(2) + "%", padL - 8, y + 3.5);
+      }
+
+      // X-axis tenor labels
+      ctx.fillStyle = "#162033";
+      ctx.font = "600 12px -apple-system, PingFang SC, sans-serif";
+      ctx.textAlign = "center";
+      tenors.forEach((t, i) => ctx.fillText(t, xOf(i), H - 8));
+
+      // Helper to draw crisp pill-backed value label with zero line/text overlap
+      function drawValLabel(text, x, y, color, bold) {
+        ctx.font = `${bold ? "bold 11.5px" : "10.5px"} ui-monospace, Menlo, sans-serif`;
+        ctx.textAlign = "center";
+        const tw = ctx.measureText(text).width;
+        ctx.fillStyle = "rgba(252, 253, 255, 0.92)";
+        ctx.fillRect(x - tw / 2 - 3, y - 10, tw + 6, 13);
+        ctx.fillStyle = color;
+        ctx.fillText(text, x, y);
+      }
+
+      // Draw Friday curve (dashed gray) if distinct from latest
+      const showFriday = sc.friday_values && sc.friday_values.some(v => v !== null) && sc.friday_date !== sc.latest_date;
+      if (showFriday) {
+        ctx.save();
+        ctx.strokeStyle = "#64748b";
+        ctx.lineWidth = 2;
+        ctx.setLineDash([5, 4]);
+        ctx.beginPath();
+        let started = false;
+        sc.friday_values.forEach((v, i) => {
+          if (v === null || v === undefined) return;
+          if (!started) { ctx.moveTo(xOf(i), yOf(v)); started = true; }
+          else ctx.lineTo(xOf(i), yOf(v));
+        });
+        ctx.stroke();
+        ctx.restore();
+
+        sc.friday_values.forEach((v, i) => {
+          if (v === null || v === undefined) return;
+          ctx.fillStyle = "#64748b";
+          ctx.beginPath(); ctx.arc(xOf(i), yOf(v), 3.5, 0, Math.PI * 2); ctx.fill();
+        });
+      }
+
+      // Draw Latest curve (solid blue)
+      ctx.strokeStyle = "#244f8f";
+      ctx.lineWidth = 2.6;
+      ctx.beginPath();
+      let started = false;
+      sc.latest_values.forEach((v, i) => {
+        if (v === null || v === undefined) return;
+        if (!started) { ctx.moveTo(xOf(i), yOf(v)); started = true; }
+        else ctx.lineTo(xOf(i), yOf(v));
+      });
+      ctx.stroke();
+
+      sc.latest_values.forEach((v, i) => {
+        if (v === null || v === undefined) return;
+        const x = xOf(i), y = yOf(v);
+        ctx.fillStyle = "#ffffff";
+        ctx.strokeStyle = "#244f8f";
+        ctx.lineWidth = 2.4;
+        ctx.beginPath(); ctx.arc(x, y, 4.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      });
+
+      // Collision-free label placement per tenor
+      tenors.forEach((_, i) => {
+        const vL = sc.latest_values[i];
+        const vF = showFriday ? sc.friday_values[i] : null;
+        const x = xOf(i);
+        if (vL !== null && vL !== undefined && vF !== null && vF !== undefined) {
+          const yL = yOf(vL), yF = yOf(vF);
+          const topY = Math.min(yL, yF) - 11;
+          const botY = Math.max(yL, yF) + 19;
+          if (vL >= vF) {
+            drawValLabel(Number(vL).toFixed(2) + "%", x, topY, "#1f457e", true);
+            drawValLabel(Number(vF).toFixed(2) + "%", x, botY, "#64748b", false);
+          } else {
+            drawValLabel(Number(vF).toFixed(2) + "%", x, topY, "#64748b", false);
+            drawValLabel(Number(vL).toFixed(2) + "%", x, botY, "#1f457e", true);
+          }
+        } else if (vL !== null && vL !== undefined) {
+          drawValLabel(Number(vL).toFixed(2) + "%", x, yOf(vL) - 11, "#1f457e", true);
+        }
+      });
+    }
+
+    // ---------- Chart Window Slicer (Multi-Year Slider Support) ----------
+    function getUnifiedDates(chartCfg) {
+      const s = new Set();
+      (chartCfg.series || []).forEach(ser => (ser.data || []).forEach(p => s.add(p[0])));
+      return Array.from(s).sort();
+    }
+
+    function sliceChartConfig(chartCfg, startDate, endDate) {
+      const slicedSeries = (chartCfg.series || []).map(ser => {
+        const pts = (ser.data || []).filter(p => p[0] >= startDate && p[0] <= endDate);
+        if (chartCfg.normalize_left_pct && ser.axis === "left" && pts.length > 0) {
+          // Normalize relative to the last trading point before startDate (or first point in window)
+          const prior = (ser.data || []).filter(p => p[0] < startDate);
+          const base = prior.length ? prior[prior.length - 1][1] : pts[0][1];
+          return {
+            ...ser,
+            data: pts.map(p => [p[0], Number((((p[1] / base) - 1) * 100).toFixed(1))])
+          };
+        }
+        return { ...ser, data: pts };
+      });
+      return { ...chartCfg, series: slicedSeries };
+    }
+
+    // ---------- Canvas YTD / Multi-Year Chart Renderer ----------
+    function drawYtdChart(canvas, chartCfg, hoverX = null, state = null) {
+      const effectiveCfg = (state && state.startDate && state.endDate)
+        ? sliceChartConfig(chartCfg, state.startDate, state.endDate)
+        : chartCfg;
+      const dpr = window.devicePixelRatio || 2;
+      const rect = canvas.getBoundingClientRect();
+      const W = Math.max(rect.width || 800, 320);
+      const H = Math.max(rect.height || 230, 180);
+      canvas.width = Math.round(W * dpr);
+      canvas.height = Math.round(H * dpr);
+      const ctx = canvas.getContext("2d");
+      ctx.scale(dpr, dpr);
+
+      renderChartToCtx(ctx, W, H, effectiveCfg, hoverX);
+    }
+
+    function renderChartToCtx(ctx, W, H, chartCfg, hoverX = null) {
+      ctx.fillStyle = "#fcfdff";
+      ctx.fillRect(0, 0, W, H);
+
+      const hasRight = chartCfg.series.some(s => s.axis === "right");
+      const isEffr2y = chartCfg.series.length === 2 && chartCfg.series[0].name === "EFFR" && chartCfg.series[1].name === "UST 2Y";
+      const padL = 52, padR = hasRight ? 54 : (isEffr2y ? 96 : 18), padT = 14, padB = 28;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+
+      // Collect unified sorted dates
+      const dateSet = new Set();
+      chartCfg.series.forEach(s => s.data.forEach(p => dateSet.add(p[0])));
+      const allDates = Array.from(dateSet).sort();
+      if (allDates.length < 2) return null;
+
+      const dateToIdx = new Map(allDates.map((d, i) => [d, i]));
+      const xOf = idx => padL + (idx / (allDates.length - 1)) * plotW;
+
+      function calcRange(axis) {
+        const vals = [];
+        chartCfg.series.filter(s => s.axis === axis).forEach(s => s.data.forEach(p => vals.push(p[1])));
+        if (!vals.length) return [0, 1];
+        let mn = Math.min(...vals), mx = Math.max(...vals);
+        const span = mx - mn || 1;
+        mn -= span * 0.08;
+        mx += span * 0.08;
+        return [mn, mx];
+      }
+
+      const [lMinRaw, lMaxRaw] = calcRange("left");
+      let lMin = lMinRaw, lMax = lMaxRaw;
+      if (chartCfg.left_unit === "nfci") {
+        // Always include 0.00 threshold so loose (<0) vs tight (>0) is immediately visible
+        lMax = Math.max(lMax, 0.08);
+        lMin = Math.min(lMin, -0.08);
+      }
+      const [rMin, rMax] = hasRight ? calcRange("right") : [0, 1];
+      const yLeft = v => padT + plotH - ((v - lMin) / (lMax - lMin)) * plotH;
+      const yRight = v => padT + plotH - ((v - rMin) / (rMax - rMin)) * plotH;
+
+      // Horizontal gridlines & Y ticks
+      const ticks = 4;
+      ctx.font = "11px ui-monospace, SFMono-Regular, Menlo, sans-serif";
+      for (let i = 0; i <= ticks; i++) {
+        const ratio = i / ticks;
+        const y = padT + plotH * (1 - ratio);
+        ctx.strokeStyle = "#e6edf7";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(padL, y);
+        ctx.lineTo(W - padR, y);
+        ctx.stroke();
+
+        const lv = lMin + (lMax - lMin) * ratio;
+        ctx.fillStyle = "#5a6b82";
+        ctx.textAlign = "right";
+        const lLabel = chartCfg.left_unit === "ytd%" ? `${lv > 0 ? "+" : ""}${lv.toFixed(0)}%` :
+                       chartCfg.left_unit === "nfci" ? lv.toFixed(2) :
+                       chartCfg.left_unit === "%" ? lv.toFixed(2) + "%" :
+                       chartCfg.left_unit === "bp" ? Math.round(lv) :
+                       Math.abs(lv) >= 100 ? Math.round(lv) : lv.toFixed(1);
+        ctx.fillText(lLabel, padL - 6, y + 3.5);
+
+        if (hasRight) {
+          const rv = rMin + (rMax - rMin) * ratio;
+          ctx.fillStyle = "#b91c1c";
+          ctx.textAlign = "left";
+          const rLabel = chartCfg.right_unit === "bp" ? Math.round(rv) :
+                         Math.abs(rv) >= 100 ? Math.round(rv) : rv.toFixed(1);
+          ctx.fillText(rLabel, W - padR + 6, y + 3.5);
+        }
+      }
+
+      // X-axis date labels (auto-adapt: YYYY-MM if multi-year, M月 if single-year)
+      ctx.fillStyle = "#5a6b82";
+      ctx.textAlign = "center";
+      const multiYear = allDates[0].slice(0, 4) !== allDates[allDates.length - 1].slice(0, 4);
+      const minGap = multiYear ? 64 : 44;
+      let lastLabelX = -100;
+      let lastBucket = "";
+      allDates.forEach((d, idx) => {
+        const bucket = multiYear ? d.slice(0, 7) : d.slice(0, 7);
+        if (bucket !== lastBucket) {
+          const x = xOf(idx);
+          if (x - lastLabelX >= minGap) {
+            const label = multiYear ? (d.slice(5, 7) === "01" ? d.slice(0, 4) + "年" : d.slice(2, 7)) : (d.slice(5, 7) + "月");
+            ctx.fillText(label, x, H - 8);
+            lastLabelX = x;
+          }
+          lastBucket = bucket;
+        }
+      });
+
+      // Subtle 0 baseline when plotting YTD % changes or NFCI
+      if ((chartCfg.left_unit === "ytd%" || chartCfg.left_unit === "nfci") && lMin < 0 && lMax > 0) {
+        const y0 = yLeft(0);
+        if (chartCfg.left_unit === "nfci") {
+          // Soft tint above 0 (tightening) and below 0 (loosening)
+          ctx.fillStyle = "rgba(220, 38, 38, 0.045)";
+          ctx.fillRect(padL, padT, plotW, Math.max(0, y0 - padT));
+          ctx.fillStyle = "rgba(13, 148, 136, 0.04)";
+          ctx.fillRect(padL, y0, plotW, Math.max(0, padT + plotH - y0));
+        }
+        ctx.save();
+        ctx.strokeStyle = chartCfg.left_unit === "nfci" ? "#0f766e" : "#94a3b8";
+        ctx.setLineDash([4, 3]);
+        ctx.lineWidth = 1.3;
+        ctx.beginPath();
+        ctx.moveTo(padL, y0);
+        ctx.lineTo(W - padR, y0);
+        ctx.stroke();
+        if (chartCfg.left_unit === "nfci") {
+          ctx.fillStyle = "#0f766e";
+          ctx.font = "bold 10.5px -apple-system, PingFang SC, sans-serif";
+          ctx.textAlign = "right";
+          ctx.fillText("0.00 松紧分界（上紧 / 下松）", W - padR - 4, y0 - 4);
+        }
+        ctx.restore();
+      }
+
+      // Highlight latest week window (last 5 trading days)
+      const latestIdx = allDates.length - 1;
+      const weekStartIdx = Math.max(0, latestIdx - (allDates.length > 80 ? 5 : 1));
+      ctx.fillStyle = "rgba(44, 91, 156, 0.08)";
+      ctx.fillRect(xOf(weekStartIdx), padT, xOf(latestIdx) - xOf(weekStartIdx), plotH);
+
+      // Draw series lines
+      chartCfg.series.forEach(s => {
+        const yFn = s.axis === "right" ? yRight : yLeft;
+        ctx.strokeStyle = s.color;
+        ctx.lineWidth = 2;
+        ctx.lineJoin = "round";
+        ctx.beginPath();
+        s.data.forEach((p, i) => {
+          const x = xOf(dateToIdx.get(p[0]));
+          const y = yFn(p[1]);
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        });
+        ctx.stroke();
+
+        // End dot
+        const last = s.data[s.data.length - 1];
+        if (last) {
+          const lx = xOf(dateToIdx.get(last[0]));
+          const ly = yFn(last[1]);
+          ctx.fillStyle = s.color;
+          ctx.beginPath();
+          ctx.arc(lx, ly, 3.2, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      });
+
+      // Right-edge spread callout for EFFR vs UST 2Y chart
+      if (isEffr2y) {
+        const sEffr = chartCfg.series[0].data;
+        const s2y = chartCfg.series[1].data;
+        if (sEffr.length && s2y.length) {
+          const vEffr = sEffr[sEffr.length - 1][1];
+          const v2y = s2y[s2y.length - 1][1];
+          const spreadBp = Math.round((v2y - vEffr) * 100);
+          const yE = yLeft(vEffr);
+          const y2 = yLeft(v2y);
+          const bx = W - padR + 8;
+
+          // Subtle vertical bracket connecting EFFR and 2Y end levels
+          ctx.save();
+          ctx.strokeStyle = "#64748b";
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          ctx.moveTo(bx - 4, yE);
+          ctx.lineTo(bx + 2, yE);
+          ctx.lineTo(bx + 2, y2);
+          ctx.lineTo(bx - 4, y2);
+          ctx.stroke();
+
+          // Pill badge showing exact spread in bp
+          const midY = Math.max(padT + 18, Math.min(padT + plotH - 18, (yE + y2) / 2));
+          const pillX = bx + 7;
+          const pillW = 74, pillH = 34;
+          const isPos = spreadBp >= 0;
+          ctx.fillStyle = isPos ? "#fef3c7" : "#dcfce7";
+          ctx.strokeStyle = isPos ? "#f59e0b" : "#16a34a";
+          ctx.lineWidth = 1;
+          ctx.fillRect(pillX, midY - pillH / 2, pillW, pillH);
+          ctx.strokeRect(pillX, midY - pillH / 2, pillW, pillH);
+
+          ctx.fillStyle = "#475569";
+          ctx.font = "600 9.5px -apple-system, PingFang SC, sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText("2Y - EFFR", pillX + pillW / 2, midY - 4);
+
+          ctx.fillStyle = isPos ? "#b45309" : "#15803d";
+          ctx.font = "bold 12px ui-monospace, SFMono-Regular, Menlo, sans-serif";
+          ctx.fillText(`${spreadBp >= 0 ? "+" : ""}${spreadBp} bp`, pillX + pillW / 2, midY + 11);
+          ctx.restore();
+        }
+      }
+
+      // Hover crosshair
+      if (hoverX !== null && hoverX >= padL && hoverX <= W - padR) {
+        const ratio = (hoverX - padL) / plotW;
+        const idx = Math.max(0, Math.min(allDates.length - 1, Math.round(ratio * (allDates.length - 1))));
+        const cx = xOf(idx);
+        const dateStr = allDates[idx];
+
+        ctx.save();
+        ctx.strokeStyle = "rgba(36, 79, 143, 0.45)";
+        ctx.setLineDash([4, 3]);
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(cx, padT);
+        ctx.lineTo(cx, padT + plotH);
+        ctx.stroke();
+        ctx.restore();
+
+        const points = [];
+        chartCfg.series.forEach(s => {
+          // Find exact or nearest prior point
+          let chosen = null;
+          for (let i = s.data.length - 1; i >= 0; i--) {
+            if (s.data[i][0] <= dateStr) { chosen = s.data[i]; break; }
+          }
+          if (chosen) {
+            const yFn = s.axis === "right" ? yRight : yLeft;
+            const py = yFn(chosen[1]);
+            ctx.fillStyle = "#fff";
+            ctx.strokeStyle = s.color;
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.arc(xOf(dateToIdx.get(chosen[0])), py, 4, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+            points.push({ name: s.name, color: s.color, val: chosen[1], axis: s.axis });
+          }
+        });
+        return { dateStr, cx, points };
+      }
+      return null;
+    }
+
+    function bindChartHover(modId, canvas, tooltip, chartCfg) {
+      canvas.onmousemove = e => {
+        const st = chartStates[modId];
+        const effectiveCfg = (st && st.startDate && st.endDate)
+          ? sliceChartConfig(chartCfg, st.startDate, st.endDate)
+          : chartCfg;
+        const rect = canvas.getBoundingClientRect();
+        const hx = e.clientX - rect.left;
+        const dpr = window.devicePixelRatio || 2;
+        const ctx = canvas.getContext("2d");
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        const hit = renderChartToCtx(ctx, rect.width, rect.height, effectiveCfg, hx);
+        if (hit && hit.points.length) {
+          const lines = [`<div style="font-weight:700;margin-bottom:2px;color:#93c5fd">${hit.dateStr}</div>`];
+          hit.points.forEach(pt => {
+            const u = pt.axis === "right" ? (effectiveCfg.right_unit || "") : (effectiveCfg.left_unit || "");
+            const valStr = u === "ytd%" ? `${Number(pt.val) > 0 ? "+" : ""}${Number(pt.val).toFixed(1)}%` :
+                           u === "nfci" ? `${Number(pt.val) > 0 ? "+" : ""}${Number(pt.val).toFixed(2)} (${Number(pt.val) < 0 ? "偏松" : (Number(pt.val) > 0 ? "偏紧" : "中性")})` :
+                           u === "%" ? Number(pt.val).toFixed(2) + "%" :
+                           (u ? `${pt.val} ${u}` : pt.val);
+            lines.push(`<div><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${pt.color};margin-right:6px"></span>${escapeHtml(pt.name)}: <strong>${valStr}</strong></div>`);
+          });
+          tooltip.innerHTML = lines.join("");
+          tooltip.style.display = "block";
+          const tw = tooltip.offsetWidth || 170;
+          const leftPos = (hit.cx + 14 + tw > rect.width) ? Math.max(8, hit.cx - tw - 14) : (hit.cx + 14);
+          tooltip.style.left = leftPos + "px";
+          tooltip.style.top = "12px";
+        } else {
+          tooltip.style.display = "none";
+        }
+      };
+      canvas.onmouseleave = () => {
+        tooltip.style.display = "none";
+        const st = chartStates[modId];
+        drawYtdChart(canvas, chartCfg, null, st);
+      };
+    }
+
+    function initRangeSlider(modId, sec, chartCfg) {
+      const allDates = getUnifiedDates(chartCfg);
+      if (allDates.length < 2) return;
+      const maxIdx = allDates.length - 1;
+      const defStartStr = chartCfg.default_start || allDates[0];
+      let startIdx = allDates.findIndex(d => d >= defStartStr);
+      if (startIdx < 0) startIdx = 0;
+      let endIdx = maxIdx;
+
+      const minInput = sec.querySelector(`#rmin-${modId}`);
+      const maxInput = sec.querySelector(`#rmax-${modId}`);
+      const fillEl = sec.querySelector(`#rfill-${modId}`);
+      const datesEl = sec.querySelector(`#rdates-${modId}`);
+      const presetBtns = sec.querySelectorAll(`[data-rpreset="${modId}"]`);
+
+      minInput.min = 0; minInput.max = maxIdx; minInput.value = startIdx;
+      maxInput.min = 0; maxInput.max = maxIdx; maxInput.value = endIdx;
+
+      function sync(activeKey = null) {
+        let s = parseInt(minInput.value, 10);
+        let e = parseInt(maxInput.value, 10);
+        if (s > e - 2) {
+          if (document.activeElement === minInput) s = Math.max(0, e - 2);
+          else e = Math.min(maxIdx, s + 2);
+          minInput.value = s;
+          maxInput.value = e;
+        }
+        const p1 = (s / maxIdx) * 100;
+        const p2 = (e / maxIdx) * 100;
+        fillEl.style.left = p1 + "%";
+        fillEl.style.width = Math.max(0.5, p2 - p1) + "%";
+        datesEl.textContent = `${allDates[s]} ~ ${allDates[e]}`;
+
+        const st = chartStates[modId];
+        if (st) {
+          st.startDate = allDates[s];
+          st.endDate = allDates[e];
+          drawYtdChart(st.canvas, st.cfg, null, st);
+        }
+        if (activeKey !== undefined) {
+          presetBtns.forEach(b => b.classList.toggle("active", b.dataset.key === activeKey));
+        }
+      }
+
+      minInput.addEventListener("input", () => sync(null));
+      maxInput.addEventListener("input", () => sync(null));
+
+      presetBtns.forEach(btn => {
+        btn.addEventListener("click", () => {
+          const k = btn.dataset.key;
+          const lastDate = allDates[maxIdx];
+          const lastYr = parseInt(lastDate.slice(0, 4), 10);
+          let sDate = allDates[0], eDate = lastDate;
+          if (k === "ytd") { sDate = `${lastYr}-01-01`; }
+          else if (k === "3y") { sDate = `${lastYr - 2}-01-01`; }
+          else if (k === "all") { sDate = allDates[0]; }
+          else if (/^\d{4}$/.test(k)) { sDate = `${k}-01-01`; eDate = `${k}-12-31`; }
+
+          let si = allDates.findIndex(d => d >= sDate);
+          if (si < 0) si = 0;
+          let ei = maxIdx;
+          for (let i = maxIdx; i >= 0; i--) {
+            if (allDates[i] <= eDate) { ei = i; break; }
+          }
+          if (si > ei - 2) si = Math.max(0, ei - 2);
+          minInput.value = si;
+          maxInput.value = ei;
+          sync(k);
+        });
+      });
+
+      sync("ytd");
+    }
+
+    // ---------- Export Per-Module High-DPI PNG ----------
+    function wrapTextLines(ctx, text, maxWidth) {
+      const lines = [];
+      let cur = "";
+      for (const ch of text) {
+        if (ctx.measureText(cur + ch).width > maxWidth && cur) {
+          lines.push(cur);
+          cur = ch;
+        } else {
+          cur += ch;
+        }
+      }
+      if (cur) lines.push(cur);
+      return lines;
+    }
+
+    function exportModulePng(modId) {
+      const d = activeData;
+      const meta = MODULE_META.find(m => m.id === modId);
+      const metrics = d.modules[modId] || [];
+      const chartCfg = d.charts[modId];
+      const comm = (d.commentary && d.commentary.modules && d.commentary.modules[modId]) || { headline: "", drivers: [], watchpoints: [] };
+
+      const W = 880, pad = 28;
+      const scale = 2;
+      // Measure text height first on scratch canvas
+      const scratch = document.createElement("canvas").getContext("2d");
+      scratch.font = "13.5px -apple-system, PingFang SC, Microsoft YaHei, sans-serif";
+      const driverWrapped = (comm.drivers || []).map(t => wrapTextLines(scratch, "• " + t, W - pad * 2 - 12));
+      const views = comm.institutional_views || [];
+      const viewsWrapped = views.map(v => ({
+        v,
+        lines: wrapTextLines(scratch, `[${v.stance}] ${v.institution}（${v.date || ""}）：${v.summary}`, W - pad * 2 - 24)
+      }));
+      const watchText = "下周关注：" + (comm.watchpoints || []).join("；");
+      const watchWrapped = wrapTextLines(scratch, watchText, W - pad * 2 - 24);
+      const headlineWrapped = wrapTextLines(scratch, comm.headline || "", W - pad * 2 - 24);
+
+      const ev = (modId === "equities" && d.commentary && d.commentary.equity_valuations) ? d.commentary.equity_valuations : null;
+      const valBoxH = ev ? 66 : 0;
+      const driversH = driverWrapped.reduce((acc, ls) => acc + ls.length * 21 + 6, 0);
+      const viewsH = viewsWrapped.length ? (24 + viewsWrapped.reduce((acc, item) => acc + item.lines.length * 19 + 14, 0)) : 0;
+      const headlineH = Math.max(32, headlineWrapped.length * 20 + 16);
+      const watchH = Math.max(34, watchWrapped.length * 20 + 16);
+      const chartH = 235;
+      const metricsH = 74;
+      const H = 64 + metricsH + 14 + chartH + (valBoxH ? valBoxH + 12 : 0) + 20 + headlineH + 12 + driversH + (viewsH ? viewsH + 8 : 0) + 12 + watchH + 38;
+
+      const canvas = document.createElement("canvas");
+      canvas.width = W * scale;
+      canvas.height = H * scale;
+      const ctx = canvas.getContext("2d");
+      ctx.scale(scale, scale);
+
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, W, H);
+
+      // Header bar
+      ctx.fillStyle = "#244f8f";
+      ctx.fillRect(0, 0, W, 52);
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 18px -apple-system, PingFang SC, sans-serif";
+      ctx.fillText(`${meta.num}、${meta.title}（${meta.en}）`, pad, 32);
+      ctx.font = "12px -apple-system, PingFang SC, sans-serif";
+      ctx.textAlign = "right";
+      ctx.fillText(`截止 ${d.ust_as_of}（对比 ${d.ust_prev_week}）`, W - pad, 32);
+      ctx.textAlign = "left";
+
+      // Metrics strip
+      let y = 66;
+      const gap = 10;
+      const pillW = (W - pad * 2 - gap * (metrics.length - 1)) / Math.max(metrics.length, 1);
+      metrics.forEach((m, i) => {
+        const px = pad + i * (pillW + gap);
+        ctx.fillStyle = "#f8fafd";
+        ctx.strokeStyle = "#d9e2f0";
+        ctx.lineWidth = 1;
+        ctx.fillRect(px, y, pillW, metricsH - 8);
+        ctx.strokeRect(px, y, pillW, metricsH - 8);
+
+        ctx.fillStyle = "#5a6b82";
+        ctx.font = "600 11.5px -apple-system, PingFang SC, sans-serif";
+        ctx.fillText(m.name, px + 10, y + 18);
+
+        ctx.fillStyle = "#162033";
+        ctx.font = "bold 17px ui-monospace, Menlo, sans-serif";
+        ctx.fillText(fmtClose(m.close, m.unit), px + 10, y + 41);
+
+        ctx.fillStyle = deltaColor(m.w, m.delta_unit === "%" ? "price" : "rate");
+        ctx.font = "bold 13px ui-monospace, Menlo, sans-serif";
+        ctx.textAlign = "right";
+        ctx.fillText("周 " + fmtDelta(m.w, m.delta_unit), px + pillW - 10, y + 41);
+        ctx.textAlign = "left";
+
+        ctx.fillStyle = "#6b7c93";
+        ctx.font = "10.5px ui-monospace, Menlo, sans-serif";
+        const pctSuffix = (modId === "credit" && m.pct_10y !== undefined) ? ` · 5Y ${m.pct_5y}% / 10Y ${m.pct_10y}%分位` : "";
+        ctx.fillText(`上周 ${fmtClose(m.prev_week, m.unit)} · YTD ${fmtDelta(m.ytd, m.delta_unit)}${pctSuffix}`, px + 10, y + 58);
+      });
+
+      // YTD Chart
+      y += metricsH + 8;
+      ctx.fillStyle = "#162033";
+      ctx.font = "bold 13px -apple-system, PingFang SC, sans-serif";
+      ctx.fillText(chartCfg.title, pad, y + 12);
+
+      // Legend on right
+      let lx = W - pad;
+      ctx.font = "11px -apple-system, PingFang SC, sans-serif";
+      for (let i = chartCfg.series.length - 1; i >= 0; i--) {
+        const s = chartCfg.series[i];
+        const tw = ctx.measureText(s.name).width;
+        lx -= tw;
+        ctx.fillStyle = "#4b5b70";
+        ctx.fillText(s.name, lx, y + 12);
+        lx -= 14;
+        ctx.fillStyle = s.color;
+        ctx.fillRect(lx, y + 7, 10, 3);
+        lx -= 12;
+      }
+
+      const off = document.createElement("canvas");
+      off.width = (W - pad * 2) * scale;
+      off.height = (chartH - 22) * scale;
+      const octx = off.getContext("2d");
+      octx.scale(scale, scale);
+      const st = chartStates[modId];
+      const exportCfg = (st && st.startDate && st.endDate)
+        ? sliceChartConfig(chartCfg, st.startDate, st.endDate)
+        : chartCfg;
+      renderChartToCtx(octx, W - pad * 2, chartH - 22, exportCfg, null);
+      ctx.drawImage(off, pad, y + 20, W - pad * 2, chartH - 22);
+      ctx.strokeStyle = "#d9e2f0";
+      ctx.strokeRect(pad, y + 20, W - pad * 2, chartH - 22);
+
+      // Forward Valuation Bar in Equities PNG
+      y += chartH + 14;
+      if (ev) {
+        const vItems = [
+          { k: "标普500 前瞻 P/E (12M)", v: ev.sp500_fwd_pe, sub: ev.sp500_note },
+          { k: "纳斯达克100 前瞻 P/E (12M)", v: ev.ndx_fwd_pe, sub: ev.ndx_note },
+          { k: "标普500 股权风险溢价 (ERP)", v: ev.erp, sub: ev.erp_note }
+        ];
+        const vw = (W - pad * 2 - 20) / 3;
+        vItems.forEach((vi, i) => {
+          const vx = pad + i * (vw + 10);
+          ctx.fillStyle = "#f5f3ff";
+          ctx.strokeStyle = "#ddd6fe";
+          ctx.fillRect(vx, y, vw, valBoxH);
+          ctx.strokeRect(vx, y, vw, valBoxH);
+          ctx.fillStyle = "#5b21b6";
+          ctx.font = "600 11px -apple-system, PingFang SC, sans-serif";
+          ctx.fillText(vi.k, vx + 10, y + 17);
+          ctx.fillStyle = "#1e1b4b";
+          ctx.font = "bold 15px ui-monospace, Menlo, sans-serif";
+          ctx.fillText(vi.v || "—", vx + 10, y + 38);
+          ctx.fillStyle = "#5a6b82";
+          ctx.font = "10.5px -apple-system, PingFang SC, sans-serif";
+          ctx.fillText((vi.sub || "").slice(0, 26), vx + 10, y + 55);
+        });
+        y += valBoxH + 12;
+      }
+
+      // Headline
+      ctx.fillStyle = "#e8f0fa";
+      ctx.fillRect(pad, y, W - pad * 2, headlineH);
+      ctx.fillStyle = "#244f8f";
+      ctx.font = "bold 13.5px -apple-system, PingFang SC, sans-serif";
+      headlineWrapped.forEach((line, idx) => ctx.fillText(line, pad + 12, y + 20 + idx * 20));
+
+      // Drivers
+      y += headlineH + 14;
+      ctx.fillStyle = "#162033";
+      ctx.font = "13.5px -apple-system, PingFang SC, Microsoft YaHei, sans-serif";
+      driverWrapped.forEach(lines => {
+        lines.forEach((line, idx) => {
+          ctx.fillText(line, pad + (idx === 0 ? 4 : 14), y + 14);
+          y += 21;
+        });
+        y += 6;
+      });
+
+      // Institutional Views in PNG
+      if (viewsWrapped.length) {
+        y += 4;
+        ctx.fillStyle = "#244f8f";
+        ctx.font = "bold 12.5px -apple-system, PingFang SC, sans-serif";
+        ctx.fillText("当周机构多空观点：", pad + 2, y + 14);
+        y += 22;
+        viewsWrapped.forEach(item => {
+          const boxH = item.lines.length * 19 + 10;
+          ctx.fillStyle = "#f8fafd";
+          ctx.strokeStyle = "#d9e2f0";
+          ctx.fillRect(pad, y, W - pad * 2, boxH);
+          ctx.strokeRect(pad, y, W - pad * 2, boxH);
+          ctx.fillStyle = item.v.stance_type === "bull" ? "#14804a" : "#cf2a2a";
+          ctx.fillRect(pad, y, 4, boxH);
+          ctx.fillStyle = "#2a374b";
+          ctx.font = "12.5px -apple-system, PingFang SC, Microsoft YaHei, sans-serif";
+          item.lines.forEach((line, idx) => {
+            ctx.fillText(line, pad + 12, y + 18 + idx * 19);
+          });
+          y += boxH + 6;
+        });
+      }
+
+      // Watchpoints
+      y += 4;
+      ctx.fillStyle = "#fff7ed";
+      ctx.strokeStyle = "#fed7aa";
+      ctx.fillRect(pad, y, W - pad * 2, watchH);
+      ctx.strokeRect(pad, y, W - pad * 2, watchH);
+      ctx.fillStyle = "#9a3412";
+      ctx.font = "12.5px -apple-system, PingFang SC, sans-serif";
+      watchWrapped.forEach((line, idx) => ctx.fillText(line, pad + 12, y + 20 + idx * 20));
+
+      // Footer
+      ctx.fillStyle = "#7a8aa0";
+      ctx.font = "11px -apple-system, PingFang SC, sans-serif";
+      ctx.fillText(`数据来源：${meta.source}`, pad, H - 12);
+
+      const link = document.createElement("a");
+      link.download = `weekly_${modId}_${d.ust_as_of}.png`;
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+      showToast(`已导出「${meta.title}」高清 PNG`);
+    }
+
+    function exportOverviewPng() {
+      const d = activeData;
+      const scale = 2;
+      const W = 820, H = 450;
+      const canvas = document.createElement("canvas");
+      canvas.width = W * scale;
+      canvas.height = H * scale;
+      const ctx = canvas.getContext("2d");
+      ctx.scale(scale, scale);
+
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = "#244f8f";
+      ctx.fillRect(20, 16, W - 40, 40);
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 18px -apple-system, PingFang SC, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(`每周资产走势（截止 ${d.ust_as_of}，对比 ${d.ust_prev_week}）`, W / 2, 42);
+
+      const cols = [86, 225, 355, 485, 615, 740];
+      const headers = ["资产/指标", "本周五收盘", "上周五收盘", "本周变化", "MTD", "YTD"];
+      ctx.fillStyle = "#244f8f";
+      ctx.font = "bold 13px -apple-system, PingFang SC, sans-serif";
+      headers.forEach((h, i) => ctx.fillText(h, cols[i], 84));
+      ctx.strokeStyle = "#244f8f";
+      ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(20, 64); ctx.lineTo(W - 20, 64); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(20, 96); ctx.lineTo(W - 20, 96); ctx.stroke();
+
+      const rows = [
+        ...d.rates.map(r => [r.name, `${Number(r.close).toFixed(2)}%`, `${Number(r.prev_week).toFixed(2)}%`, fmtDelta(r.w, "bp"), fmtDelta(r.mtd, "bp"), fmtDelta(r.ytd, "bp"), r.w, "rate"]),
+        ["", "", "", "", "", "", 0, "rate"],
+        ...d.markets.map(m => [m.name, String(m.close), String(m.prev_week), fmtDelta(m.w, "%"), fmtDelta(m.mtd, "%"), fmtDelta(m.ytd, "%"), m.w, "price"])
+      ];
+
+      let y = 98;
+      const rh = 31;
+      rows.forEach((r, idx) => {
+        if (idx % 2 === 0 && r[0]) {
+          ctx.fillStyle = "#e8f0fa";
+          ctx.fillRect(20, y, W - 40, rh);
+        }
+        ctx.font = "13px ui-monospace, Menlo, sans-serif";
+        for (let ci = 0; ci < 6; ci++) {
+          ctx.fillStyle = ci === 0 ? "#244f8f" : (ci === 3 && r[0] ? deltaColor(r[6], r[7]) : "#162033");
+          ctx.fillText(r[ci], cols[ci], y + 20);
+        }
+        y += rh;
+      });
+      ctx.strokeStyle = "#244f8f";
+      ctx.beginPath(); ctx.moveTo(20, y); ctx.lineTo(W - 20, y); ctx.stroke();
+      ctx.fillStyle = "#6b7c93";
+      ctx.font = "11px -apple-system, PingFang SC, sans-serif";
+      ctx.textAlign = "left";
+      ctx.fillText("数据来源：美国财政部官网 (home.treasury.gov) 及全球市场官方日线收盘", 22, y + 24);
+
+      const link = document.createElement("a");
+      link.download = `weekly_overview_${d.ust_as_of}.png`;
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+      showToast("已导出「每周资产走势」高清 PNG");
+    }
+
+    // ---------- Markdown Builder ----------
+    function buildModuleMarkdown(modId) {
+      const d = activeData;
+      const meta = MODULE_META.find(m => m.id === modId);
+      const metrics = d.modules[modId] || [];
+      const comm = (d.commentary && d.commentary.modules && d.commentary.modules[modId]) || {};
+      const lines = [`## ${meta.num}、${meta.title}（截止 ${d.ust_as_of}）`, ""];
+      if (comm.headline) lines.push(`> **核心结论**：${comm.headline}`, "");
+      if (modId === "credit" && metrics.some(m => m.pct_10y !== undefined)) {
+        lines.push("| 指标 | 本周五收盘 | 上周五收盘 | 本周变化 | YTD | 近5年分位 | 近10年分位 |", "| :--- | ---: | ---: | ---: | ---: | ---: | ---: |");
+        metrics.forEach(m => {
+          lines.push(`| ${m.name} | ${fmtClose(m.close, m.unit)} | ${fmtClose(m.prev_week, m.unit)} | ${fmtDelta(m.w, m.delta_unit)} | ${fmtDelta(m.ytd, m.delta_unit)} | ${m.pct_5y !== undefined ? m.pct_5y + "%" : "—"} | ${m.pct_10y !== undefined ? m.pct_10y + "%" : "—"} |`);
+        });
+      } else {
+        lines.push("| 指标 | 本周五收盘 | 上周五收盘 | 本周变化 | YTD |", "| :--- | ---: | ---: | ---: | ---: |");
+        metrics.forEach(m => {
+          lines.push(`| ${m.name} | ${fmtClose(m.close, m.unit)} | ${fmtClose(m.prev_week, m.unit)} | ${fmtDelta(m.w, m.delta_unit)} | ${fmtDelta(m.ytd, m.delta_unit)} |`);
+        });
+      }
+      lines.push("", "**变化原因归因：**");
+      if (modId === "equities" && d.commentary && d.commentary.equity_valuations) {
+        const ev = d.commentary.equity_valuations;
+        lines.splice(lines.length - 2, 0, "", `**指数前瞻估值（12M Forward P/E，截至 ${ev.as_of || d.ust_as_of}）：** 标普500 **${ev.sp500_fwd_pe}**（${ev.sp500_note}）；纳斯达克100 **${ev.ndx_fwd_pe}**（${ev.ndx_note}）；标普500 股权风险溢价 **${ev.erp}**（${ev.erp_note}）。`);
+      }
+      (comm.drivers || []).forEach(dr => lines.push(`- ${dr}`));
+      if (modId === "fed" && Array.isArray(comm.fed_speeches) && comm.fed_speeches.length) {
+        const sortedSp = [...comm.fed_speeches].sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
+        lines.push("", "**过去1个月美联储官员讲话鹰鸽统计（按日期由近到远）：**");
+        sortedSp.forEach(sp => lines.push(`- \`${sp.date || ""}\` 【${sp.stance}】**${sp.name}**（${sp.role || ""}${sp.voter ? " · " + sp.voter : ""}）：${sp.summary}（出处：${sp.source_url ? `[${sp.source_name}](${sp.source_url})` : sp.source_name}）`));
+      }
+      if (modId === "fed" && comm.nfci_note) {
+        lines.push("", `**芝加哥联储 NFCI 传导监测：** ${comm.nfci_note}`);
+      }
+      if (comm.institutional_views && comm.institutional_views.length) {
+        const bList = comm.institutional_views.filter(v => v.stance_type === "bull");
+        const rList = comm.institutional_views.filter(v => v.stance_type !== "bull");
+        const bTitle = modId === "fed" ? "偏鸽 / 紧缩受限阵营" : "看多 / 积极配置阵营";
+        const rTitle = modId === "fed" ? "偏鹰 / 继续紧缩阵营" : "看空 / 谨慎防御阵营";
+        lines.push("", `**当周全球机构官网多空统计（共 ${comm.institutional_views.length} 家：${bTitle} ${bList.length} 家 vs ${rTitle} ${rList.length} 家）：**`);
+        if (bList.length) {
+          lines.push(`- **${bTitle}（${bList.length}家）**`);
+          bList.forEach(v => lines.push(`  - 【${v.stance}】**${v.institution}**（${v.date || ""}）：${v.summary}（官网出处：${v.source_url ? `[${v.source_name || v.institution}](${v.source_url})` : (v.source_name || v.institution)}）`));
+        }
+        if (rList.length) {
+          lines.push(`- **${rTitle}（${rList.length}家）**`);
+          rList.forEach(v => lines.push(`  - 【${v.stance}】**${v.institution}**（${v.date || ""}）：${v.summary}（官网出处：${v.source_url ? `[${v.source_name || v.institution}](${v.source_url})` : (v.source_name || v.institution)}）`));
+        }
+      }
+      if (comm.watchpoints && comm.watchpoints.length) {
+        lines.push("", `**下周关注：** ${comm.watchpoints.join("；")}`);
+      }
+      return lines.join("\n");
+    }
+
+    function buildSourcesRows(d) {
+      const yr = (d.ust_as_of || d.target_friday || "2026").slice(0, 4);
+      const ustUrl = `https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value=${yr}`;
+      const fredUrl = id => `https://fred.stlouisfed.org/series/${id}`;
+      const yfUrl = sym => `https://finance.yahoo.com/quote/${encodeURIComponent(sym)}`;
+
+      const fredMap = {
+        "EFFR (有效联邦基金利率)": { id: "EFFR", label: "FRED · NY Fed EFFR", url: fredUrl("EFFR") },
+        "SOFR (担保隔夜融资利率)": { id: "SOFR", label: "FRED · NY Fed SOFR", url: fredUrl("SOFR") },
+        "UST 2Y (政策预期锚)": { id: "2 Yr Par Yield", label: "美国财政部官网 (home.treasury.gov)", url: ustUrl },
+        "2s10s 期限利差": { id: "10Y - 2Y", label: "美国财政部官网计算 (home.treasury.gov)", url: ustUrl },
+        "10Y 实际利率 (TIPS)": { id: "DFII10", label: "FRED · 10Y TIPS Real Yield", url: fredUrl("DFII10") },
+        "10Y 通胀预期 (BEI)": { id: "T10YIE", label: "FRED · 10Y Breakeven Inflation", url: fredUrl("T10YIE") },
+        "30Y 固定房贷利率 (PMMS)": { id: "MORTGAGE30US", label: "FRED · Freddie Mac 30Y PMMS (周度)", url: fredUrl("MORTGAGE30US") },
+        "30Y 房贷 - 10Y 美债利差": { id: "PMMS - UST10Y", label: "FRED PMMS & 美国财政部官网", url: fredUrl("MORTGAGE30US") },
+        "MBB (机构 MBS ETF)": { id: "MBB", label: "Yahoo Finance / iShares MBS ETF", url: yfUrl("MBB") },
+        "MOVE 指数 (美债波动率)": { id: "^MOVE", label: "ICE BofA MOVE Index (NYSE / Yahoo)", url: yfUrl("^MOVE") },
+        "美国投资级利差 (US IG OAS)": { id: "BAMLC0A0CM", label: "FRED · ICE BofA US Corporate OAS (含10年官方历史归档)", url: fredUrl("BAMLC0A0CM") },
+        "美国高收益利差 (US HY OAS)": { id: "BAMLH0A0HYM2", label: "FRED · ICE BofA US High Yield OAS (含10年官方历史归档)", url: fredUrl("BAMLH0A0HYM2") },
+        "标普 500 (S&P 500)": { id: "SP500", label: "FRED · S&P Dow Jones Official (SP500)", url: fredUrl("SP500") },
+        "纳斯达克 100 (NDX)": { id: "NASDAQ100", label: "FRED · Nasdaq Official (NASDAQ100)", url: fredUrl("NASDAQ100") },
+        "VIX 恐慌指数": { id: "VIXCLS", label: "FRED · CBOE VIX Close", url: fredUrl("VIXCLS") }
+      };
+
+      const mktMap = {
+        "DXY":  { id: "DX-Y.NYB", label: "Yahoo Finance · ICE DXY", url: yfUrl("DX-Y.NYB") },
+        "GOLD": { id: "GC=F",     label: "Yahoo Finance · COMEX Gold", url: yfUrl("GC=F") },
+        "WTI":  { id: "CL=F",     label: "Yahoo Finance · NYMEX WTI", url: yfUrl("CL=F") },
+        "S&P":  { id: "^GSPC",    label: "Yahoo Finance · S&P 500", url: yfUrl("^GSPC") }
+      };
+
+      const rows = [];
+      rows.push({
+        mod: "每周资产走势",
+        name: "美国国债收益率曲线 (2Y/5Y/10Y/30Y)",
+        asOf: d.ust_as_of || d.target_friday,
+        prev: d.ust_prev_week || "—",
+        code: "Daily Par Yield",
+        label: "美国财政部官网 (home.treasury.gov)",
+        url: ustUrl
+      });
+      (d.markets || []).forEach(m => {
+        if (m.name === "S&P") return; // listed under 美股周报
+        const info = mktMap[m.name] || { id: m.secid || "—", label: m.source || "全球市场日线", url: "" };
+        rows.push({
+          mod: "每周资产走势",
+          name: m.name,
+          asOf: m.as_of || d.target_friday,
+          prev: m.prev_week_date || d.ust_prev_week || "—",
+          code: info.id,
+          label: info.label,
+          url: info.url
+        });
+      });
+
+      const modLabels = { fed: "美联储观察", rates: "利率周报", mbs: "机构MBS周报", credit: "信用周报", equities: "美股周报" };
+      ["fed", "rates", "mbs", "credit", "equities"].forEach(mid => {
+        ((d.modules && d.modules[mid]) || []).forEach(m => {
+          const info = fredMap[m.name] || { id: m.secid || "—", label: m.source || "—", url: "" };
+          rows.push({
+            mod: modLabels[mid],
+            name: m.name,
+            asOf: m.as_of || d.target_friday,
+            prev: m.prev_week_date || d.ust_prev_week || "—",
+            code: info.id,
+            label: info.label,
+            url: info.url
+          });
+        });
+      });
+
+      rows.push({
+        mod: "美联储观察",
+        name: "FOMC 利率期货隐含概率",
+        asOf: d.ust_as_of || d.target_friday,
+        prev: d.ust_prev_week || "—",
+        code: "FedWatch",
+        label: "CME Group FedWatch Tool",
+        url: "https://www.cmegroup.com/markets/interest-rates/cme-fedwatch-tool.html"
+      });
+      if (d.sofr_curve) {
+        rows.push({
+          mod: "美联储观察",
+          name: "CME Term SOFR 期限曲线 (1M/3M/6M/12M)",
+          asOf: d.sofr_curve.latest_date || d.target_friday,
+          prev: d.sofr_curve.friday_date || d.ust_prev_week || "—",
+          code: "Term SOFR",
+          label: "CME Term SOFR (global-rates.com)",
+          url: "https://www.global-rates.com/en/interest-rates/cme-term-sofr/"
+        });
+      }
+      if (d.nfci) {
+        rows.push({
+          mod: "美联储观察",
+          name: "芝加哥联储金融条件指数及三分项 (NFCI / Risk / Credit / Leverage)",
+          asOf: d.nfci.as_of || d.target_friday,
+          prev: d.nfci.prev_week_date || d.ust_prev_week || "—",
+          code: "NFCI / RISK / CREDIT / LEV",
+          label: "FRED · Chicago Fed NFCI (周度官方)",
+          url: fredUrl("NFCI")
+        });
+      }
+      if (d.commentary && d.commentary.mbs_oas) {
+        const mo = d.commentary.mbs_oas;
+        rows.push({
+          mod: "机构MBS周报",
+          name: "机构 MBS OAS / Current Coupon 利差",
+          asOf: mo.as_of || d.ust_as_of || d.target_friday,
+          prev: "周度机构研报校对",
+          code: "MBS OAS / CC",
+          label: mo.source_label || "PIMCO / Morgan Stanley / Bloomberg 周度跟踪",
+          url: mo.source_url || "https://www.pimco.com/us/en/insights"
+        });
+      }
+      if (d.commentary && d.commentary.equity_valuations) {
+        const ev = d.commentary.equity_valuations;
+        rows.push({
+          mod: "美股周报",
+          name: "标普500 / 纳指100 前瞻市盈率 (12M Fwd P/E)",
+          asOf: ev.as_of || d.ust_as_of || d.target_friday,
+          prev: "周度/历史均值对比",
+          code: "Fwd 12M P/E",
+          label: ev.source_label || "FactSet Earnings Insight / MacroMicro",
+          url: ev.source_url || "https://insight.factset.com/topic/earnings"
+        });
+      }
+      return rows;
+    }
+
+    function buildViewSourcesRows(d) {
+      const modLabels = { fed: "美联储观察", rates: "利率周报", mbs: "机构MBS周报", credit: "信用周报", equities: "美股周报" };
+      const rows = [];
+      ["fed", "rates", "mbs", "credit", "equities"].forEach(mid => {
+        const comm = d.commentary && d.commentary.modules && d.commentary.modules[mid];
+        const views = (comm && comm.institutional_views) || [];
+        views.forEach(v => {
+          rows.push({
+            mod: modLabels[mid],
+            institution: v.institution || "—",
+            stance: v.stance || "—",
+            stance_type: v.stance_type || "bull",
+            date: v.date || "—",
+            source_name: v.source_name || `${v.institution} Research`,
+            source_url: v.source_url || ""
+          });
+        });
+      });
+      return rows;
+    }
+
+    function renderSourcesSection(d) {
+      const metaEl = document.getElementById("audit-meta");
+      const fwList = Array.isArray(d.freshness_warnings) ? d.freshness_warnings : [];
+      const freshHtml = fwList.length === 0
+        ? `<span style="color:#14804a">✓ 全部接口已对齐至最新定盘日</span>`
+        : `<span style="color:#cf2a2a">⚠ ${fwList.length} 项存在滞后：${escapeHtml(fwList.join("；"))}</span>`;
+      metaEl.innerHTML = `
+        <div><div class="am-k">目标周报截止日 (周五)</div><div class="am-v">${escapeHtml(d.target_friday || "—")}</div></div>
+        <div><div class="am-k">美债实际定盘日 / 上周对比日</div><div class="am-v">${escapeHtml(d.ust_as_of || "—")} vs ${escapeHtml(d.ust_prev_week || "—")}</div></div>
+        <div><div class="am-k">MTD / YTD 基准日</div><div class="am-v">${escapeHtml(d.ust_prev_month || "—")} / ${escapeHtml(d.ust_prev_year || "—")}</div></div>
+        <div><div class="am-k">脚本拉取与更新时间</div><div class="am-v">${escapeHtml((d.generated_at || "—").replace("T", " "))}</div></div>
+        <div style="grid-column:1/-1;border-top:1px dashed #d5e0ef;padding-top:6px;"><span class="am-k">数据时效自动核验：</span><span class="am-v" style="font-size:12px">${freshHtml}</span></div>
+      `;
+      const tbody = document.getElementById("sources-body");
+      const rows = buildSourcesRows(d);
+      tbody.innerHTML = rows.map(r => `
+        <tr>
+          <td style="font-weight:600;color:var(--brand)">${escapeHtml(r.mod)}</td>
+          <td>${escapeHtml(r.name)}</td>
+          <td class="mono">${escapeHtml(r.asOf)}</td>
+          <td class="mono" style="color:var(--muted)">${escapeHtml(r.prev)}</td>
+          <td class="mono">${escapeHtml(r.code)}</td>
+          <td>${r.url ? `<a class="src-link" href="${r.url}" target="_blank" rel="noopener noreferrer">${escapeHtml(r.label)} ↗</a>` : escapeHtml(r.label)}</td>
+        </tr>
+      `).join("");
+
+      const vtbody = document.getElementById("view-sources-body");
+      const vRows = buildViewSourcesRows(d);
+      const uniqueInsts = new Set(vRows.map(v => String(v.institution).split(/[（(]/)[0].trim())).size;
+      const vsTitleEl = document.getElementById("views-sources-title");
+      if (vsTitleEl) {
+        vsTitleEl.textContent = `2. 当周全球机构官网多空统计与观点出处（共 ${vRows.length} 条观点 · 覆盖 ${uniqueInsts} 家机构 · 100% 机构官网直采）`;
+      }
+      const vsStripEl = document.getElementById("views-summary-strip");
+      if (vsStripEl) {
+        const modCfg = [
+          { id: "fed", label: "美联储路径", bLbl: "偏鸽", rLbl: "偏鹰" },
+          { id: "rates", label: "美债利率", bLbl: "看多", rLbl: "看空" },
+          { id: "mbs", label: "机构 MBS", bLbl: "看多", rLbl: "谨慎" },
+          { id: "credit", label: "美国信用债", bLbl: "看多", rLbl: "看空" },
+          { id: "equities", label: "美股权益", bLbl: "看多", rLbl: "看空" }
+        ];
+        vsStripEl.innerHTML = modCfg.map(mc => {
+          const list = (d.commentary && d.commentary.modules && d.commentary.modules[mc.id] && d.commentary.modules[mc.id].institutional_views) || [];
+          const nb = list.filter(x => x.stance_type === "bull").length;
+          const nr = list.length - nb;
+          return `
+            <div class="vs-pill">
+              <div class="vs-k">${mc.label}（共 ${list.length} 家）</div>
+              <div class="vs-v"><span style="color:#14804a">${mc.bLbl} ${nb}</span> <span style="color:#94a3b8;font-weight:400">vs</span> <span style="color:#cf2a2a">${mc.rLbl} ${nr}</span></div>
+            </div>
+          `;
+        }).join("");
+      }
+      vtbody.innerHTML = vRows.map(v => {
+        const cls = v.stance_type === "bull" ? "bull" : "bear";
+        return `
+          <tr>
+            <td style="font-weight:600;color:var(--brand)">${escapeHtml(v.mod)}</td>
+            <td style="font-weight:600">${escapeHtml(v.institution)}</td>
+            <td><span class="stance-pill ${cls}">${escapeHtml(v.stance)}</span></td>
+            <td class="mono">${escapeHtml(v.date)}</td>
+            <td>${v.source_url ? `<a class="src-link" href="${v.source_url}" target="_blank" rel="noopener noreferrer">${escapeHtml(v.source_name)} ↗</a>` : escapeHtml(v.source_name)}</td>
+          </tr>
+        `;
+      }).join("");
+
+      const stbody = document.getElementById("speech-sources-body");
+      const allSpeechRows = buildSpeechSourcesRows(d);
+      stbody.innerHTML = allSpeechRows.map(sp => {
+        const sCls = sp.stance_type === "hawk" ? "stance-hawk" : (sp.stance_type === "dove" ? "stance-dove" : "stance-neutral");
+        const sUrl = sp.source_url || "https://www.federalreserve.gov/newsevents/speeches.htm";
+        const sName = sp.source_name || "Federal Reserve Official Speeches";
+        return `
+          <tr>
+            <td style="font-weight:600;color:var(--brand)">${escapeHtml(sp.name)}</td>
+            <td>${escapeHtml(sp.role || "")}${sp.voter ? ` · ${escapeHtml(sp.voter)}` : ""}</td>
+            <td><span class="stance-pill ${sCls}">${escapeHtml(sp.stance || "")}</span></td>
+            <td class="mono">${escapeHtml(sp.date || "—")}</td>
+            <td><a class="src-link" href="${sUrl}" target="_blank" rel="noopener noreferrer">${escapeHtml(sName)} ↗</a></td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function buildSpeechSourcesRows(d) {
+      const fedComm = (d.commentary && d.commentary.modules && d.commentary.modules.fed) || {};
+      const speeches = [...(fedComm.fed_speeches || [])].sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
+      const fomcRow = fedComm.fomc_minutes_source ? [{
+        name: fedComm.fomc_minutes_source.title || "FOMC 会议声明 / 纪要",
+        role: "美联储 FOMC 官方文件",
+        voter: "",
+        stance: "官方政策文件",
+        stance_type: "neutral",
+        date: fedComm.fomc_minutes_source.date || d.ust_as_of,
+        source_name: fedComm.fomc_minutes_source.source_name || "Federal Reserve FOMC Calendars & Minutes",
+        source_url: fedComm.fomc_minutes_source.source_url || "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+      }] : [];
+      return [...fomcRow, ...speeches];
+    }
+
+    function buildFullMarkdown() {
+      const d = activeData;
+      const parts = [
+        `# 美国利率和多资产周度看板（截止 ${d.ust_as_of}，对比 ${d.ust_prev_week}）`,
+        "",
+        d.commentary && d.commentary.executive_summary ? `**本周核心主线**：${d.commentary.executive_summary}` : "",
+        "",
+        "## 一、每周资产走势",
+        "| 资产 | 本周五收盘 | 上周五收盘 | 本周变化 | MTD | YTD |",
+        "| :--- | ---: | ---: | ---: | ---: | ---: |",
+        ...d.rates.map(r => `| ${r.name} | ${Number(r.close).toFixed(2)}% | ${Number(r.prev_week).toFixed(2)}% | ${fmtDelta(r.w, "bp")} | ${fmtDelta(r.mtd, "bp")} | ${fmtDelta(r.ytd, "bp")} |`),
+        ...d.markets.map(m => `| ${m.name} | ${m.close} | ${m.prev_week} | ${fmtDelta(m.w, "%")} | ${fmtDelta(m.mtd, "%")} | ${fmtDelta(m.ytd, "%")} |`),
+        ""
+      ];
+      MODULE_META.forEach(m => parts.push(buildModuleMarkdown(m.id), ""));
+      const sRows = buildSourcesRows(d);
+      const vRows = buildViewSourcesRows(d);
+      const spRows = buildSpeechSourcesRows(d);
+      parts.push(
+        "## 附、数据源与时间点",
+        `> 数据抓取时间：${(d.generated_at || "").replace("T", " ")} | 目标周五：${d.target_friday} | MTD 基准：${d.ust_prev_month} | YTD 基准：${d.ust_prev_year}`,
+        "",
+        "### 1. 量化市场指标原始数据源",
+        "| 模块 | 指标 | 本周数据日 | 上周对比日 | 官方代码 | 原始链接 |",
+        "| :--- | :--- | :--- | :--- | :--- | :--- |",
+        ...sRows.map(r => `| ${r.mod} | ${r.name} | ${r.asOf} | ${r.prev} | \`${r.code}\` | ${r.url ? `[${r.label}](${r.url})` : r.label} |`),
+        "",
+        "### 2. 当周机构观点来源与发布时间",
+        "| 模块 | 机构 | 多空立场 | 发布日期 | 观点出处 |",
+        "| :--- | :--- | :--- | :--- | :--- |",
+        ...vRows.map(v => `| ${v.mod} | ${v.institution} | ${v.stance} | ${v.date} | ${v.source_url ? `[${v.source_name}](${v.source_url})` : v.source_name} |`),
+        "",
+        "### 3. 美联储纪要与官员讲话出处及时间点",
+        "| 官员 / 文件 | 职务 / 票委 | 倾向 | 讲话/发布日期 | 官方场合与原始出处 |",
+        "| :--- | :--- | :--- | :--- | :--- |",
+        ...spRows.map(sp => `| ${sp.name} | ${sp.role || ""}${sp.voter ? " · " + sp.voter : ""} | ${sp.stance || ""} | ${sp.date || "—"} | ${sp.source_url ? `[${sp.source_name}](${sp.source_url})` : sp.source_name} |`),
+        ""
+      );
+      return parts.join("\n");
+    }
+
+    // ---------- Main Render ----------
+    function applyTabVisibility() {
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === activeTab);
+      });
+      document.querySelectorAll("section.card[data-module]").forEach(sec => {
+        const show = activeTab === "all" || sec.dataset.module === activeTab;
+        sec.classList.toggle("hidden", !show);
+      });
+      // Re-draw visible charts after layout update
+      requestAnimationFrame(() => {
+        Object.entries(chartStates).forEach(([id, st]) => {
+          const parentMod = id === "nfci" ? "fed" : (id === "move" ? "mbs" : id);
+          if (activeTab === "all" || activeTab === parentMod) {
+            drawYtdChart(st.canvas, st.cfg, null, st);
+          }
+        });
+        if ((activeTab === "all" || activeTab === "fed") && activeData && activeData.sofr_curve) {
+          drawSofrCurveChart(document.getElementById("canvas-sofr-curve"), activeData.sofr_curve);
+        }
+      });
+    }
+
+    function render() {
+      if (!activeData) return;
+      const d = activeData;
+
+      document.getElementById("topbar-sub").textContent =
+        `截止 ${d.ust_as_of}（对比上周五 ${d.ust_prev_week}） · ${d.ust_as_of.slice(0,4)}年全年走势图 + 机构级变动归因`;
+      document.getElementById("mode-btn").textContent = MODES[modeIdx].label;
+
+      // Executive Summary (Categorized Card Layout)
+      const execEl = document.getElementById("exec-box");
+      const execItems = d.commentary && Array.isArray(d.commentary.executive_summary_items) && d.commentary.executive_summary_items.length
+        ? d.commentary.executive_summary_items
+        : null;
+      if (execItems) {
+        const clsMap = { theme: "cat-theme", rates: "cat-rates", risk: "cat-risk", views: "cat-views" };
+        execEl.innerHTML = `
+          <div class="exec-header">
+            <span class="exec-title">本周核心主线（分类速览）</span>
+            <span class="exec-date">周期：${escapeHtml(d.ust_prev_week || "")} → ${escapeHtml(d.ust_as_of || d.target_friday || "")}</span>
+          </div>
+          <div class="exec-grid">
+            ${execItems.map(it => `
+              <div class="exec-item">
+                <span class="cat-pill ${clsMap[it.type] || "cat-theme"}">${escapeHtml(it.category)}</span>${escapeHtml(it.text)}
+              </div>
+            `).join("")}
+          </div>
+        `;
+      } else {
+        const execTxt = (d.commentary && d.commentary.executive_summary) || "本周数据已更新。";
+        execEl.innerHTML = `<div class="exec-header"><span class="exec-title">本周核心主线</span></div><div style="font-size:13.8px;line-height:1.65">${escapeHtml(execTxt)}</div>`;
+      }
+
+      // Top KPIs
+      document.getElementById("kpi-date").textContent = d.ust_as_of || d.target_friday;
+      document.getElementById("kpi-prev-date").textContent = `对比上周五：${d.ust_prev_week || "—"}`;
+
+      const r2 = d.rates.find(x => x.name === "UST 2Y");
+      const r10 = d.rates.find(x => x.name === "UST 10Y");
+      if (r2) {
+        const el2 = document.getElementById("kpi-2y-w");
+        el2.textContent = fmtDelta(r2.w, "bp");
+        el2.style.color = deltaColor(r2.w);
+        document.getElementById("kpi-2y-sub").textContent =
+          `收盘 ${Number(r2.close).toFixed(2)}% · YTD ${fmtDelta(r2.ytd, "bp")}`;
+      }
+      if (r10) {
+        const el = document.getElementById("kpi-10y-w");
+        el.textContent = fmtDelta(r10.w, "bp");
+        el.style.color = deltaColor(r10.w);
+        const sp = r2 ? Math.round((r10.close - r2.close) * 100) : null;
+        document.getElementById("kpi-10y-sub").textContent =
+          `收盘 ${Number(r10.close).toFixed(2)}% · 2s10s ${sp !== null ? (sp >= 0 ? "+" : "") + sp + " bp" : "—"}`;
+      }
+
+      const r30 = d.rates.find(x => x.name === "UST 30Y");
+      if (r30) {
+        const el30 = document.getElementById("kpi-30y-w");
+        el30.textContent = fmtDelta(r30.w, "bp");
+        el30.style.color = deltaColor(r30.w);
+        document.getElementById("kpi-30y-sub").textContent =
+          `收盘 ${Number(r30.close).toFixed(2)}% · YTD ${fmtDelta(r30.ytd, "bp")}`;
+      }
+
+      const ig = d.modules.credit && d.modules.credit[0];
+      const hy = d.modules.credit && d.modules.credit[1];
+      if (ig) {
+        const el = document.getElementById("kpi-ig-w");
+        el.textContent = fmtDelta(ig.w, "bp");
+        el.style.color = deltaColor(ig.w);
+        document.getElementById("kpi-ig-sub").textContent =
+          `收盘 ${ig.close} bp · YTD ${fmtDelta(ig.ytd, "bp")}`;
+      }
+      if (hy) {
+        const el = document.getElementById("kpi-hy-w");
+        el.textContent = fmtDelta(hy.w, "bp");
+        el.style.color = deltaColor(hy.w);
+        document.getElementById("kpi-hy-sub").textContent =
+          `收盘 ${hy.close} bp · YTD ${fmtDelta(hy.ytd, "bp")}`;
+      }
+
+      const spx = d.markets.find(x => x.name === "S&P");
+      const ndx = d.modules.equities && d.modules.equities[1];
+      const vix = d.modules.equities && d.modules.equities[2];
+      if (spx) {
+        const el = document.getElementById("kpi-spx-w");
+        el.textContent = fmtDelta(spx.w, "%");
+        el.style.color = deltaColor(spx.w, "price");
+        document.getElementById("kpi-spx-sub").textContent =
+          `收盘 ${spx.close} · YTD ${fmtDelta(spx.ytd, "%")}`;
+      }
+      if (ndx) {
+        const el = document.getElementById("kpi-ndx-w");
+        el.textContent = fmtDelta(ndx.w, "%");
+        el.style.color = deltaColor(ndx.w, "price");
+        document.getElementById("kpi-ndx-sub").textContent =
+          `收盘 ${ndx.close} · VIX ${vix ? vix.close : "—"}`;
+      }
+
+      // Overview Table
+      const rb = document.getElementById("rates-body");
+      const mb = document.getElementById("markets-body");
+      rb.innerHTML = "";
+      mb.innerHTML = "";
+      d.rates.forEach(r => {
+        const tr = document.createElement("tr");
+        tr.className = "data-row";
+        tr.innerHTML = `
+          <td>${r.name}</td>
+          <td>${Number(r.close).toFixed(2)}%</td>
+          <td style="color:var(--muted)">${r.prev_week !== undefined ? Number(r.prev_week).toFixed(2) + "%" : "—"}</td>
+          <td style="color:${deltaColor(r.w, "rate")};font-weight:700">${fmtDelta(r.w, "bp")}</td>
+          <td style="color:${deltaColor(r.mtd, "rate")}">${fmtDelta(r.mtd, "bp")}</td>
+          <td style="color:${deltaColor(r.ytd, "rate")}">${fmtDelta(r.ytd, "bp")}</td>
+        `;
+        rb.appendChild(tr);
+      });
+      d.markets.forEach(m => {
+        const tr = document.createElement("tr");
+        tr.className = "data-row";
+        tr.innerHTML = `
+          <td>${m.name}</td>
+          <td>${m.close}</td>
+          <td style="color:var(--muted)">${m.prev_week !== undefined ? m.prev_week : "—"}</td>
+          <td style="color:${deltaColor(m.w, "price")};font-weight:700">${fmtDelta(m.w, "%")}</td>
+          <td style="color:${deltaColor(m.mtd, "price")}">${fmtDelta(m.mtd, "%")}</td>
+          <td style="color:${deltaColor(m.ytd, "price")}">${fmtDelta(m.ytd, "%")}</td>
+        `;
+        mb.appendChild(tr);
+      });
+
+      // 5 Analytical Modules
+      const container = document.getElementById("modules-container");
+      container.innerHTML = "";
+      MODULE_META.forEach(meta => {
+        const metrics = (d.modules && d.modules[meta.id]) || [];
+        const chartCfg = d.charts && d.charts[meta.id];
+        const comm = (d.commentary && d.commentary.modules && d.commentary.modules[meta.id]) || { headline: "", drivers: [], watchpoints: [] };
+
+        const sec = document.createElement("section");
+        sec.className = "card";
+        sec.dataset.module = meta.id;
+
+        const metricsHtml = metrics.map(m => {
+          const rangeStr = (m.min_5y !== undefined && m.max_5y !== undefined)
+            ? `${fmtClose(m.min_5y, m.unit)}–${fmtClose(m.max_5y, m.unit)}`
+            : "";
+          const range10Str = (m.min_10y !== undefined && m.max_10y !== undefined)
+            ? `${fmtClose(m.min_10y, m.unit)}–${fmtClose(m.max_10y, m.unit)}`
+            : "";
+          const showPct5 = (meta.id === "rates" || meta.id === "mbs" || meta.id === "credit") && m.pct_5y !== undefined;
+          const showPct10 = meta.id === "credit" && m.pct_10y !== undefined;
+          const mKind = m.delta_unit === "%" ? "price" : "rate";
+          let avg10Html = "";
+          if (meta.id === "credit" && m.avg_10y !== undefined) {
+            const diff10 = Math.round(m.close - m.avg_10y);
+            const posTxt = diff10 < 0 ? `低于均值 ${Math.abs(diff10)} bp` : (diff10 > 0 ? `高于均值 ${diff10} bp` : "持平均值");
+            const prevPctTxt = m.prev_pct_10y !== undefined ? ` · 上周五 ${fmtClose(m.prev_week, m.unit)} 处10Y ${m.prev_pct_10y}%分位` : "";
+            const avgCol = diff10 <= 0 ? "#14804a" : "#cf2a2a";
+            avg10Html = `<div class="m-sub" style="color:${avgCol};font-weight:600;margin-top:4px">近10年均值 ${m.avg_10y} bp（当前${posTxt}${prevPctTxt}）</div>`;
+          }
+          return `
+            <div class="metric-pill">
+              <div class="m-name">${escapeHtml(m.name)}</div>
+              <div class="m-main">
+                <span class="m-close">${fmtClose(m.close, m.unit)}</span>
+                <span class="m-wow" style="color:${deltaColor(m.w, mKind)}">周 ${fmtDelta(m.w, m.delta_unit)}</span>
+              </div>
+              <div class="m-sub">上周五 ${fmtClose(m.prev_week, m.unit)} · MTD ${fmtDelta(m.mtd, m.delta_unit)} · YTD ${fmtDelta(m.ytd, m.delta_unit)}</div>
+              <div class="m-sub" style="color:#64748b">截至 ${escapeHtml(m.as_of || d.ust_as_of)} · 出处：${escapeHtml(m.source || "官方源")}</div>
+              ${avg10Html}
+              ${showPct5 ? renderPctBar(m.pct_5y, rangeStr, "近5年分位") : ""}
+              ${showPct10 ? renderPctBar(m.pct_10y, range10Str, "近10年分位") : ""}
+            </div>
+          `;
+        }).join("");
+
+        let ratesPctHtml = "";
+        if (meta.id === "rates" && Array.isArray(d.rates) && d.rates.some(r => r.pct_5y !== undefined)) {
+          ratesPctHtml = `
+            <div class="rates-pct-strip">
+              ${d.rates.map(r => {
+                const rng = (r.min_5y !== undefined && r.max_5y !== undefined)
+                  ? `${Number(r.min_5y).toFixed(2)}%–${Number(r.max_5y).toFixed(2)}%`
+                  : "";
+                return `
+                  <div class="rates-pct-item">
+                    <div class="rp-top">
+                      <span>${escapeHtml(r.name)}</span>
+                      <span class="rp-val">${Number(r.close).toFixed(2)}%</span>
+                    </div>
+                    ${renderPctBar(r.pct_5y, rng)}
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          `;
+        }
+
+        let fedWatchHtml = "";
+        if (meta.id === "fed" && d.commentary && d.commentary.fedwatch) {
+          const fw = d.commentary.fedwatch;
+          fedWatchHtml = `
+            <div class="fedwatch-bar">
+              <div><div class="fw-label">当前目标利率区间</div><div class="fw-val">${escapeHtml(fw.target_range || "3.75% – 4.00%")}</div></div>
+              <div><div class="fw-label">下一次利率决议时间</div><div class="fw-val">${escapeHtml(fw.next_meeting)}</div></div>
+              <div><div class="fw-label">下次会议加息概率 (FedWatch)</div><div class="fw-val">${escapeHtml(fw.implied_action)}</div></div>
+              <div><div class="fw-label">后续加息次数与路径预期</div><div class="fw-val">${escapeHtml(fw.year_end_expectation)}</div></div>
+              <div class="fw-note">备注：目标区间与决议日程源自美联储 FOMC 官方公告；加息次数及隐含概率源自 <strong>CME FedWatch（联邦基金利率期货定价）</strong>。</div>
+            </div>
+          `;
+        }
+
+        let mbsExtraHtml = "";
+        if (meta.id === "mbs") {
+          const mo = d.commentary && d.commentary.mbs_oas;
+          const oasBarHtml = mo ? `
+            <div class="fedwatch-bar" style="grid-template-columns:repeat(3,1fr);margin-top:-2px;">
+              <div><div class="fw-label">机构 MBS OAS / CC 利差定位</div><div class="fw-val">${escapeHtml(mo.oas_level)}</div></div>
+              <div><div class="fw-label">早偿与负凸性状态</div><div class="fw-val">${escapeHtml(mo.convexity_note)}</div></div>
+              <div><div class="fw-label">MOVE 波动率联动催化</div><div class="fw-val">${escapeHtml(mo.move_link)}</div></div>
+              <div class="fw-note">备注：因 Bloomberg / ICE BofA 机构 MBS OAS 属商业付费指数，此处采用当周一线机构周报披露的 OAS / Current Coupon 利差跟踪（截至 ${escapeHtml(mo.as_of || d.ust_as_of)}），配合下方官方 MOVE 波动率 5 年走势图交叉验证。</div>
+            </div>
+          ` : "";
+          const mvChart = d.charts && d.charts.move;
+          let moveChartHtml = "";
+          if (mvChart) {
+            const mvYears = Array.from(new Set(getUnifiedDates(mvChart).map(ds => ds.slice(0, 4)))).sort();
+            const mvLatestYr = mvYears.length ? mvYears[mvYears.length - 1] : "2026";
+            moveChartHtml = `
+              <div class="chart-box" style="margin-top:2px;">
+                <div class="chart-top">
+                  <div class="chart-title">${escapeHtml(mvChart.title)}</div>
+                  <div class="chart-legend">${mvChart.series.map(s => `<span class="legend-item"><span class="legend-dot" style="background:${s.color}"></span>${escapeHtml(s.name)}</span>`).join("")}</div>
+                </div>
+                <div class="chart-canvas-wrap" style="height:205px;">
+                  <canvas class="ytd-canvas" id="canvas-move"></canvas>
+                  <div class="chart-tooltip" id="tip-move"></div>
+                </div>
+                <div class="range-bar">
+                  <div class="range-top">
+                    <div class="range-presets">
+                      <button class="range-pill active" data-rpreset="move" data-key="ytd">今年 (${mvLatestYr})</button>
+                      ${mvYears.slice(0, -1).reverse().map(y => `<button class="range-pill" data-rpreset="move" data-key="${y}">${y}年</button>`).join("")}
+                      <button class="range-pill" data-rpreset="move" data-key="3y">近3年</button>
+                      <button class="range-pill" data-rpreset="move" data-key="all">全部 (${mvYears[0]}–${mvLatestYr})</button>
+                    </div>
+                    <div class="range-dates" id="rdates-move">—</div>
+                  </div>
+                  <div class="dual-slider">
+                    <div class="dual-track"></div>
+                    <div class="dual-fill" id="rfill-move"></div>
+                    <input type="range" id="rmin-move" aria-label="MOVE 起始时间" />
+                    <input type="range" id="rmax-move" aria-label="MOVE 结束时间" />
+                  </div>
+                </div>
+              </div>
+            `;
+          }
+          mbsExtraHtml = oasBarHtml + moveChartHtml;
+        }
+
+        let creditLtHtml = "";
+        if (meta.id === "credit" && metrics.some(m => m.pct_10y !== undefined)) {
+          creditLtHtml = `
+            <div style="font-size:11.5px;color:var(--muted);background:#f0f5fc;border:1px solid #c9dbf2;border-radius:8px;padding:7px 12px;margin:-4px 0 12px;line-height:1.5;">
+              口径说明：投资级与高收益级均统一采用 <strong>FRED ICE BofA 官方全指数 OAS</strong>（<span class="mono">BAMLC0A0CM</span> / <span class="mono">BAMLH0A0HYM2</span>）；针对 FRED 实时接口的近 3 年滚动窗口限制，已合并经重叠交易日零误差校验的 2015–2023 官方历史归档，完整还原真实近 5 年与近 10 年历史分位数及 2022–2026 全区间走势。
+            </div>
+          `;
+        }
+
+        let valuationHtml = "";
+        if (meta.id === "equities" && d.commentary && d.commentary.equity_valuations) {
+          const ev = d.commentary.equity_valuations;
+          valuationHtml = `
+            <div class="valuation-bar">
+              <div>
+                <div class="val-k">标普 500 前瞻估值 (12M Fwd P/E)</div>
+                <div class="val-v">${escapeHtml(ev.sp500_fwd_pe)}</div>
+                <div class="val-sub">${escapeHtml(ev.sp500_note)}</div>
+                ${ev.sp500_pct_5y !== undefined ? renderPctBar(ev.sp500_pct_5y, ev.sp500_range_5y || "") : ""}
+              </div>
+              <div>
+                <div class="val-k">纳斯达克 100 前瞻估值 (12M Fwd P/E)</div>
+                <div class="val-v">${escapeHtml(ev.ndx_fwd_pe)}</div>
+                <div class="val-sub">${escapeHtml(ev.ndx_note)}</div>
+                ${ev.ndx_pct_5y !== undefined ? renderPctBar(ev.ndx_pct_5y, ev.ndx_range_5y || "") : ""}
+              </div>
+              <div>
+                <div class="val-k">标普 500 股权风险溢价 (ERP)</div>
+                <div class="val-v">${escapeHtml(ev.erp)}</div>
+                <div class="val-sub">${escapeHtml(ev.erp_note)}</div>
+              </div>
+            </div>
+          `;
+        }
+
+        let sofrCurveHtml = "";
+        if (meta.id === "fed" && d.sofr_curve && d.sofr_curve.latest_values) {
+          const sc = d.sofr_curve;
+          const showFri = sc.friday_date && sc.friday_date !== sc.latest_date;
+          sofrCurveHtml = `
+            <div class="chart-box" style="margin-top:-2px;">
+              <div class="chart-top">
+                <div class="chart-title">${escapeHtml(sc.title)}</div>
+                <div class="chart-legend">
+                  <span class="legend-item"><span class="legend-dot" style="background:#244f8f"></span>最新定盘 (${escapeHtml(sc.latest_date)})</span>
+                  ${showFri ? `<span class="legend-item"><span class="legend-dot" style="background:#64748b"></span>上周五收盘 (${escapeHtml(sc.friday_date)})</span>` : ""}
+                </div>
+              </div>
+              <div class="chart-canvas-wrap" style="height:200px;">
+                <canvas class="ytd-canvas" id="canvas-sofr-curve"></canvas>
+              </div>
+            </div>
+          `;
+        }
+
+        const legendHtml = chartCfg ? chartCfg.series.map(s =>
+          `<span class="legend-item"><span class="legend-dot" style="background:${s.color}"></span>${escapeHtml(s.name)}</span>`
+        ).join("") : "";
+
+        // Fed Watch Part 2 (Fed Speak Tracker Table) & Part 3 (Financial Conditions NFCI)
+        let fedSpeakHtml = "";
+        let fedNfciHtml = "";
+        if (meta.id === "fed") {
+          const rawSpeeches = (comm.fed_speeches && Array.isArray(comm.fed_speeches)) ? comm.fed_speeches : [];
+          const speeches = [...rawSpeeches].sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
+          if (speeches.length) {
+            const cntHawk = speeches.filter(s => s.stance_type === "hawk").length;
+            const cntNeutral = speeches.filter(s => s.stance_type === "neutral").length;
+            const cntDove = speeches.filter(s => s.stance_type === "dove").length;
+            const minDate = speeches[speeches.length - 1].date || "";
+            const maxDate = speeches[0].date || "";
+            const rangeLbl = (minDate && maxDate) ? `${minDate.slice(5)}–${maxDate.slice(5)}` : "近1个月";
+            fedSpeakHtml = `
+              <div class="sub-block">
+                <div class="sub-block-title">
+                  <span>② 官员表态：过去1个月美联储官员讲话鹰鸽统计（Fed Speak Tracker）</span>
+                  <span style="font-size:11.5px;color:var(--muted);font-weight:500">区间 ${escapeHtml(rangeLbl)} 共 ${speeches.length} 场（<span style="color:#b91c1c;font-weight:700">鹰 ${cntHawk}</span> / <span style="color:#475569;font-weight:700">中 ${cntNeutral}</span> / <span style="color:#15803d;font-weight:700">鸽 ${cntDove}</span>）· 按日期由近到远</span>
+                </div>
+                <table class="fedspeak-table">
+                  <thead>
+                    <tr>
+                      <th style="width:22%">官员 / 职务</th>
+                      <th style="width:12%">日期</th>
+                      <th style="width:12%">倾向</th>
+                      <th>核心表态要点</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${speeches.map(sp => {
+                      const sCls = sp.stance_type === "hawk" ? "stance-hawk" : (sp.stance_type === "dove" ? "stance-dove" : "stance-neutral");
+                      const spSrc = sp.source_name ? `<div style="font-size:11px;color:var(--muted);margin-top:3px">出处：${sp.source_url ? `<a href="${sp.source_url}" target="_blank" rel="noopener noreferrer" style="color:var(--brand-2);text-decoration:none;font-weight:600">${escapeHtml(sp.source_name)} ↗</a>` : escapeHtml(sp.source_name)}</div>` : "";
+                      return `
+                        <tr>
+                          <td><strong>${escapeHtml(sp.name)}</strong><br><span style="font-size:11.5px;color:var(--muted)">${escapeHtml(sp.role || "")}${sp.voter ? `<span class="voter-tag">${escapeHtml(sp.voter)}</span>` : ""}</span></td>
+                          <td class="mono" style="color:var(--muted)">${escapeHtml(sp.date || "")}</td>
+                          <td><span class="stance-pill ${sCls}">${escapeHtml(sp.stance || "")}</span></td>
+                          <td>${escapeHtml(sp.summary || "")}${spSrc}</td>
+                        </tr>
+                      `;
+                    }).join("")}
+                  </tbody>
+                </table>
+              </div>
+            `;
+          }
+
+          const nf = d.nfci;
+          const nfChart = d.charts && d.charts.nfci;
+          if (nf && nfChart) {
+            const nfYears = Array.from(new Set(getUnifiedDates(nfChart).map(ds => ds.slice(0, 4)))).sort();
+            const nfLatestYr = nfYears.length ? nfYears[nfYears.length - 1] : "2026";
+            const nfState = nf.close < 0 ? "偏宽松（零轴下方）" : (nf.close > 0 ? "偏收紧（零轴上方）" : "中性（零轴）");
+            const nfDir = nf.w > 0 ? "边际收紧" : (nf.w < 0 ? "边际转松" : "持平");
+            const nfRange = (nf.min_5y !== undefined && nf.max_5y !== undefined) ? `${Number(nf.min_5y).toFixed(2)}–${Number(nf.max_5y).toFixed(2)}` : "";
+            const nfSubsDesc = {
+              "风险分项 (NFCIRISK)": "衡量波动率(VIX/MOVE)与短端融资风险（正紧负松）",
+              "信用分项 (NFCICREDIT)": "衡量企业/居民信贷条件与信用利差（正紧负松）",
+              "杠杆分项 (NFCILEVERAGE)": "衡量金融与非金融部门杠杆条件（正紧负松）"
+            };
+            const nfSubsHtml = (Array.isArray(nf.subindexes) && nf.subindexes.length) ? `
+              <div class="nfci-subs-grid">
+                ${nf.subindexes.map(sub => {
+                  const lvlTxt = sub.close > 0 ? "偏紧" : (sub.close < 0 ? "偏松" : "中性");
+                  const dirTxt = sub.w > 0 ? "收紧" : (sub.w < 0 ? "转松" : "持平");
+                  const closeSign = sub.close > 0 ? "+" : "";
+                  const wSign = sub.w > 0 ? "+" : "";
+                  return `
+                    <div class="nfci-sub-pill">
+                      <div class="nsp-k">${escapeHtml(sub.name)}</div>
+                      <div class="nsp-v">
+                        <span style="color:${deltaColor(sub.close, "rate")}">${closeSign}${Number(sub.close).toFixed(3)} <span style="font-size:11.5px;font-weight:600">(${lvlTxt})</span></span>
+                        <span style="font-size:12px;color:${deltaColor(sub.w, "rate")}">周 ${wSign}${Number(sub.w).toFixed(3)} (${dirTxt})</span>
+                      </div>
+                      <div class="nsp-d">${escapeHtml(nfSubsDesc[sub.name] || "")}</div>
+                    </div>
+                  `;
+                }).join("")}
+              </div>
+            ` : "";
+            const nfCloseSign = nf.close > 0 ? "+" : "";
+            const nfWSign = nf.w > 0 ? "+" : "";
+            fedNfciHtml = `
+              <div class="sub-block">
+                <div class="sub-block-title">
+                  <span>③ 传导监测：美国金融条件指数（芝加哥联储 NFCI · 松紧风向标）</span>
+                  <span style="font-size:11.5px;color:var(--muted);font-weight:500">总指数与分项统一：负数(绿)=宽松/转松 · 正数(红)=偏紧/收紧</span>
+                </div>
+                <div class="nfci-card">
+                  <div class="nfci-stats-row">
+                    <div>
+                      <div class="ns-k">最新 NFCI 读数 (${escapeHtml(nf.as_of)})</div>
+                      <div class="ns-v" style="color:${deltaColor(nf.close, "rate")}">${nfCloseSign}${Number(nf.close).toFixed(2)} <span style="font-size:12px;font-weight:600">· ${nfState}</span></div>
+                    </div>
+                    <div>
+                      <div class="ns-k">本周变化 (对比 ${escapeHtml(nf.prev_week_date)})</div>
+                      <div class="ns-v" style="color:${deltaColor(nf.w, "rate")}">${nfWSign}${Number(nf.w).toFixed(2)} <span style="font-size:12px;font-weight:600">· ${nfDir}</span></div>
+                    </div>
+                    <div>
+                      <div class="ns-k">近5年历史分位</div>
+                      ${nf.pct_5y !== undefined ? renderPctBar(nf.pct_5y, nfRange) : `<div class="ns-v">—</div>`}
+                    </div>
+                  </div>
+                  ${nfSubsHtml}
+                  ${comm.nfci_note ? (() => {
+                    const lines = String(comm.nfci_note)
+                      .replace(/\s*(?=[①②③④])/g, "\n")
+                      .replace(/([；;。])\s*(?=[1-4][、.．)])/g, "$1\n")
+                      .replace(/\s*(?=总体看|政策含义[：:])/g, "\n")
+                      .split("\n")
+                      .map(s => s.trim())
+                      .filter(Boolean);
+                    return `<div class="nfci-note"><div><strong>松紧归因与政策含义：</strong></div>${lines.map(ln => `<div class="nfci-note-line">${escapeHtml(ln)}</div>`).join("")}</div>`;
+                  })() : ""}
+                </div>
+                <div class="chart-box" style="margin-bottom:4px;">
+                  <div class="chart-top">
+                    <div class="chart-title">${escapeHtml(nfChart.title)}</div>
+                    <div class="chart-legend"><span class="legend-item"><span class="legend-dot" style="background:${escapeHtml((nfChart.series[0] && nfChart.series[0].color) || "#2c5b9c")}"></span>NFCI 金融条件指数（虚线 0.00 为松紧分界：下松上紧）</span></div>
+                  </div>
+                  <div class="chart-canvas-wrap" style="height:195px;">
+                    <canvas class="ytd-canvas" id="canvas-nfci"></canvas>
+                    <div class="chart-tooltip" id="tip-nfci"></div>
+                  </div>
+                  <div class="range-bar">
+                    <div class="range-top">
+                      <div class="range-presets">
+                        <button class="range-pill active" data-rpreset="nfci" data-key="ytd">今年 (${nfLatestYr})</button>
+                        ${nfYears.slice(0, -1).reverse().map(y => `<button class="range-pill" data-rpreset="nfci" data-key="${y}">${y}年</button>`).join("")}
+                        <button class="range-pill" data-rpreset="nfci" data-key="3y">近3年</button>
+                        <button class="range-pill" data-rpreset="nfci" data-key="all">全部 (${nfYears[0]}–${nfLatestYr})</button>
+                      </div>
+                      <div class="range-dates" id="rdates-nfci">—</div>
+                    </div>
+                    <div class="dual-slider">
+                      <div class="dual-track"></div>
+                      <div class="dual-fill" id="rfill-nfci"></div>
+                      <input type="range" id="rmin-nfci" aria-label="NFCI 起始时间" />
+                      <input type="range" id="rmax-nfci" aria-label="NFCI 结束时间" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            `;
+          }
+        }
+
+        const driversHtml = (comm.drivers || []).map(t => `<li>${formatBulletHtml(t)}</li>`).join("");
+        const driversBlockHtml = meta.id === "fed"
+          ? `
+            <div class="sub-block">
+              <div class="sub-block-title">
+                <span>① 政策信号：最新 FOMC 会议 / 纪要核心要点</span>
+                <span style="font-size:11.5px;color:var(--muted);font-weight:500">联储正式文件与利率市场定价背离</span>
+              </div>
+              <ul class="drivers-list">${driversHtml}</ul>
+            </div>
+          `
+          : `<ul class="drivers-list">${driversHtml}</ul>`;
+        const views = comm.institutional_views || [];
+        const bullViews = views.filter(v => v.stance_type === "bull");
+        const bearViews = views.filter(v => v.stance_type !== "bull");
+        const bullColTitle = meta.id === "fed" ? "偏鸽 / 紧缩受限阵营" : "看多 / 积极配置阵营";
+        const bearColTitle = meta.id === "fed" ? "偏鹰 / 继续紧缩阵营" : "看空 / 谨慎防御阵营";
+        const shortBull = meta.id === "fed" ? "偏鸽" : "看多";
+        const shortBear = meta.id === "fed" ? "偏鹰" : "看空/谨慎";
+        const viewsHeading = meta.id === "fed"
+          ? "④ 机构观点：当周全球机构官网多空观点统计"
+          : "当周全球机构官网多空观点统计";
+        const renderViewCard = v => {
+          const isBull = v.stance_type === "bull";
+          const cls = isBull ? "bull" : "bear";
+          return `
+            <div class="view-card ${cls}">
+              <div class="view-head">
+                <span class="view-inst">${escapeHtml(v.institution)}</span>
+                <span class="view-meta">
+                  <span class="stance-pill ${cls}">${escapeHtml(v.stance)}</span>
+                  <span class="view-date">${escapeHtml(v.date || "")}</span>
+                </span>
+              </div>
+              <div class="view-text">${escapeHtml(v.summary)}</div>
+              <div class="view-src">官网出处：${v.source_url ? `<a href="${v.source_url}" target="_blank" rel="noopener noreferrer">${escapeHtml(v.source_name || v.institution)} ↗</a>` : escapeHtml(v.source_name || v.institution)} · 发布日期：${escapeHtml(v.date || "—")}</div>
+            </div>
+          `;
+        };
+        const viewsHtml = views.length ? `
+          <div class="views-block">
+            <div class="sub-block-title">
+              <span>${viewsHeading}</span>
+              <span style="font-size:11.5px;color:var(--muted);font-weight:500">当周官网有观点共 <strong>${views.length}</strong> 家（<span style="color:#14804a;font-weight:700">${shortBull} ${bullViews.length}</span> vs <span style="color:#cf2a2a;font-weight:700">${shortBear} ${bearViews.length}</span>）· 仅从各机构官网获取</span>
+            </div>
+            <div class="views-split-grid">
+              <div class="views-col">
+                <div class="views-col-head bull"><span>${bullColTitle}</span><span>${bullViews.length} 家</span></div>
+                ${bullViews.length ? bullViews.map(renderViewCard).join("") : `<div style="font-size:12px;color:var(--muted);padding:6px">当周暂无该方向官网公开发声</div>`}
+              </div>
+              <div class="views-col">
+                <div class="views-col-head bear"><span>${bearColTitle}</span><span>${bearViews.length} 家</span></div>
+                ${bearViews.length ? bearViews.map(renderViewCard).join("") : `<div style="font-size:12px;color:var(--muted);padding:6px">当周暂无该方向官网公开发声</div>`}
+              </div>
+            </div>
+          </div>
+        ` : "";
+        const watchHtml = (comm.watchpoints && comm.watchpoints.length)
+          ? `<div class="watch-box"><strong>下周重点关注：</strong>${escapeHtml(comm.watchpoints.join("；"))}</div>`
+          : "";
+
+        const yearsAvail = chartCfg ? Array.from(new Set(getUnifiedDates(chartCfg).map(ds => ds.slice(0, 4)))).sort() : [];
+        const latestYr = yearsAvail.length ? yearsAvail[yearsAvail.length - 1] : "2026";
+        const rangeSliderHtml = (chartCfg && yearsAvail.length > 0) ? `
+          <div class="range-bar">
+            <div class="range-top">
+              <div class="range-presets">
+                <button class="range-pill active" data-rpreset="${meta.id}" data-key="ytd">今年 (${latestYr})</button>
+                ${yearsAvail.slice(0, -1).reverse().map(y => `<button class="range-pill" data-rpreset="${meta.id}" data-key="${y}">${y}年</button>`).join("")}
+                <button class="range-pill" data-rpreset="${meta.id}" data-key="3y">近3年</button>
+                <button class="range-pill" data-rpreset="${meta.id}" data-key="all">全部 (${yearsAvail[0]}–${latestYr})</button>
+              </div>
+              <div class="range-dates" id="rdates-${meta.id}">—</div>
+            </div>
+            <div class="dual-slider">
+              <div class="dual-track"></div>
+              <div class="dual-fill" id="rfill-${meta.id}"></div>
+              <input type="range" id="rmin-${meta.id}" aria-label="起始时间" />
+              <input type="range" id="rmax-${meta.id}" aria-label="结束时间" />
+            </div>
+          </div>
+        ` : "";
+
+        sec.innerHTML = `
+          <div class="card-header">
+            <div class="card-title-group">
+              <h2>${meta.num}、${meta.title}</h2>
+              <span class="en">${meta.en}</span>
+            </div>
+            <div class="card-actions">
+              <button class="btn-light" data-copy-md="${meta.id}">复制文字</button>
+              <button class="btn-light" data-export-png="${meta.id}">导出本模块 PNG</button>
+            </div>
+          </div>
+          <div class="metrics-strip">${metricsHtml}</div>
+          <div class="chart-box">
+            <div class="chart-top">
+              <div class="chart-title">${chartCfg ? escapeHtml(chartCfg.title) : ""}</div>
+              <div class="chart-legend">${legendHtml}</div>
+            </div>
+            <div class="chart-canvas-wrap">
+              <canvas class="ytd-canvas" id="canvas-${meta.id}"></canvas>
+              <div class="chart-tooltip" id="tip-${meta.id}"></div>
+            </div>
+            ${rangeSliderHtml}
+          </div>
+          ${fedWatchHtml}
+          ${ratesPctHtml}
+          ${sofrCurveHtml}
+          ${mbsExtraHtml}
+          ${creditLtHtml}
+          ${valuationHtml}
+          <div class="analysis-box">
+            ${comm.headline ? `<div class="headline-bar">${escapeHtml(comm.headline)}</div>` : ""}
+            ${driversBlockHtml}
+            ${fedSpeakHtml}
+            ${fedNfciHtml}
+            ${viewsHtml}
+            ${watchHtml}
+          </div>
+          <div class="meta-row">
+            <div>数据来源：${meta.source}（浅蓝阴影区标示最新一周区间）</div>
+          </div>
+        `;
+        container.appendChild(sec);
+
+        if (chartCfg) {
+          const canvas = sec.querySelector(`#canvas-${meta.id}`);
+          const tip = sec.querySelector(`#tip-${meta.id}`);
+          chartStates[meta.id] = { canvas, tip, cfg: chartCfg, startDate: null, endDate: null };
+          bindChartHover(meta.id, canvas, tip, chartCfg);
+          initRangeSlider(meta.id, sec, chartCfg);
+        }
+        if (meta.id === "fed" && d.charts && d.charts.nfci) {
+          const nfCanvas = sec.querySelector("#canvas-nfci");
+          const nfTip = sec.querySelector("#tip-nfci");
+          if (nfCanvas && nfTip) {
+            chartStates["nfci"] = { canvas: nfCanvas, tip: nfTip, cfg: d.charts.nfci, startDate: null, endDate: null };
+            bindChartHover("nfci", nfCanvas, nfTip, d.charts.nfci);
+            initRangeSlider("nfci", sec, d.charts.nfci);
+          }
+        }
+        if (meta.id === "mbs" && d.charts && d.charts.move) {
+          const mvCanvas = sec.querySelector("#canvas-move");
+          const mvTip = sec.querySelector("#tip-move");
+          if (mvCanvas && mvTip) {
+            chartStates["move"] = { canvas: mvCanvas, tip: mvTip, cfg: d.charts.move, startDate: null, endDate: null };
+            bindChartHover("move", mvCanvas, mvTip, d.charts.move);
+            initRangeSlider("move", sec, d.charts.move);
+          }
+        }
+
+        sec.querySelector(`[data-copy-md="${meta.id}"]`).addEventListener("click", async () => {
+          try {
+            await navigator.clipboard.writeText(buildModuleMarkdown(meta.id));
+            showToast(`已复制「${meta.title}」Markdown`);
+          } catch { showToast("复制失败，请手动选中"); }
+        });
+        sec.querySelector(`[data-export-png="${meta.id}"]`).addEventListener("click", () => exportModulePng(meta.id));
+      });
+
+      renderSourcesSection(d);
+      applyTabVisibility();
+    }
+
+    // ---------- Populate Week Selector & Wire Controls ----------
+    function initWeekSelector() {
+      const sel = document.getElementById("week-select");
+      sel.innerHTML = "";
+      if (archive && archive.available_weeks && archive.available_weeks.length) {
+        archive.available_weeks.forEach(w => {
+          const opt = document.createElement("option");
+          opt.value = w;
+          opt.textContent = `周报：${w}`;
+          if (w === currentWeekKey) opt.selected = true;
+          sel.appendChild(opt);
+        });
+        sel.onchange = () => {
+          currentWeekKey = sel.value;
+          activeData = archive.weeks[currentWeekKey];
+          render();
+        };
+      }
+    }
+
+    document.getElementById("nav-tabs").addEventListener("click", e => {
+      const btn = e.target.closest(".tab-btn");
+      if (!btn) return;
+      activeTab = btn.dataset.tab;
+      applyTabVisibility();
+    });
+
+    document.getElementById("mode-btn").addEventListener("click", () => {
+      modeIdx = (modeIdx + 1) % MODES.length;
+      render();
+    });
+
+    document.getElementById("copy-all-md-btn").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(buildFullMarkdown());
+        showToast("已复制完整六大模块周报 (Markdown)");
+      } catch { showToast("复制失败"); }
+    });
+
+    document.getElementById("print-btn").addEventListener("click", () => window.print());
+    document.getElementById("export-overview-btn").addEventListener("click", exportOverviewPng);
+    document.getElementById("copy-sources-btn").addEventListener("click", async () => {
+      const d = activeData;
+      const rows = buildSourcesRows(d);
+      const vRows = buildViewSourcesRows(d);
+      const spRows = buildSpeechSourcesRows(d);
+      const md = [
+        `## 数据源与时间点（抓取时间：${(d.generated_at || "").replace("T", " ")}）`,
+        "",
+        "### 1. 量化市场指标原始数据源",
+        "| 模块 | 指标 | 本周数据日 | 上周对比日 | 官方代码 | 原始链接 |",
+        "| :--- | :--- | :--- | :--- | :--- | :--- |",
+        ...rows.map(r => `| ${r.mod} | ${r.name} | ${r.asOf} | ${r.prev} | \`${r.code}\` | ${r.url ? `[${r.label}](${r.url})` : r.label} |`),
+        "",
+        "### 2. 当周机构观点来源与发布时间",
+        "| 模块 | 机构 | 多空立场 | 发布日期 | 观点出处 |",
+        "| :--- | :--- | :--- | :--- | :--- |",
+        ...vRows.map(v => `| ${v.mod} | ${v.institution} | ${v.stance} | ${v.date} | ${v.source_url ? `[${v.source_name}](${v.source_url})` : v.source_name} |`),
+        "",
+        "### 3. 美联储纪要与官员讲话出处及时间点",
+        "| 官员 / 文件 | 职务 / 票委 | 倾向 | 讲话/发布日期 | 官方场合与原始出处 |",
+        "| :--- | :--- | :--- | :--- | :--- |",
+        ...spRows.map(sp => `| ${sp.name} | ${sp.role || ""}${sp.voter ? " · " + sp.voter : ""} | ${sp.stance || ""} | ${sp.date || "—"} | ${sp.source_url ? `[${sp.source_name}](${sp.source_url})` : sp.source_name} |`)
+      ].join("\n");
+      try {
+        await navigator.clipboard.writeText(md);
+        showToast("已复制量化、机构观点与联储讲话完整溯源清单");
+      } catch { showToast("复制失败"); }
+    });
+    document.getElementById("copy-table-btn").addEventListener("click", async () => {
+      const d = activeData;
+      const lines = [
+        ["资产", "本周五收盘", "上周五收盘", "本周变化", "MTD", "YTD"].join("\t"),
+        ...d.rates.map(r => [r.name, `${Number(r.close).toFixed(2)}%`, `${Number(r.prev_week).toFixed(2)}%`, fmtDelta(r.w, "bp"), fmtDelta(r.mtd, "bp"), fmtDelta(r.ytd, "bp")].join("\t")),
+        "",
+        ...d.markets.map(m => [m.name, m.close, m.prev_week, fmtDelta(m.w, "%"), fmtDelta(m.mtd, "%"), fmtDelta(m.ytd, "%")].join("\t"))
+      ].join("\n");
+      try {
+        await navigator.clipboard.writeText(lines);
+        showToast("已复制表格，可直接粘贴进 Excel / PPT");
+      } catch { showToast("复制失败"); }
+    });
+
+    window.addEventListener("resize", () => {
+      Object.entries(chartStates).forEach(([id, st]) => {
+        const parentMod = id === "nfci" ? "fed" : (id === "move" ? "mbs" : id);
+        if (activeTab === "all" || activeTab === parentMod) drawYtdChart(st.canvas, st.cfg, null, st);
+      });
+      if ((activeTab === "all" || activeTab === "fed") && activeData && activeData.sofr_curve) {
+        drawSofrCurveChart(document.getElementById("canvas-sofr-curve"), activeData.sofr_curve);
+      }
+    });
+
+    // Boot: prefer offline data.js bundle; when served via http(s), also refresh latest_data.json with no-store to avoid stale script cache
+    if (activeData) {
+      initWeekSelector();
+      render();
+    }
+    if (location.protocol === "http:" || location.protocol === "https:" || !activeData) {
+      fetch("./latest_data.json?t=" + Date.now(), { cache: "no-store" })
+        .then(r => r.ok ? r.json() : null)
+        .then(json => {
+          if (json) {
+            if (!archive) {
+              archive = { latest: json.target_friday, available_weeks: [json.target_friday], weeks: {} };
+            }
+            archive.weeks[json.target_friday] = json;
+            if (!currentWeekKey || currentWeekKey === archive.latest) {
+              currentWeekKey = json.target_friday;
+              activeData = json;
+            }
+            initWeekSelector();
+            render();
+          }
+        })
+        .catch(() => {});
+    }
+  </script>
+</body>
+</html>
