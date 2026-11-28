@@ -225,7 +225,7 @@
       padding: 18px 22px 20px;
       box-shadow: 0 4px 16px rgba(24, 52, 94, 0.045);
     }
-    .card.hidden { display: none; }
+    .card.hidden, .exec-box.hidden, .kpi-grid.hidden { display: none; }
     .card-header {
       display: flex;
       flex-wrap: wrap;
@@ -2387,6 +2387,11 @@
       document.querySelectorAll(".tab-btn").forEach(btn => {
         btn.classList.toggle("active", btn.dataset.tab === activeTab);
       });
+      const showTopSummary = activeTab === "all" || activeTab === "overview";
+      const execBox = document.getElementById("exec-box");
+      const kpiGrid = document.querySelector(".kpi-grid");
+      if (execBox) execBox.classList.toggle("hidden", !showTopSummary);
+      if (kpiGrid) kpiGrid.classList.toggle("hidden", !showTopSummary);
       document.querySelectorAll("section.card[data-module]").forEach(sec => {
         const show = activeTab === "all" || sec.dataset.module === activeTab;
         sec.classList.toggle("hidden", !show);
@@ -3063,6 +3068,7 @@
       if (!btn) return;
       activeTab = btn.dataset.tab;
       applyTabVisibility();
+      if (window.scrollY > 120) window.scrollTo({ top: 0, behavior: "smooth" });
     });
 
     document.getElementById("mode-btn").addEventListener("click", () => {
