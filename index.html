@@ -2036,6 +2036,151 @@
       showToast("已导出「每周资产走势」高清 PNG");
     }
 
+    function exportExecSummaryPng() {
+      const d = activeData;
+      if (!d) return;
+      const scale = 2;
+      const W = 880, pad = 28;
+      const execItems = (d.commentary && Array.isArray(d.commentary.executive_summary_items) && d.commentary.executive_summary_items.length)
+        ? d.commentary.executive_summary_items
+        : [{ type: "theme", category: "本周核心主线", text: (d.commentary && d.commentary.executive_summary) || "本周数据已更新。" }];
+
+      const scratch = document.createElement("canvas").getContext("2d");
+      scratch.font = "13px -apple-system, PingFang SC, Microsoft YaHei, sans-serif";
+      const colW = (W - pad * 2 - 12) / 2;
+      const wrappedItems = execItems.map(it => ({
+        ...it,
+        lines: wrapTextLines(scratch, it.text || "", colW - 24)
+      }));
+
+      const rowHeights = [];
+      for (let i = 0; i < wrappedItems.length; i += 2) {
+        const l1 = wrappedItems[i].lines.length;
+        const l2 = wrappedItems[i + 1] ? wrappedItems[i + 1].lines.length : 0;
+        rowHeights.push(Math.max(l1, l2) * 20 + 44);
+      }
+      const gridH = rowHeights.reduce((a, b) => a + b, 0) + Math.max(0, rowHeights.length - 1) * 10;
+
+      const r2 = d.rates.find(x => x.name === "UST 2Y");
+      const r10 = d.rates.find(x => x.name === "UST 10Y");
+      const r30 = d.rates.find(x => x.name === "UST 30Y");
+      const ig = d.modules && d.modules.credit && d.modules.credit[0];
+      const hy = d.modules && d.modules.credit && d.modules.credit[1];
+      const spx = d.markets && d.markets.find(x => x.name === "S&P");
+      const ndx = d.modules && d.modules.equities && d.modules.equities[1];
+      const vix = d.modules && d.modules.equities && d.modules.equities[2];
+      const sp2s10s = (r2 && r10) ? Math.round((r10.close - r2.close) * 100) : null;
+
+      const kpis = [
+        { lbl: "数据截止日 (周五收盘)", val: d.ust_as_of || d.target_friday, col: "#244f8f", sub: `对比上周五：${d.ust_prev_week || "—"}` },
+        { lbl: "2Y 美债本周变化", val: r2 ? fmtDelta(r2.w, "bp") : "—", col: r2 ? deltaColor(r2.w, "rate") : "#162033", sub: r2 ? `收盘 ${Number(r2.close).toFixed(2)}% · YTD ${fmtDelta(r2.ytd, "bp")}` : "" },
+        { lbl: "10Y 美债本周变化", val: r10 ? fmtDelta(r10.w, "bp") : "—", col: r10 ? deltaColor(r10.w, "rate") : "#162033", sub: r10 ? `收盘 ${Number(r10.close).toFixed(2)}% · 2s10s ${sp2s10s !== null ? (sp2s10s >= 0 ? "+" : "") + sp2s10s + " bp" : "—"}` : "" },
+        { lbl: "30Y 美债本周变化", val: r30 ? fmtDelta(r30.w, "bp") : "—", col: r30 ? deltaColor(r30.w, "rate") : "#162033", sub: r30 ? `收盘 ${Number(r30.close).toFixed(2)}% · YTD ${fmtDelta(r30.ytd, "bp")}` : "" },
+        { lbl: "美国投资级利差 (IG OAS)", val: ig ? fmtDelta(ig.w, "bp") : "—", col: ig ? deltaColor(ig.w, "rate") : "#162033", sub: ig ? `收盘 ${ig.close} bp · YTD ${fmtDelta(ig.ytd, "bp")}` : "" },
+        { lbl: "美国高收益利差 (HY OAS)", val: hy ? fmtDelta(hy.w, "bp") : "—", col: hy ? deltaColor(hy.w, "rate") : "#162033", sub: hy ? `收盘 ${hy.close} bp · YTD ${fmtDelta(hy.ytd, "bp")}` : "" },
+        { lbl: "标普 500 本周变化", val: spx ? fmtDelta(spx.w, "%") : "—", col: spx ? deltaColor(spx.w, "price") : "#162033", sub: spx ? `收盘 ${spx.close} · YTD ${fmtDelta(spx.ytd, "%")}` : "" },
+        { lbl: "纳斯达克 100 本周变化", val: ndx ? fmtDelta(ndx.w, "%") : "—", col: ndx ? deltaColor(ndx.w, "price") : "#162033", sub: ndx ? `收盘 ${ndx.close} · VIX ${vix ? vix.close : "—"}` : "" }
+      ];
+
+      const kpiRowH = 68;
+      const kpiBlockH = kpiRowH * 2 + 10;
+      const H = 68 + gridH + 16 + kpiBlockH + 36;
+
+      const canvas = document.createElement("canvas");
+      canvas.width = W * scale;
+      canvas.height = H * scale;
+      const ctx = canvas.getContext("2d");
+      ctx.scale(scale, scale);
+
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, W, H);
+
+      // Header bar
+      ctx.fillStyle = "#244f8f";
+      ctx.fillRect(0, 0, W, 52);
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 18px -apple-system, PingFang SC, sans-serif";
+      ctx.textAlign = "left";
+      ctx.fillText("本周核心主线（分类速览）", pad, 32);
+      ctx.font = "12px ui-monospace, SFMono-Regular, Menlo, sans-serif";
+      ctx.textAlign = "right";
+      ctx.fillText(`周期：${d.ust_prev_week || ""} → ${d.ust_as_of || d.target_friday || ""}`, W - pad, 32);
+      ctx.textAlign = "left";
+
+      const pillPalette = {
+        theme: { bg: "#dbeafe", fg: "#1e40af" },
+        rates: { bg: "#e0f2fe", fg: "#0369a1" },
+        risk:  { bg: "#fee2e2", fg: "#991b1b" },
+        views: { bg: "#ede9fe", fg: "#5b21b6" }
+      };
+
+      let y = 66;
+      for (let rowIdx = 0; rowIdx < rowHeights.length; rowIdx++) {
+        const rh = rowHeights[rowIdx];
+        for (let ci = 0; ci < 2; ci++) {
+          const item = wrappedItems[rowIdx * 2 + ci];
+          if (!item) continue;
+          const x = pad + ci * (colW + 12);
+          ctx.fillStyle = "#f8fafd";
+          ctx.strokeStyle = "#d9e2f0";
+          ctx.lineWidth = 1;
+          ctx.fillRect(x, y, colW, rh);
+          ctx.strokeRect(x, y, colW, rh);
+
+          const pal = pillPalette[item.type] || pillPalette.theme;
+          ctx.font = "bold 11.5px -apple-system, PingFang SC, sans-serif";
+          const pw = ctx.measureText(item.category).width + 14;
+          ctx.fillStyle = pal.bg;
+          ctx.fillRect(x + 12, y + 10, pw, 20);
+          ctx.fillStyle = pal.fg;
+          ctx.fillText(item.category, x + 19, y + 24);
+
+          ctx.fillStyle = "#162033";
+          ctx.font = "13px -apple-system, PingFang SC, Microsoft YaHei, sans-serif";
+          item.lines.forEach((ln, li) => {
+            ctx.fillText(ln, x + 12, y + 48 + li * 20);
+          });
+        }
+        y += rh + 10;
+      }
+
+      // 2x4 KPI Snapshot Cards
+      y += 6;
+      const kpiW = (W - pad * 2 - 30) / 4;
+      kpis.forEach((k, idx) => {
+        const r = Math.floor(idx / 4);
+        const c = idx % 4;
+        const kx = pad + c * (kpiW + 10);
+        const ky = y + r * (kpiRowH + 10);
+        ctx.fillStyle = "#ffffff";
+        ctx.strokeStyle = "#d9e2f0";
+        ctx.fillRect(kx, ky, kpiW, kpiRowH);
+        ctx.strokeRect(kx, ky, kpiW, kpiRowH);
+
+        ctx.fillStyle = "#5a6b82";
+        ctx.font = "11px -apple-system, PingFang SC, sans-serif";
+        ctx.fillText(k.lbl, kx + 10, ky + 18);
+
+        ctx.fillStyle = k.col;
+        ctx.font = "bold 17px ui-monospace, Menlo, sans-serif";
+        ctx.fillText(k.val, kx + 10, ky + 41);
+
+        ctx.fillStyle = "#6b7c93";
+        ctx.font = "10.5px ui-monospace, Menlo, sans-serif";
+        ctx.fillText(k.sub, kx + 10, ky + 58);
+      });
+
+      ctx.fillStyle = "#7a8aa0";
+      ctx.font = "11px -apple-system, PingFang SC, sans-serif";
+      ctx.fillText("数据来源：美国财政部官网、FRED 美联储官方数据库及当周全球机构官网多空统计", pad, H - 12);
+
+      const link = document.createElement("a");
+      link.download = `weekly_exec_summary_${d.ust_as_of}.png`;
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+      showToast("已导出「本周核心主线」高清 PNG");
+    }
+
     // ---------- Markdown Builder ----------
     function buildModuleMarkdown(modId) {
       const d = activeData;
@@ -2428,7 +2573,11 @@
         execEl.innerHTML = `
           <div class="exec-header">
             <span class="exec-title">本周核心主线（分类速览）</span>
-            <span class="exec-date">周期：${escapeHtml(d.ust_prev_week || "")} → ${escapeHtml(d.ust_as_of || d.target_friday || "")}</span>
+            <span style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <span class="exec-date">周期：${escapeHtml(d.ust_prev_week || "")} → ${escapeHtml(d.ust_as_of || d.target_friday || "")}</span>
+              <button class="btn-light" id="copy-exec-btn">复制文字</button>
+              <button class="btn-light" id="export-exec-btn">导出本模块 PNG</button>
+            </span>
           </div>
           <div class="exec-grid">
             ${execItems.map(it => `
@@ -2440,8 +2589,25 @@
         `;
       } else {
         const execTxt = (d.commentary && d.commentary.executive_summary) || "本周数据已更新。";
-        execEl.innerHTML = `<div class="exec-header"><span class="exec-title">本周核心主线</span></div><div style="font-size:13.8px;line-height:1.65">${escapeHtml(execTxt)}</div>`;
+        execEl.innerHTML = `<div class="exec-header"><span class="exec-title">本周核心主线</span><span style="display:flex;gap:8px;"><button class="btn-light" id="copy-exec-btn">复制文字</button><button class="btn-light" id="export-exec-btn">导出本模块 PNG</button></span></div><div style="font-size:13.8px;line-height:1.65">${escapeHtml(execTxt)}</div>`;
       }
+      const copyExecBtn = execEl.querySelector("#copy-exec-btn");
+      if (copyExecBtn) {
+        copyExecBtn.addEventListener("click", async () => {
+          const lines = [`## 本周核心主线（${d.ust_prev_week || ""} → ${d.ust_as_of || d.target_friday || ""}）`, ""];
+          if (execItems) {
+            execItems.forEach(it => lines.push(`- **【${it.category}】** ${it.text}`));
+          } else {
+            lines.push((d.commentary && d.commentary.executive_summary) || "");
+          }
+          try {
+            await navigator.clipboard.writeText(lines.join("\n"));
+            showToast("已复制「本周核心主线」文字");
+          } catch { showToast("复制失败，请手动选中"); }
+        });
+      }
+      const expExecBtn = execEl.querySelector("#export-exec-btn");
+      if (expExecBtn) expExecBtn.addEventListener("click", exportExecSummaryPng);
 
       // Top KPIs
       document.getElementById("kpi-date").textContent = d.ust_as_of || d.target_friday;
