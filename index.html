@@ -791,9 +791,14 @@
     }
     .views-col-head.bull { background: #dcfce7; color: #166534; }
     .views-col-head.bear { background: #fee2e2; color: #991b1b; }
+    .views-col-head.neutral, .stance-pill.neutral { background: #e9eff7; color: #40566f; }
+    .overview-views { margin: 18px 0 0; }
+    .overview-views .views-col p { margin: 0; font-size: 13px; }
+    .source-links { margin: 6px 0; font-size: 12px; color: var(--muted); }
+    .source-links a + a { margin-left: 12px; }
     .views-summary-strip {
       display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(132px, 1fr));
       gap: 8px;
       margin: 6px 0 10px;
     }
@@ -1064,8 +1069,9 @@
         </tbody>
         <tbody id="markets-body"></tbody>
       </table>
+      <div id="overview-views"></div>
       <div class="meta-row">
-        <div>数据来源：美债取自 <strong>美国财政部官网 (home.treasury.gov)</strong>；DXY / 黄金 / WTI / 标普500 取自全球市场官方日线收盘。</div>
+        <div>数据来源：美国财政部、FRED 和市场日线。期货合约与定盘口径见「数据源与时间点」。</div>
       </div>
     </section>
 
@@ -1218,6 +1224,40 @@
 
     function formatBulletHtml(text) {
       return escapeHtml(text);
+    }
+
+    function renderSourceLinks(sources = []) {
+      if (!sources.length) return "";
+      return `<div class="source-links">${sources.map(s =>
+        `<a class="src-link" href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(s.name)} ↗</a>`
+      ).join("")}</div>`;
+    }
+
+    function renderViewCard(v) {
+      const cls = v.stance_type === "bull" ? "bull" : v.stance_type === "neutral" ? "neutral" : "bear";
+      return `
+        <div class="view-card ${cls}">
+          <div class="view-head">
+            <span class="view-inst">${escapeHtml(v.institution)}</span>
+            <span class="view-meta">
+              <span class="stance-pill ${cls}">${escapeHtml(v.stance)}</span>
+              <span class="view-date">${escapeHtml(v.date || "")}</span>
+            </span>
+          </div>
+          <div class="view-text">${escapeHtml(v.summary)}</div>
+          <div class="view-src">官网出处：${v.source_url ? `<a href="${escapeHtml(v.source_url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(v.source_name || v.institution)} ↗</a>` : escapeHtml(v.source_name || v.institution)}</div>
+        </div>
+      `;
+    }
+
+    function formatViewMarkdown(v) {
+      const name = v.source_name || v.institution;
+      const source = v.source_url ? `[${name}](${v.source_url})` : name;
+      return `【${v.stance}】**${v.institution}**（${v.date || ""}）${v.summary} ${source}`;
+    }
+
+    function getOverviewViews(d) {
+      return d.commentary?.overview_views || [];
     }
 
     // ---------- SOFR Term Structure Curve Renderer ----------
@@ -1932,7 +1972,7 @@
         y += 4;
         ctx.fillStyle = "#244f8f";
         ctx.font = "bold 12.5px -apple-system, PingFang SC, sans-serif";
-        ctx.fillText("当周机构多空观点：", pad + 2, y + 14);
+        ctx.fillText("本期机构观点", pad + 2, y + 14);
         y += 22;
         viewsWrapped.forEach(item => {
           const boxH = item.lines.length * 19 + 10;
@@ -1940,7 +1980,7 @@
           ctx.strokeStyle = "#d9e2f0";
           ctx.fillRect(pad, y, W - pad * 2, boxH);
           ctx.strokeRect(pad, y, W - pad * 2, boxH);
-          ctx.fillStyle = item.v.stance_type === "bull" ? "#14804a" : "#cf2a2a";
+          ctx.fillStyle = item.v.stance_type === "bull" ? "#14804a" : item.v.stance_type === "neutral" ? "#64748b" : "#cf2a2a";
           ctx.fillRect(pad, y, 4, boxH);
           ctx.fillStyle = "#2a374b";
           ctx.font = "12.5px -apple-system, PingFang SC, Microsoft YaHei, sans-serif";
@@ -1976,7 +2016,14 @@
     function exportOverviewPng() {
       const d = activeData;
       const scale = 2;
-      const W = 820, H = 450;
+      const W = 820;
+      const scratch = document.createElement("canvas").getContext("2d");
+      scratch.font = "12px -apple-system, PingFang SC, sans-serif";
+      const overview = getOverviewViews(d).map(({ label, views }) => ({
+        label,
+        lines: views.flatMap(v => wrapTextLines(scratch, `• ${v.institution}（${v.date}，${v.stance}）${v.summary}`, W - 52))
+      }));
+      const H = 450 + overview.reduce((height, group) => height + 26 + group.lines.length * 18, 0);
       const canvas = document.createElement("canvas");
       canvas.width = W * scale;
       canvas.height = H * scale;
@@ -2028,6 +2075,20 @@
       ctx.font = "11px -apple-system, PingFang SC, sans-serif";
       ctx.textAlign = "left";
       ctx.fillText("数据来源：美国财政部官网 (home.treasury.gov) 及全球市场官方日线收盘", 22, y + 24);
+      y += 41;
+      overview.forEach(({ label, lines }) => {
+        ctx.fillStyle = "#244f8f";
+        ctx.font = "bold 13px -apple-system, PingFang SC, sans-serif";
+        ctx.fillText(`${label} · 机构官网观点`, 22, y);
+        y += 20;
+        ctx.fillStyle = "#162033";
+        ctx.font = scratch.font;
+        lines.forEach(line => {
+          ctx.fillText(line, 24, y);
+          y += 18;
+        });
+        y += 6;
+      });
 
       const link = document.createElement("a");
       link.download = `weekly_overview_${d.ust_as_of}.png`;
@@ -2172,7 +2233,7 @@
 
       ctx.fillStyle = "#7a8aa0";
       ctx.font = "11px -apple-system, PingFang SC, sans-serif";
-      ctx.fillText("数据来源：美国财政部官网、FRED 美联储官方数据库及当周全球机构官网多空统计", pad, H - 12);
+      ctx.fillText("数据来源：美国财政部、FRED 和各机构官网", pad, H - 12);
 
       const link = document.createElement("a");
       link.download = `weekly_exec_summary_${d.ust_as_of}.png`;
@@ -2189,6 +2250,14 @@
       const comm = (d.commentary && d.commentary.modules && d.commentary.modules[modId]) || {};
       const lines = [`## ${meta.num}、${meta.title}（截止 ${d.ust_as_of}）`, ""];
       if (comm.headline) lines.push(`> **核心结论**：${comm.headline}`, "");
+      if (modId === "fed" && d.commentary?.fedwatch) {
+        const fw = d.commentary.fedwatch;
+        lines.push(`**联储定价**　${fw.target_range || "—"} · ${fw.next_meeting} · ${fw.implied_action} · ${fw.year_end_expectation}`, fw.source_note || "", "");
+      }
+      if (modId === "mbs" && d.commentary?.mbs_oas) {
+        const mo = d.commentary.mbs_oas;
+        lines.push(`**MBS OAS / CC**　${mo.oas_level}。 ${mo.note || ""}`, "");
+      }
       if (modId === "credit" && metrics.some(m => m.pct_10y !== undefined)) {
         lines.push("| 指标 | 本周五收盘 | 上周五收盘 | 本周变化 | YTD | 近5年分位 | 近10年分位 |", "| :--- | ---: | ---: | ---: | ---: | ---: | ---: |");
         metrics.forEach(m => {
@@ -2206,6 +2275,9 @@
         lines.splice(lines.length - 2, 0, "", `**指数前瞻估值（12M Forward P/E，截至 ${ev.as_of || d.ust_as_of}）：** 标普500 **${ev.sp500_fwd_pe}**（${ev.sp500_note}）；纳斯达克100 **${ev.ndx_fwd_pe}**（${ev.ndx_note}）；标普500 股权风险溢价 **${ev.erp}**（${ev.erp_note}）。`);
       }
       (comm.drivers || []).forEach(dr => lines.push(`- ${dr}`));
+      if (comm.sources?.length) {
+        lines.push("", comm.sources.map(s => `[${s.name}](${s.url})`).join(" · "));
+      }
       if (modId === "fed" && Array.isArray(comm.fed_speeches) && comm.fed_speeches.length) {
         const sortedSp = [...comm.fed_speeches].sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
         lines.push("", "**过去1个月美联储官员讲话鹰鸽统计（按日期由近到远）：**");
@@ -2215,19 +2287,8 @@
         lines.push("", `**芝加哥联储 NFCI 传导监测：** ${comm.nfci_note}`);
       }
       if (comm.institutional_views && comm.institutional_views.length) {
-        const bList = comm.institutional_views.filter(v => v.stance_type === "bull");
-        const rList = comm.institutional_views.filter(v => v.stance_type !== "bull");
-        const bTitle = modId === "fed" ? "偏鸽 / 紧缩受限阵营" : "看多 / 积极配置阵营";
-        const rTitle = modId === "fed" ? "偏鹰 / 继续紧缩阵营" : "看空 / 谨慎防御阵营";
-        lines.push("", `**当周全球机构官网多空统计（共 ${comm.institutional_views.length} 家：${bTitle} ${bList.length} 家 vs ${rTitle} ${rList.length} 家）：**`);
-        if (bList.length) {
-          lines.push(`- **${bTitle}（${bList.length}家）**`);
-          bList.forEach(v => lines.push(`  - 【${v.stance}】**${v.institution}**（${v.date || ""}）：${v.summary}（官网出处：${v.source_url ? `[${v.source_name || v.institution}](${v.source_url})` : (v.source_name || v.institution)}）`));
-        }
-        if (rList.length) {
-          lines.push(`- **${rTitle}（${rList.length}家）**`);
-          rList.forEach(v => lines.push(`  - 【${v.stance}】**${v.institution}**（${v.date || ""}）：${v.summary}（官网出处：${v.source_url ? `[${v.source_name || v.institution}](${v.source_url})` : (v.source_name || v.institution)}）`));
-        }
+        lines.push("", `**本期机构官网观点（${comm.institutional_views.length} 家）**`);
+        comm.institutional_views.forEach(v => lines.push(`- ${formatViewMarkdown(v)}`));
       }
       if (comm.watchpoints && comm.watchpoints.length) {
         lines.push("", `**下周关注：** ${comm.watchpoints.join("；")}`);
@@ -2278,7 +2339,7 @@
       });
       (d.markets || []).forEach(m => {
         if (m.name === "S&P") return; // listed under 美股周报
-        const info = mktMap[m.name] || { id: m.secid || "—", label: m.source || "全球市场日线", url: "" };
+        const info = m.provenance || mktMap[m.name] || { id: m.secid || "—", label: m.source || "全球市场日线", url: "" };
         rows.push({
           mod: "每周资产走势",
           name: m.name,
@@ -2293,7 +2354,7 @@
       const modLabels = { fed: "美联储观察", rates: "利率周报", mbs: "机构MBS周报", credit: "信用周报", equities: "美股周报" };
       ["fed", "rates", "mbs", "credit", "equities"].forEach(mid => {
         ((d.modules && d.modules[mid]) || []).forEach(m => {
-          const info = fredMap[m.name] || { id: m.secid || "—", label: m.source || "—", url: "" };
+          const info = m.provenance || fredMap[m.name] || { id: m.secid || "—", label: m.source || "—", url: "" };
           rows.push({
             mod: modLabels[mid],
             name: m.name,
@@ -2341,9 +2402,9 @@
         const mo = d.commentary.mbs_oas;
         rows.push({
           mod: "机构MBS周报",
-          name: "机构 MBS OAS / Current Coupon 利差",
-          asOf: mo.as_of || d.ust_as_of || d.target_friday,
-          prev: "周度机构研报校对",
+          name: mo.source_metric || "机构 MBS OAS / Current Coupon 利差",
+          asOf: mo.source_as_of || mo.as_of || d.ust_as_of || d.target_friday,
+          prev: mo.source_metric ? "—" : "周度机构研报校对",
           code: "MBS OAS / CC",
           label: mo.source_label || "PIMCO / Morgan Stanley / Bloomberg 周度跟踪",
           url: mo.source_url || "https://www.pimco.com/us/en/insights"
@@ -2353,8 +2414,8 @@
         const ev = d.commentary.equity_valuations;
         rows.push({
           mod: "美股周报",
-          name: "标普500 / 纳指100 前瞻市盈率 (12M Fwd P/E)",
-          asOf: ev.as_of || d.ust_as_of || d.target_friday,
+          name: ev.source_metric || "标普500 / 纳指100 前瞻市盈率 (12M Fwd P/E)",
+          asOf: ev.source_as_of || ev.as_of || d.ust_as_of || d.target_friday,
           prev: "周度/历史均值对比",
           code: "Fwd 12M P/E",
           label: ev.source_label || "FactSet Earnings Insight / MacroMicro",
@@ -2367,12 +2428,16 @@
     function buildViewSourcesRows(d) {
       const modLabels = { fed: "美联储观察", rates: "利率周报", mbs: "机构MBS周报", credit: "信用周报", equities: "美股周报" };
       const rows = [];
-      ["fed", "rates", "mbs", "credit", "equities"].forEach(mid => {
-        const comm = d.commentary && d.commentary.modules && d.commentary.modules[mid];
-        const views = (comm && comm.institutional_views) || [];
+      const groups = [
+        ...Object.entries(modLabels).map(([id, label]) => ({
+          label, views: d.commentary?.modules?.[id]?.institutional_views || []
+        })),
+        ...getOverviewViews(d)
+      ];
+      groups.forEach(({ label, views }) => {
         views.forEach(v => {
           rows.push({
-            mod: modLabels[mid],
+            mod: label,
             institution: v.institution || "—",
             stance: v.stance || "—",
             stance_type: v.stance_type || "bull",
@@ -2389,13 +2454,14 @@
       const metaEl = document.getElementById("audit-meta");
       const fwList = Array.isArray(d.freshness_warnings) ? d.freshness_warnings : [];
       const freshHtml = fwList.length === 0
-        ? `<span style="color:#14804a">✓ 全部接口已对齐至最新定盘日</span>`
+        ? `<span style="color:#14804a">✓ 核心日频行情已对齐本期截止日</span>`
         : `<span style="color:#cf2a2a">⚠ ${fwList.length} 项存在滞后：${escapeHtml(fwList.join("；"))}</span>`;
       metaEl.innerHTML = `
         <div><div class="am-k">目标周报截止日 (周五)</div><div class="am-v">${escapeHtml(d.target_friday || "—")}</div></div>
         <div><div class="am-k">美债实际定盘日 / 上周对比日</div><div class="am-v">${escapeHtml(d.ust_as_of || "—")} vs ${escapeHtml(d.ust_prev_week || "—")}</div></div>
         <div><div class="am-k">MTD / YTD 基准日</div><div class="am-v">${escapeHtml(d.ust_prev_month || "—")} / ${escapeHtml(d.ust_prev_year || "—")}</div></div>
-        <div><div class="am-k">脚本拉取与更新时间</div><div class="am-v">${escapeHtml((d.generated_at || "—").replace("T", " "))}</div></div>
+        <div><div class="am-k">原始行情快照</div><div class="am-v">${escapeHtml((d.generated_at || "—").replace("T", " "))}</div></div>
+        ${d.data_verified_at ? `<div><div class="am-k">行情复核时间（北京时间）</div><div class="am-v">${escapeHtml(d.data_verified_at.replace("T", " ").replace("+08:00", ""))}</div></div>` : ""}
         <div style="grid-column:1/-1;border-top:1px dashed #d5e0ef;padding-top:6px;"><span class="am-k">数据时效自动核验：</span><span class="am-v" style="font-size:12px">${freshHtml}</span></div>
       `;
       const tbody = document.getElementById("sources-body");
@@ -2416,7 +2482,8 @@
       const uniqueInsts = new Set(vRows.map(v => String(v.institution).split(/[（(]/)[0].trim())).size;
       const vsTitleEl = document.getElementById("views-sources-title");
       if (vsTitleEl) {
-        vsTitleEl.textContent = `2. 当周全球机构官网多空统计与观点出处（共 ${vRows.length} 条观点 · 覆盖 ${uniqueInsts} 家机构 · 100% 机构官网直采）`;
+        const cutoff = d.commentary?.views_as_of ? ` · 核对至 ${d.commentary.views_as_of}` : "";
+        vsTitleEl.textContent = `2. 本期机构官网观点与出处（${vRows.length} 条 · ${uniqueInsts} 家机构${cutoff}）`;
       }
       const vsStripEl = document.getElementById("views-summary-strip");
       if (vsStripEl) {
@@ -2426,21 +2493,23 @@
           { id: "mbs", label: "机构 MBS", bLbl: "看多", rLbl: "谨慎" },
           { id: "credit", label: "美国信用债", bLbl: "看多", rLbl: "看空" },
           { id: "equities", label: "美股权益", bLbl: "看多", rLbl: "看空" }
-        ];
+        ].map(mc => ({ ...mc, views: d.commentary?.modules?.[mc.id]?.institutional_views || [] }))
+          .concat(getOverviewViews(d).map(group => ({ ...group, bLbl: "看多", rLbl: "谨慎" })));
         vsStripEl.innerHTML = modCfg.map(mc => {
-          const list = (d.commentary && d.commentary.modules && d.commentary.modules[mc.id] && d.commentary.modules[mc.id].institutional_views) || [];
+          const list = mc.views;
           const nb = list.filter(x => x.stance_type === "bull").length;
-          const nr = list.length - nb;
+          const nn = list.filter(x => x.stance_type === "neutral").length;
+          const nr = list.length - nb - nn;
           return `
             <div class="vs-pill">
               <div class="vs-k">${mc.label}（共 ${list.length} 家）</div>
-              <div class="vs-v"><span style="color:#14804a">${mc.bLbl} ${nb}</span> <span style="color:#94a3b8;font-weight:400">vs</span> <span style="color:#cf2a2a">${mc.rLbl} ${nr}</span></div>
+              <div class="vs-v"><span style="color:#14804a">${mc.bLbl} ${nb}</span> · <span style="color:#cf2a2a">${mc.rLbl} ${nr}</span>${nn ? ` · 中性 ${nn}` : ""}</div>
             </div>
           `;
         }).join("");
       }
       vtbody.innerHTML = vRows.map(v => {
-        const cls = v.stance_type === "bull" ? "bull" : "bear";
+        const cls = v.stance_type === "bull" ? "bull" : v.stance_type === "neutral" ? "neutral" : "bear";
         return `
           <tr>
             <td style="font-weight:600;color:var(--brand)">${escapeHtml(v.mod)}</td>
@@ -2500,6 +2569,11 @@
         ...d.markets.map(m => `| ${m.name} | ${m.close} | ${m.prev_week} | ${fmtDelta(m.w, "%")} | ${fmtDelta(m.mtd, "%")} | ${fmtDelta(m.ytd, "%")} |`),
         ""
       ];
+      getOverviewViews(d).forEach(({ label, note, views, sources }) => {
+        parts.push(`### ${label}`, note, ...views.map(v => `- ${formatViewMarkdown(v)}`));
+        if (sources?.length) parts.push(sources.map(s => `[${s.name}](${s.url})`).join(" · "));
+        parts.push("");
+      });
       MODULE_META.forEach(m => parts.push(buildModuleMarkdown(m.id), ""));
       const sRows = buildSourcesRows(d);
       const vRows = buildViewSourcesRows(d);
@@ -2507,13 +2581,15 @@
       parts.push(
         "## 附、数据源与时间点",
         `> 数据抓取时间：${(d.generated_at || "").replace("T", " ")} | 目标周五：${d.target_friday} | MTD 基准：${d.ust_prev_month} | YTD 基准：${d.ust_prev_year}`,
+        ...(d.data_verified_at ? [`> 行情复核时间：${d.data_verified_at}`] : []),
+        ...(d.commentary?.views_as_of ? [`> 机构原文核对截至 ${d.commentary.views_as_of}，各条观点按署期列示。`] : []),
         "",
         "### 1. 量化市场指标原始数据源",
         "| 模块 | 指标 | 本周数据日 | 上周对比日 | 官方代码 | 原始链接 |",
         "| :--- | :--- | :--- | :--- | :--- | :--- |",
         ...sRows.map(r => `| ${r.mod} | ${r.name} | ${r.asOf} | ${r.prev} | \`${r.code}\` | ${r.url ? `[${r.label}](${r.url})` : r.label} |`),
         "",
-        "### 2. 当周机构观点来源与发布时间",
+        "### 2. 本期机构观点来源与发布时间",
         "| 模块 | 机构 | 多空立场 | 发布日期 | 观点出处 |",
         "| :--- | :--- | :--- | :--- | :--- |",
         ...vRows.map(v => `| ${v.mod} | ${v.institution} | ${v.stance} | ${v.date} | ${v.source_url ? `[${v.source_name}](${v.source_url})` : v.source_name} |`),
@@ -2706,6 +2782,16 @@
         `;
         mb.appendChild(tr);
       });
+      document.getElementById("overview-views").innerHTML = getOverviewViews(d).map(({ label, note, views, sources }) => `
+        <div class="views-block overview-views">
+          <div class="sub-block-title">${escapeHtml(label)}与机构观点</div>
+          <div class="views-col">
+            <p>${escapeHtml(note)}</p>
+            ${views.map(renderViewCard).join("")}
+            ${renderSourceLinks(sources)}
+          </div>
+        </div>
+      `).join("");
 
       // 5 Analytical Modules
       const container = document.getElementById("modules-container");
@@ -2784,7 +2870,7 @@
               <div><div class="fw-label">下一次利率决议时间</div><div class="fw-val">${escapeHtml(fw.next_meeting)}</div></div>
               <div><div class="fw-label">下次会议加息概率 (FedWatch)</div><div class="fw-val">${escapeHtml(fw.implied_action)}</div></div>
               <div><div class="fw-label">后续加息次数与路径预期</div><div class="fw-val">${escapeHtml(fw.year_end_expectation)}</div></div>
-              <div class="fw-note">备注：目标区间与决议日程源自美联储 FOMC 官方公告；加息次数及隐含概率源自 <strong>CME FedWatch（联邦基金利率期货定价）</strong>。</div>
+              <div class="fw-note">${escapeHtml(fw.source_note || "美联储 FOMC 与 CME FedWatch")}</div>
             </div>
           `;
         }
@@ -2797,7 +2883,7 @@
               <div><div class="fw-label">机构 MBS OAS / CC 利差定位</div><div class="fw-val">${escapeHtml(mo.oas_level)}</div></div>
               <div><div class="fw-label">早偿与负凸性状态</div><div class="fw-val">${escapeHtml(mo.convexity_note)}</div></div>
               <div><div class="fw-label">MOVE 波动率联动催化</div><div class="fw-val">${escapeHtml(mo.move_link)}</div></div>
-              <div class="fw-note">备注：因 Bloomberg / ICE BofA 机构 MBS OAS 属商业付费指数，此处采用当周一线机构周报披露的 OAS / Current Coupon 利差跟踪（截至 ${escapeHtml(mo.as_of || d.ust_as_of)}），配合下方官方 MOVE 波动率 5 年走势图交叉验证。</div>
+              <div class="fw-note">${mo.note ? escapeHtml(mo.note) : `机构 MBS OAS / Current Coupon 利差来源：${escapeHtml(mo.source_label || "机构研究")}（${escapeHtml(mo.as_of || d.ust_as_of)}）`}</div>
             </div>
           ` : "";
           const mvChart = d.charts && d.charts.move;
@@ -2950,7 +3036,9 @@
             const nfYears = Array.from(new Set(getUnifiedDates(nfChart).map(ds => ds.slice(0, 4)))).sort();
             const nfLatestYr = nfYears.length ? nfYears[nfYears.length - 1] : "2026";
             const nfState = nf.close < 0 ? "偏宽松（零轴下方）" : (nf.close > 0 ? "偏收紧（零轴上方）" : "中性（零轴）");
+            const nfWeekAvailable = nf.as_of !== nf.prev_week_date && nf.w != null;
             const nfDir = nf.w > 0 ? "边际收紧" : (nf.w < 0 ? "边际转松" : "持平");
+            const nfWeekText = nfWeekAvailable ? `${fmtDelta(nf.w, "pt")} · ${nfDir}` : "— · 待本周发布";
             const nfRange = (nf.min_5y !== undefined && nf.max_5y !== undefined) ? `${Number(nf.min_5y).toFixed(2)}–${Number(nf.max_5y).toFixed(2)}` : "";
             const nfSubsDesc = {
               "风险分项 (NFCIRISK)": "衡量波动率(VIX/MOVE)与短端融资风险（正紧负松）",
@@ -2964,12 +3052,14 @@
                   const dirTxt = sub.w > 0 ? "收紧" : (sub.w < 0 ? "转松" : "持平");
                   const closeSign = sub.close > 0 ? "+" : "";
                   const wSign = sub.w > 0 ? "+" : "";
+                  const weekText = sub.as_of !== sub.prev_week_date && sub.w != null
+                    ? `${wSign}${Number(sub.w).toFixed(3)} (${dirTxt})` : "—";
                   return `
                     <div class="nfci-sub-pill">
                       <div class="nsp-k">${escapeHtml(sub.name)}</div>
                       <div class="nsp-v">
                         <span style="color:${deltaColor(sub.close, "rate")}">${closeSign}${Number(sub.close).toFixed(3)} <span style="font-size:11.5px;font-weight:600">(${lvlTxt})</span></span>
-                        <span style="font-size:12px;color:${deltaColor(sub.w, "rate")}">周 ${wSign}${Number(sub.w).toFixed(3)} (${dirTxt})</span>
+                        <span style="font-size:12px;color:${deltaColor(sub.w, "rate")}">周 ${weekText}</span>
                       </div>
                       <div class="nsp-d">${escapeHtml(nfSubsDesc[sub.name] || "")}</div>
                     </div>
@@ -2978,7 +3068,6 @@
               </div>
             ` : "";
             const nfCloseSign = nf.close > 0 ? "+" : "";
-            const nfWSign = nf.w > 0 ? "+" : "";
             fedNfciHtml = `
               <div class="sub-block">
                 <div class="sub-block-title">
@@ -2993,7 +3082,7 @@
                     </div>
                     <div>
                       <div class="ns-k">本周变化 (对比 ${escapeHtml(nf.prev_week_date)})</div>
-                      <div class="ns-v" style="color:${deltaColor(nf.w, "rate")}">${nfWSign}${Number(nf.w).toFixed(2)} <span style="font-size:12px;font-weight:600">· ${nfDir}</span></div>
+                      <div class="ns-v" style="color:${deltaColor(nf.w, "rate")}">${nfWeekText}</div>
                     </div>
                     <div>
                       <div class="ns-k">近5年历史分位</div>
@@ -3050,7 +3139,7 @@
             <div class="sub-block">
               <div class="sub-block-title">
                 <span>① 政策信号：最新 FOMC 会议 / 纪要核心要点</span>
-                <span style="font-size:11.5px;color:var(--muted);font-weight:500">联储正式文件与利率市场定价背离</span>
+                <span style="font-size:11.5px;color:var(--muted);font-weight:500">联储文件与期货定价</span>
               </div>
               <ul class="drivers-list">${driversHtml}</ul>
             </div>
@@ -3058,46 +3147,29 @@
           : `<ul class="drivers-list">${driversHtml}</ul>`;
         const views = comm.institutional_views || [];
         const bullViews = views.filter(v => v.stance_type === "bull");
-        const bearViews = views.filter(v => v.stance_type !== "bull");
+        const neutralViews = views.filter(v => v.stance_type === "neutral");
+        const bearViews = views.filter(v => v.stance_type !== "bull" && v.stance_type !== "neutral");
         const bullColTitle = meta.id === "fed" ? "偏鸽 / 紧缩受限阵营" : "看多 / 积极配置阵营";
         const bearColTitle = meta.id === "fed" ? "偏鹰 / 继续紧缩阵营" : "看空 / 谨慎防御阵营";
         const shortBull = meta.id === "fed" ? "偏鸽" : "看多";
         const shortBear = meta.id === "fed" ? "偏鹰" : "看空/谨慎";
-        const viewsHeading = meta.id === "fed"
-          ? "④ 机构观点：当周全球机构官网多空观点统计"
-          : "当周全球机构官网多空观点统计";
-        const renderViewCard = v => {
-          const isBull = v.stance_type === "bull";
-          const cls = isBull ? "bull" : "bear";
-          return `
-            <div class="view-card ${cls}">
-              <div class="view-head">
-                <span class="view-inst">${escapeHtml(v.institution)}</span>
-                <span class="view-meta">
-                  <span class="stance-pill ${cls}">${escapeHtml(v.stance)}</span>
-                  <span class="view-date">${escapeHtml(v.date || "")}</span>
-                </span>
-              </div>
-              <div class="view-text">${escapeHtml(v.summary)}</div>
-              <div class="view-src">官网出处：${v.source_url ? `<a href="${v.source_url}" target="_blank" rel="noopener noreferrer">${escapeHtml(v.source_name || v.institution)} ↗</a>` : escapeHtml(v.source_name || v.institution)} · 发布日期：${escapeHtml(v.date || "—")}</div>
-            </div>
-          `;
-        };
         const viewsHtml = views.length ? `
           <div class="views-block">
             <div class="sub-block-title">
-              <span>${viewsHeading}</span>
-              <span style="font-size:11.5px;color:var(--muted);font-weight:500">当周官网有观点共 <strong>${views.length}</strong> 家（<span style="color:#14804a;font-weight:700">${shortBull} ${bullViews.length}</span> vs <span style="color:#cf2a2a;font-weight:700">${shortBear} ${bearViews.length}</span>）· 仅从各机构官网获取</span>
+              <span>本期机构官网观点</span>
+              <span style="font-size:11.5px;color:var(--muted);font-weight:500">共 <strong>${views.length}</strong> 家 · ${shortBull} ${bullViews.length} · ${shortBear} ${bearViews.length}${neutralViews.length ? ` · 中性 ${neutralViews.length}` : ""}</span>
             </div>
             <div class="views-split-grid">
-              <div class="views-col">
-                <div class="views-col-head bull"><span>${bullColTitle}</span><span>${bullViews.length} 家</span></div>
-                ${bullViews.length ? bullViews.map(renderViewCard).join("") : `<div style="font-size:12px;color:var(--muted);padding:6px">当周暂无该方向官网公开发声</div>`}
-              </div>
-              <div class="views-col">
-                <div class="views-col-head bear"><span>${bearColTitle}</span><span>${bearViews.length} 家</span></div>
-                ${bearViews.length ? bearViews.map(renderViewCard).join("") : `<div style="font-size:12px;color:var(--muted);padding:6px">当周暂无该方向官网公开发声</div>`}
-              </div>
+              ${[
+                { cls: "bull", title: bullColTitle, items: bullViews },
+                { cls: "bear", title: bearColTitle, items: bearViews },
+                { cls: "neutral", title: "中性 / 有条件配置", items: neutralViews }
+              ].filter(({ items }) => items.length).map(({ cls, title, items }) => `
+                <div class="views-col">
+                  <div class="views-col-head ${cls}"><span>${title}</span><span>${items.length} 家</span></div>
+                  ${items.map(renderViewCard).join("")}
+                </div>
+              `).join("")}
             </div>
           </div>
         ` : "";
@@ -3159,6 +3231,7 @@
           <div class="analysis-box">
             ${comm.headline ? `<div class="headline-bar">${escapeHtml(comm.headline)}</div>` : ""}
             ${driversBlockHtml}
+            ${renderSourceLinks(comm.sources)}
             ${fedSpeakHtml}
             ${fedNfciHtml}
             ${viewsHtml}
@@ -3264,7 +3337,7 @@
         "| :--- | :--- | :--- | :--- | :--- | :--- |",
         ...rows.map(r => `| ${r.mod} | ${r.name} | ${r.asOf} | ${r.prev} | \`${r.code}\` | ${r.url ? `[${r.label}](${r.url})` : r.label} |`),
         "",
-        "### 2. 当周机构观点来源与发布时间",
+        "### 2. 本期机构观点来源与发布时间",
         "| 模块 | 机构 | 多空立场 | 发布日期 | 观点出处 |",
         "| :--- | :--- | :--- | :--- | :--- |",
         ...vRows.map(v => `| ${v.mod} | ${v.institution} | ${v.stance} | ${v.date} | ${v.source_url ? `[${v.source_name}](${v.source_url})` : v.source_name} |`),
