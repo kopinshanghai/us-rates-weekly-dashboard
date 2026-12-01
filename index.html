@@ -2626,9 +2626,8 @@
         const el = document.getElementById("kpi-10y-w");
         el.textContent = fmtDelta(r10.w, "bp");
         el.style.color = deltaColor(r10.w);
-        const sp = r2 ? Math.round((r10.close - r2.close) * 100) : null;
         document.getElementById("kpi-10y-sub").textContent =
-          `收盘 ${Number(r10.close).toFixed(2)}% · 2s10s ${sp !== null ? (sp >= 0 ? "+" : "") + sp + " bp" : "—"}`;
+          `收盘 ${Number(r10.close).toFixed(2)}% · YTD ${fmtDelta(r10.ytd, "bp")}`;
       }
 
       const r30 = d.rates.find(x => x.name === "UST 30Y");
