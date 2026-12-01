@@ -1774,7 +1774,7 @@
       const scratch = document.createElement("canvas").getContext("2d");
       scratch.font = "13.5px -apple-system, PingFang SC, Microsoft YaHei, sans-serif";
       const driverWrapped = (comm.drivers || []).map(t => wrapTextLines(scratch, "• " + t, W - pad * 2 - 12));
-      const views = comm.institutional_views || [];
+      const views = [...(comm.institutional_views || [])].sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
       const viewsWrapped = views.map(v => ({
         v,
         lines: wrapTextLines(scratch, `[${v.stance}] ${v.institution}（${v.date || ""}）：${v.summary}`, W - pad * 2 - 24)
@@ -2215,8 +2215,9 @@
         lines.push("", `**芝加哥联储 NFCI 传导监测：** ${comm.nfci_note}`);
       }
       if (comm.institutional_views && comm.institutional_views.length) {
-        const bList = comm.institutional_views.filter(v => v.stance_type === "bull");
-        const rList = comm.institutional_views.filter(v => v.stance_type !== "bull");
+        const byDateDesc = (a, b) => String(b.date || "").localeCompare(String(a.date || ""));
+        const bList = comm.institutional_views.filter(v => v.stance_type === "bull").sort(byDateDesc);
+        const rList = comm.institutional_views.filter(v => v.stance_type !== "bull").sort(byDateDesc);
         const bTitle = modId === "fed" ? "偏鸽 / 紧缩受限阵营" : "看多 / 积极配置阵营";
         const rTitle = modId === "fed" ? "偏鹰 / 继续紧缩阵营" : "看空 / 谨慎防御阵营";
         lines.push("", `**当周全球机构官网多空统计（共 ${comm.institutional_views.length} 家：${bTitle} ${bList.length} 家 vs ${rTitle} ${rList.length} 家）：**`);
@@ -2369,7 +2370,7 @@
       const rows = [];
       ["fed", "rates", "mbs", "credit", "equities"].forEach(mid => {
         const comm = d.commentary && d.commentary.modules && d.commentary.modules[mid];
-        const views = (comm && comm.institutional_views) || [];
+        const views = [...((comm && comm.institutional_views) || [])].sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
         views.forEach(v => {
           rows.push({
             mod: modLabels[mid],
@@ -3055,7 +3056,7 @@
             </div>
           `
           : `<ul class="drivers-list">${driversHtml}</ul>`;
-        const views = comm.institutional_views || [];
+        const views = [...(comm.institutional_views || [])].sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
         const bullViews = views.filter(v => v.stance_type === "bull");
         const bearViews = views.filter(v => v.stance_type !== "bull");
         const bullColTitle = meta.id === "fed" ? "偏鸽 / 紧缩受限阵营" : "看多 / 积极配置阵营";
