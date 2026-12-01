@@ -1004,7 +1004,7 @@
       <div class="kpi">
         <div class="label">10Y 美债本周变化</div>
         <div id="kpi-10y-w" class="val">—</div>
-        <div id="kpi-10y-sub" class="sub">收盘 — · 2s10s —</div>
+        <div id="kpi-10y-sub" class="sub">收盘 — · YTD —</div>
       </div>
       <div class="kpi">
         <div class="label">30Y 美债本周变化</div>
@@ -2074,7 +2074,7 @@
       const kpis = [
         { lbl: "数据截止日 (周五收盘)", val: d.ust_as_of || d.target_friday, col: "#244f8f", sub: `对比上周五：${d.ust_prev_week || "—"}` },
         { lbl: "2Y 美债本周变化", val: r2 ? fmtDelta(r2.w, "bp") : "—", col: r2 ? deltaColor(r2.w, "rate") : "#162033", sub: r2 ? `收盘 ${Number(r2.close).toFixed(2)}% · YTD ${fmtDelta(r2.ytd, "bp")}` : "" },
-        { lbl: "10Y 美债本周变化", val: r10 ? fmtDelta(r10.w, "bp") : "—", col: r10 ? deltaColor(r10.w, "rate") : "#162033", sub: r10 ? `收盘 ${Number(r10.close).toFixed(2)}% · 2s10s ${sp2s10s !== null ? (sp2s10s >= 0 ? "+" : "") + sp2s10s + " bp" : "—"}` : "" },
+        { lbl: "10Y 美债本周变化", val: r10 ? fmtDelta(r10.w, "bp") : "—", col: r10 ? deltaColor(r10.w, "rate") : "#162033", sub: r10 ? `收盘 ${Number(r10.close).toFixed(2)}% · YTD ${fmtDelta(r10.ytd, "bp")}` : "" },
         { lbl: "30Y 美债本周变化", val: r30 ? fmtDelta(r30.w, "bp") : "—", col: r30 ? deltaColor(r30.w, "rate") : "#162033", sub: r30 ? `收盘 ${Number(r30.close).toFixed(2)}% · YTD ${fmtDelta(r30.ytd, "bp")}` : "" },
         { lbl: "美国投资级利差 (IG OAS)", val: ig ? fmtDelta(ig.w, "bp") : "—", col: ig ? deltaColor(ig.w, "rate") : "#162033", sub: ig ? `收盘 ${ig.close} bp · YTD ${fmtDelta(ig.ytd, "bp")}` : "" },
         { lbl: "美国高收益利差 (HY OAS)", val: hy ? fmtDelta(hy.w, "bp") : "—", col: hy ? deltaColor(hy.w, "rate") : "#162033", sub: hy ? `收盘 ${hy.close} bp · YTD ${fmtDelta(hy.ytd, "bp")}` : "" },
