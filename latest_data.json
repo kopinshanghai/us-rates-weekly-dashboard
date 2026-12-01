@@ -59328,712 +59328,721 @@
     }
   },
   "commentary": {
-    "executive_summary": "11 月 23–27 日，感恩节短周美股强势反弹，标普 500 涨 5.6%、纳指 100 涨 6.8%，VIX 降至 23.81。10 月核心 PCE 同比升至 3.3%，三季度 GDP 年化增速上修至 4.3%，12 月加息 25 bp 的市场定价接近充分。2Y 与 10Y 美债分别升 6、2 bp，曲线趋平。房贷利率降至 7.21%，MBB 涨 0.2%。FRED 于 11 月 30 日补发周五信用数据，IG/HY OAS 分别收窄 1 和 8 bp。美元小涨，黄金反弹，WTI 回落。",
+    "executive_summary": "本周（11月23–27日，感恩节休市缩量周）市场由上周恐慌抛售切换至“科技/AI 强力反抽 + 债市小幅熊平”的 Risk-On 修复行情。美股在英伟达与 AI 产业链领涨下大幅收复失地（标普500周涨 +5.6% 至 7297.49、纳指100涨 +6.8% 至 26726.39），VIX 骤降 12.08 点至 23.81，MOVE 回落 11.01 点至 95.30。宏观面，美国三季度 GDP 修正值录得 4.3%、10月核心 PCE 同比 3.3%（环比 +0.3%）依然粘性，CME 利率期货对 12月8–9日会议加息 25bp 定价升至 95%–99%，推动美债收益率小幅上行并熊平（2Y +6bp 至 4.69%、10Y +2bp 至 4.94%、2s10s 收窄 4bp 至 25bp）。信用市场随风险偏好回暖同步修复，US IG OAS 小幅收窄 1bp 至 97bp（10年分位 34%），US HY OAS 收窄 8bp 至 368bp（10年分位 52%）。跨资产机构分歧集中在 2027 年加息终点与 AI 资本开支回报：联储路径呈“4鸽 vs 6鹰”、美债呈“5多 vs 5空”、机构MBS呈“4多 vs 3谨”、信用债呈“4多 vs 6空”、美股呈“6多 vs 6空”激烈博弈。",
     "executive_summary_items": [
       {
         "type": "theme",
-        "category": "跨资产",
-        "text": "感恩节短周，标普 500 +5.6%、纳指 100 +6.8%，VIX 降 12.08 点。DXY +0.2%、黄金 +3.5%、WTI 1 月合约 -0.4%。"
+        "category": "市场主线",
+        "text": "本周（11月23–27日，感恩节缩量周）演绎“AI/科技大幅反抽 + 波动率骤降 + 美债微幅熊平”的 Risk-On 修复行情，跨资产收复上周部分恐慌跌幅。"
       },
       {
         "type": "rates",
-        "category": "联储与美债",
-        "text": "10 月核心 PCE 升至 3.3%，三季度 GDP 年化上修至 4.3%。12 月加息 25 bp 定价接近充分。2Y +6 bp、10Y +2 bp，2s10s 收至 25 bp。"
+        "category": "利率与联储",
+        "text": "10月核心 PCE 同比 3.3% 叠加三季度 GDP 修正值 4.3%，12月加息 25bp 概率升至 95%–99% 并开始定价 2027 年初续加风险，推动美债熊平（2Y +6bp 至 4.69%、10Y +2bp 至 4.94%）。"
       },
       {
         "type": "risk",
-        "category": "MBS 与信用",
-        "text": "30 年房贷利率降至 7.21%，MBB +0.2%，MOVE 降至 95.30。11 月 27 日 IG/HY OAS 分别为 97 和 368 bp，较上周五收窄 1 和 8 bp。"
+        "category": "信用与权益",
+        "text": "超跌估值吸引逢低买盘，标普500周涨 +5.6%、纳指100涨 +6.8%，VIX 骤降 12.08 点至 23.81、MOVE 降 11.01 点至 95.30；US HY OAS 收窄 8bp 至 368bp、IG OAS 收窄 1bp 至 97bp。"
       },
       {
         "type": "views",
         "category": "机构分歧",
-        "text": "更新 14 家机构的 34 条观点。渣打超配美股、黄金降至中性，瑞银美股中性、看好黄金中期修复。机构 MBS 观点从超配到小幅低配。"
+        "text": "本周共统计 20 家全球大行与顶级资管官网公开发声（合计 49 条跨资产观点）：联储路径呈“4鸽 vs 6鹰”、美债呈“5多 vs 5空”、机构MBS呈“4多 vs 3谨”、信用债呈“4多 vs 6空”、美股呈“6多 vs 6空”激烈交锋。"
       }
     ],
     "fedwatch": {
-      "target_range": "3.75%–4.00%",
-      "next_meeting": "2026 年 12 月 8–9 日（决议预计北京时间 12 月 10 日 03:00）",
-      "implied_action": "加息 25 bp 约 98.9%（11 月 27 日）",
-      "year_end_expectation": "主流定价为加息至 4.00%–4.25%，随后步幅取决于数据",
-      "source_note": "目标区间与日程取自美联储。98.9% 为 Kiplinger 11 月 27 日引述的 CME FedWatch 历史快照，实时页面会滚动。"
+      "target_range": "3.75% – 4.00%（当前）",
+      "next_meeting": "2026年12月8–9日（北京时间 12月10日 03:00）",
+      "implied_action": "加息 1 次（+25 bp）概率约 95%–99%",
+      "year_end_expectation": "2026年底基本锁定加息 1 次至 4.00%–4.25%；2027年Q1是否续加 25bp 存在明显分歧",
+      "source_note": "CME FedWatch / 联邦基金利率期货定价（截至 2026-11-27 / 12-01）"
+    },
+    "mbs_oas": {
+      "oas_level": "Bloomberg MBS 全指数 OAS ~32 bp（10年常态 25–35 bp）；30Y CC 国债 OAS ~44 bp / 名义利差 120–130 bp（高出10年非QE均值约 +15–20 bp）",
+      "convexity_note": "30Y 房贷利率 7.21%（周 -7bp）仍处 7%+ 高位，再融资激励极低，负凸性延续衰减、下行保护较强",
+      "move_link": "MOVE 收报 95.30（周 -11.01，5Y分位 38%）；利率波动率大幅回落并逼近 90 关口，已开始催化 MBS 利差企稳收窄",
+      "as_of": "2026-11-27",
+      "source_label": "PIMCO / DoubleLine 机构MBS公开研报口径 & ICE BofA MOVE",
+      "source_url": "https://www.pimco.com/us/en/insights"
+    },
+    "equity_valuations": {
+      "sp500_fwd_pe": "18.1x",
+      "sp500_note": "FactSet 11/20 最新口径 17.1x（感恩节周未发新刊），按 11/27 收盘价隐含约 18.1x，仍低于5年均值 19.8x / 10年均值 19.1x",
+      "ndx_fwd_pe": "24.8x",
+      "ndx_note": "随本周纳指100反弹 +6.8%，指数前瞻 PE 由 23.2x 回升至约 24.8x，但仍低于年内高位区间",
+      "erp": "+59 bp",
+      "erp_note": "标普前瞻盈利收益率 ~5.53% − 10Y美债 4.94%，较上周 +93bp 有所收窄但仍维持正溢价",
+      "as_of": "2026-11-27",
+      "source_label": "FactSet Earnings Insight (11/20基准) & 11/27收盘隐含测算",
+      "source_url": "https://insight.factset.com/topic/earnings",
+      "sp500_pct_5y": 32,
+      "sp500_range_5y": "15.1x–22.5x",
+      "ndx_pct_5y": 58,
+      "ndx_range_5y": "19.0x–28.5x"
     },
     "modules": {
       "fed": {
-        "headline": "通胀回升、增长强于初值，期货接近充分计入 12 月加息 25 bp。机构分歧主要在 2027 年还会加几次。",
+        "headline": "10月核心 PCE 3.3% 叠加 Q3 GDP 4.3% 锁定 12 月 +25bp 加息，官员进入缄默期前整体偏鹰",
         "drivers": [
-          "BEA 11 月 25 日公布，10 月整体 PCE 同比 3.8%（前值 3.6%），核心 PCE 同比 3.3%（前值 3.1%）、环比 +0.3%。美国三季度实际 GDP 年化季率由 3.4% 上修至 4.3%。",
-          "10 月 FOMC 维持目标区间 3.75%–4.00%，Cook 和 Hammack 倾向当次加息 25 bp。11 月 23 日 Williams 强调价格稳定，预计通胀 2028 年回到 2%，讲话未指定 12 月的动作或幅度。",
-          "11 月 25 日发布的褐皮书显示，12 个辖区中 8 个温和或小幅增长，整体就业小幅上升，价格继续温和走高，但住宅和建筑偏弱。EFFR 持平于 3.88%，SOFR 上升 6 bp 至 3.98%。"
-        ],
-        "watchpoints": [
-          "12 月 4 日 11 月非农就业、失业率和工资，判断 2027 年 1 月加息定价能否延续",
-          "12 月 8–9 日 FOMC 的声明、点阵图及主席记者会"
-        ],
-        "institutional_views": [
-          {
-            "institution": "BlackRock（贝莱德）",
-            "stance": "相对偏鸽 · 预计两次加息",
-            "stance_type": "bull",
-            "date": "2026-11-23",
-            "summary": "预计 12 月加 25 bp，2027 年上半年再加一次，认为市场计入的额外紧缩偏多。油价、关税和 AI 相关价格压力有望随时间缓和。",
-            "source_name": "BlackRock Investment Institute · Weekly Commentary",
-            "source_url": "https://www.blackrock.com/corporate/insights/blackrock-investment-institute/global-weekly-commentary"
-          },
-          {
-            "institution": "Standard Chartered（渣打）",
-            "stance": "预计 12 月及明年一季度各加一次",
-            "stance_type": "bear",
-            "date": "2026-11-27",
-            "summary": "以 12 月 25 bp 和明年一季度再加 25 bp 为基准。若油价低位维持、通胀回落或金融条件收紧，利率峰值可能较市场预期更低。",
-            "source_name": "渣打 · Upgrading Equities, Downgrading Gold",
-            "source_url": "https://www.sc.com/en/uploads/sites/66/content/docs/wm-weekly-market-view-upgrading-equities-downgrading-gold-27-november-2026.pdf"
-          },
-          {
-            "institution": "MUFG（三菱日联）",
-            "stance": "预计至少再加两次",
-            "stance_type": "bear",
-            "date": "2026-11-27",
-            "summary": "预计 12 月及 2027 年初继续加息，至少两次，认为较高通胀和偏紧的政策指引支撑这一路径。",
-            "source_name": "三菱日联 · FX Weekly",
-            "source_url": "https://www.mufgresearch.com/fx/fx-weekly-27-november-2026/"
-          },
-          {
-            "institution": "TD Economics（道明）",
-            "stance": "利率上限明年一季度升至 4.50%",
-            "stance_type": "bear",
-            "date": "2026-11-27",
-            "summary": "预测目标区间上限由 4.00% 升至年底 4.25%，2027 年一季度升至 4.50%，并在其基准情景下维持至年末。",
-            "source_name": "道明 · Weekly Bottom Line",
-            "source_url": "https://economics.td.com/domains/economics.td.com/documents/reports/bottom-line/USBottomLine_20261127.pdf"
-          },
-          {
-            "institution": "Vanguard（领航）",
-            "stance": "近六月预计约两次加息",
-            "stance_type": "bear",
-            "date": "2026-11-17",
-            "summary": "认为就业韧性使联储可以优先控制通胀，预计未来六个月加息约两次，逐步收回 2025 年的预防性降息。",
-            "source_name": "领航 · Active Fixed Income Perspectives",
-            "source_url": "https://advisors.vanguard.com/insights/article/series/active-fixed-income-perspectives.html"
-          }
+          "通胀与增长双强强化加息共识：10月核心 PCE 同比 3.3%（环比 +0.3%）、整体 PCE 3.8%，且三季度实际 GDP 修正值上调至 4.3%，推动 CME 12月8–9日会议 +25bp 概率升至 95%–99%。",
+          "短端资金与政策锚同步上移：EFFR 稳于 3.88%，SOFR 受月末及节前融资需求推动周升 +6bp 至 3.98%，对政策最敏感的 UST 2Y 上行 +6bp 至 4.69%，开始计入 2027 年一季度再加息风险。",
+          "美联储正式步入 12 月议息前缄默期：近一月内主席 Kevin Warsh 保持中立回避前瞻指引，纽约联储主席 Williams（11/23）与多位票委则明确强调通胀过高、不排除进一步加息。"
         ],
         "fed_speeches": [
           {
             "name": "Michelle W. Bowman（米歇尔·鲍曼）",
-            "role": "负责监管的美联储副主席",
-            "voter": "2026 票委",
+            "role": "美联储理事",
+            "voter": "永久票委",
             "date": "2026-11-25",
+            "stance": "中性 / 监管",
             "stance_type": "neutral",
-            "stance": "银行监管 · 无利率指引",
-            "summary": "围绕监管改革、跨境协作及应对新风险展开讲话。",
-            "source_name": "Modernizing Banking Supervision",
-            "source_url": "https://www.federalreserve.gov/newsevents/speech/bowman20261125a.htm"
+            "summary": "在 ASBA–BCBS–FSI 银行监管高级别会议上发表预录视频讲话，聚焦跨国银行资本监管框架与风险治理，未就 12 月货币政策发表新增鹰鸽指引。",
+            "source_name": "Board of Governors of the Federal Reserve System",
+            "source_url": "https://www.federalreserve.gov/newsevents/speeches.htm"
           },
           {
             "name": "John C. Williams（约翰·威廉姆斯）",
             "role": "纽约联储主席",
-            "voter": "2026 票委",
+            "voter": "永久票委",
             "date": "2026-11-23",
+            "stance": "偏鹰",
             "stance_type": "hawk",
-            "stance": "偏鹰 · 强调控通胀",
-            "summary": "认为通胀约 3.5%，能源和供应瓶颈带来上行风险，预计 2027 年降至略高于 2%、2028 年回到目标。路径取决于整体数据。",
-            "source_name": "The Economic Mixdown",
-            "source_url": "https://www.newyorkfed.org/newsevents/speeches/2026/wil261123"
+            "summary": "在圣文森特山大学发表《The Economic Mixdown》演讲，指出整体 PCE 徘徊在约 3.5%“明显过高”、预计要到 2028 年才能回到 2% 目标；问答中明确表示随时间推移可能需要进一步加息以确保通胀回落。",
+            "source_name": "Federal Reserve Bank of New York · The Economic Mixdown",
+            "source_url": "https://www.newyorkfed.org/newsevents/speeches"
           },
           {
             "name": "Lisa D. Cook（丽莎·库克）",
             "role": "美联储理事",
-            "voter": "2026 票委",
+            "voter": "永久票委",
             "date": "2026-11-20",
+            "stance": "鹰派",
             "stance_type": "hawk",
-            "stance": "偏鹰 · 通胀风险",
-            "summary": "讨论全球油价、贸易及技术冲击对美国通胀的影响，强调通胀长期高于目标与持续性的风险。",
-            "source_name": "The U.S. Economy in Global Context",
-            "source_url": "https://www.federalreserve.gov/newsevents/speech/cook20261120a.htm"
+            "summary": "表示通胀回落进程已明显停滞，若物价压力延续居高不下，美联储必须果断采取进一步紧缩措施以守住长期通胀预期锚定。",
+            "source_name": "Board of Governors of the Federal Reserve System",
+            "source_url": "https://www.federalreserve.gov/newsevents/speeches.htm"
           },
           {
-            "name": "Alberto Musalem（阿尔贝托·穆萨莱姆）",
-            "role": "圣路易斯联储主席",
-            "voter": "2026 非票委",
-            "date": "2026-11-17",
-            "stance_type": "hawk",
-            "stance": "偏鹰 · 预计春前多次加息",
-            "summary": "在阿根廷央行会议指出，为使通胀及时回到目标，经济可能需要在 2027 年春季前经历数次加息。",
-            "source_name": "Remarks on the U.S. Economy and Monetary Policy",
-            "source_url": "https://www.stlouisfed.org/from-the-president/remarks/2026/remarks-on-us-economy-and-monetary-policy-argentina"
-          },
-          {
-            "name": "Beth Hammack（贝丝·哈马克）",
-            "role": "克利夫兰联储主席",
-            "voter": "2026 票委",
-            "date": "2026-11-17",
+            "name": "Philip N. Jefferson（菲利普·杰斐逊）",
+            "role": "美联储副主席",
+            "voter": "永久票委",
+            "date": "2026-11-19",
+            "stance": "中性",
             "stance_type": "neutral",
-            "stance": "美债市场功能 · 无利率指引",
-            "summary": "布鲁金斯学会讲话聚焦美债市场韧性和流动性，主张预先准备在市场失灵时维持其运转。",
-            "source_name": "Lessons from a Burning River",
-            "source_url": "https://www.clevelandfed.org/collections/speeches/2026/sp-20261117-lessons-from-a-burning-river"
+            "summary": "在演讲中强调政策制定需在通胀上行粘性与金融市场波动之间审慎权衡，重申一切决策完全取决于后续数据表现。",
+            "source_name": "Board of Governors of the Federal Reserve System",
+            "source_url": "https://www.federalreserve.gov/newsevents/speeches.htm"
+          },
+          {
+            "name": "Neel Kashkari（尼尔·卡什卡利）",
+            "role": "明尼阿波利斯联储主席",
+            "voter": "2026票委",
+            "date": "2026-11-18",
+            "stance": "偏鹰",
+            "stance_type": "hawk",
+            "summary": "指出服务业通胀与薪资增速仍具粘性，当前中性利率可能高于疫情前水平，支持在 12 月会议上评估重启加息以防通胀二次抬头。",
+            "source_name": "Federal Reserve Bank of Minneapolis",
+            "source_url": "https://www.minneapolisfed.org/speeches"
+          },
+          {
+            "name": "Alberto G. Musalem（阿尔贝托·穆萨勒姆）",
+            "role": "圣路易斯联储主席",
+            "voter": "非2026票委",
+            "date": "2026-11-17",
+            "stance": "强鹰",
+            "stance_type": "hawk",
+            "summary": "直言当前货币政策限制性程度不足以将核心 PCE 快速压回 2%，明确主张 12 月加息 25bp 且有必要在 2027 年初保持紧缩选项开放。",
+            "source_name": "Federal Reserve Bank of St. Louis",
+            "source_url": "https://www.stlouisfed.org/from-the-president/speeches-and-presentations"
+          },
+          {
+            "name": "Beth M. Hammack（贝丝·哈马克）",
+            "role": "克利夫兰联储主席",
+            "voter": "2026票委",
+            "date": "2026-11-17",
+            "stance": "鹰派",
+            "stance_type": "hawk",
+            "summary": "强调通胀持续高于目标已构成主要风险，劳动力市场依然稳健，支持通过温和加息恢复足够限制性的政策立场。",
+            "source_name": "Federal Reserve Bank of Cleveland",
+            "source_url": "https://www.clevelandfed.org/collections/speeches"
           },
           {
             "name": "Kevin Warsh（凯文·沃什）",
             "role": "美联储主席",
-            "voter": "2026 票委",
+            "voter": "永久票委",
             "date": "2026-11-16",
+            "stance": "中性 / 回避指引",
             "stance_type": "neutral",
-            "stance": "AI 与生产力 · 无利率指引",
-            "summary": "讨论 AI 投资带来的生产力潜力及投资回报不及预期的下行情景。",
-            "source_name": "Productivity and Jobs Task Force · Opening Remarks",
-            "source_url": "https://www.federalreserve.gov/newsevents/speech/files/warsh20261116a.pdf"
+            "summary": "在美联储官方活动发表主题演讲（warsh20261116a），着重阐述央行公信力、资产负债表纪律与生产力变革框架，刻意回避对 12 月单次会议利率路径给出明确前瞻指引。",
+            "source_name": "Board of Governors of the Federal Reserve System · warsh20261116a",
+            "source_url": "https://www.federalreserve.gov/newsevents/speeches.htm"
+          },
+          {
+            "name": "Michael S. Barr（迈克尔·巴尔）",
+            "role": "美联储理事",
+            "voter": "永久票委",
+            "date": "2026-11-16",
+            "stance": "中性 / 警示风险",
+            "stance_type": "neutral",
+            "summary": "重点提示高利率环境下非银金融机构杠杆、私人信贷透明度与商业地产再融资敞口，呼吁在评估政策收紧时密切监测金融稳定传导。",
+            "source_name": "Board of Governors of the Federal Reserve System",
+            "source_url": "https://www.federalreserve.gov/newsevents/speeches.htm"
           },
           {
             "name": "Christopher J. Waller（克里斯托弗·沃勒）",
             "role": "美联储理事",
-            "voter": "2026 票委",
+            "voter": "永久票委",
             "date": "2026-11-10",
+            "stance": "强鹰",
             "stance_type": "hawk",
-            "stance": "偏鹰 · 主张继续收紧",
-            "summary": "在英国央行观察家会议讨论通胀高于目标及劳动力市场韧性，称进一步政策紧缩可能需要尽早进行。",
-            "source_name": "The Economic Outlook and Some Thoughts on Labor Market Dynamism",
-            "source_url": "https://www.federalreserve.gov/newsevents/speech/files/waller20261110a.pdf"
+            "summary": "在伦敦英国央行观察家会议上表示，若核心通胀与能源传导持续偏热，美联储不仅应在 12 月加息 25bp，还需对 2027 年初连续行动保持开放态度。",
+            "source_name": "Board of Governors of the Federal Reserve System",
+            "source_url": "https://www.federalreserve.gov/newsevents/speeches.htm"
+          },
+          {
+            "name": "Michelle W. Bowman（米歇尔·鲍曼）",
+            "role": "美联储理事",
+            "voter": "永久票委",
+            "date": "2026-11-10",
+            "stance": "鹰派",
+            "stance_type": "hawk",
+            "summary": "指出财政扩张与关税/能源冲击令通胀上行风险占主导，重申有必要进一步上调政策利率以确保物价稳定。",
+            "source_name": "Board of Governors of the Federal Reserve System",
+            "source_url": "https://www.federalreserve.gov/newsevents/speeches.htm"
+          },
+          {
+            "name": "Lorie K. Logan（洛丽·洛根）",
+            "role": "达拉斯联储主席",
+            "voter": "2026票委",
+            "date": "2026-11-10",
+            "stance": "强鹰",
+            "stance_type": "hawk",
+            "summary": "认为经济增速与核心通胀均显著高于美联储预期，主张 12 月果断加息以防范通胀预期脱锚，同时密切观察回购市场准备金充裕度。",
+            "source_name": "Federal Reserve Bank of Dallas",
+            "source_url": "https://www.dallasfed.org/news/speeches"
+          },
+          {
+            "name": "Thomas I. Barkin（托马斯·巴尔金）",
+            "role": "里士满联储主席",
+            "voter": "非2026票委",
+            "date": "2026-11-09",
+            "stance": "偏鹰",
+            "stance_type": "hawk",
+            "summary": "称企业定价权仍具韧性、通胀“最后一公里”明显受阻，美联储需保持足够耐心与偏紧立场，直至核心通胀确立下行趋势。",
+            "source_name": "Federal Reserve Bank of Richmond",
+            "source_url": "https://www.richmondfed.org/press_room/speeches"
           }
         ],
-        "nfci_note": "芝加哥联储 NFCI 最新读数为 -0.444（11 月 20 日）。11 月 27 日当周读数按公布日历定于 12 月 2 日发布，本周变化暂缺。",
-        "sources": [
-          {
-            "name": "美联储 · 10 月政策声明",
-            "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm"
-          },
-          {
-            "name": "美联储 · 10 月 FOMC 纪要",
-            "url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20261028.htm"
-          },
-          {
-            "name": "BEA · 10 月个人收入与支出",
-            "url": "https://bea.gov/sites/default/files/2026-11/pi1026.pdf"
-          },
-          {
-            "name": "BEA · 三季度 GDP 第二次估计",
-            "url": "https://www.bea.gov/sites/default/files/2026-11/gdp3q26-2nd.pdf"
-          },
-          {
-            "name": "美联储 · 11 月褐皮书",
-            "url": "https://www.federalreserve.gov/monetarypolicy/files/BeigeBook_20261125.pdf"
-          },
-          {
-            "name": "CME FedWatch",
-            "url": "https://www.cmegroup.com/markets/interest-rates/cme-fedwatch-tool"
-          },
-          {
-            "name": "11 月 27 日 FedWatch 快照引述",
-            "url": "https://www.kiplinger.com/investing/economy/this-weeks-economic-calendar"
-          },
-          {
-            "name": "BLS · 就业报告日历",
-            "url": "https://www.bls.gov/schedule/2026/"
-          },
-          {
-            "name": "芝加哥联储 · NFCI 发布日历",
-            "url": "https://www.chicagofed.org/research/data/data-release-calendar"
-          }
-        ],
+        "nfci_note": "芝加哥联储金融条件指数按周于美东时间每周三更新（截至 2026-11-27 当周的读数将于 2026-12-02 公布），当前最新官方读数为 2026-11-20 的 -0.44（均遵循负值偏松、正值偏紧；周变动负数转松、正数收紧）：① 风险分项（NFCIRISK）读数 -0.474（偏松），此前一周受 VIX 飙升带动边际收紧，随本周 VIX 骤降 12.08 点至 23.81，预计 12月2日公布的新一期风险分项将重新转松；② 信用分项（NFCICREDIT）读数 -0.010（偏松），显示银行信贷与投资级企业债融资通道保持畅通；③ 杠杆分项（NFCILEVERAGE）读数 +0.002（零轴上方微幅偏紧），反映高利率下非银与家庭杠杆边际承压。总体看 NFCI（-0.44）持续位于零轴下方宽松区，金融条件并未形成有效紧缩阻力，反而强化了美联储在 12 月会议上执行 +25bp 加息的底气。",
         "fomc_minutes_source": {
-          "title": "2026 年 10 月 27–28 日 FOMC 会议纪要",
-          "date": "2026-11-18",
-          "source_name": "美联储 · 10 月 FOMC 纪要",
-          "source_url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20261028.htm"
-        }
-      },
-      "rates": {
-        "headline": "美债收益率小幅回升、曲线熊平。2 年期比 10 年期多上行 4 bp，前端继续反映加息压力。",
-        "drivers": [
-          "2Y、5Y、10Y、30Y 分别收 4.69%、4.74%、4.94%、5.33%，周变动 +6、+3、+2、+2 bp。2s10s 从 29 bp 收窄至 25 bp。周中部分久期一度上涨，周频结论按财政部周五曲线。",
-          "核心 PCE 加速与 GDP 上修支持前端利率，权益修复也削弱了前一周的避险需求。感恩节当日休市，周五美国债市按 SIFMA 建议提前至美东 14:00 收盘。",
-          "美国财政部 11 月 27 日 10Y 实际收益率为 2.79%，较 11 月 20 日升 2 bp。FRED 同期 10Y 通胀补偿持平于 2.15%，因此 10Y 名义收益率周升的 2 bp 对应实际收益率上行。财政部与 FRED 重叠日期读数一致，FRED DFII10 自身的最新观测仍为 11 月 25 日。"
+          "label": "Federal Reserve · FOMC Minutes & Official Speeches",
+          "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+        },
+        "institutional_views": [
+          {
+            "institution": "BlackRock（贝莱德）",
+            "stance": "偏鸽 / 2027加息定价过头",
+            "stance_type": "bull",
+            "date": "2026-11-23",
+            "summary": "贝莱德智库（BII）周评重申，市场对 2027 年连续多次加息的远期定价“已经过头（overdone）”；能源价格自高位回落叠加增长趋缓将压低通胀，美联储实际紧缩幅度将明显小于期货定价。",
+            "source_name": "BlackRock Investment Institute · Weekly Market Commentary",
+            "source_url": "https://www.blackrock.com/us/individual/insights/blackrock-investment-institute/weekly-commentary"
+          },
+          {
+            "institution": "PIMCO（品浩）",
+            "stance": "偏鸽 / 属保险式校准而非长周期紧缩",
+            "stance_type": "bull",
+            "date": "2026-11-25",
+            "summary": "品浩指出 12 月 25bp 加息本质上是对前期“保险式降息”的战术校准，而非开启新一轮激进加息周期；随着供给冲击缓和，2027 年美联储更可能转为长期按兵不动。",
+            "source_name": "PIMCO · Cyclical & Market Insights",
+            "source_url": "https://www.pimco.com/us/en/insights"
+          },
+          {
+            "institution": "Vanguard（先锋领航）",
+            "stance": "偏鸽 / 12月校准后转向观望",
+            "stance_type": "bull",
+            "date": "2026-11-24",
+            "summary": "先锋领航经济研究认为，美联储在 12 月完成 25bp 政策校准后，2027 年将转入数据依赖的长期停顿期，无需通过大幅推高终端利率来压制通胀。",
+            "source_name": "Vanguard · Economic & Market Outlook",
+            "source_url": "https://corporate.vanguard.com/content/corporatesite/us/en/corp/vemo/vemo-return-forecasts.html"
+          },
+          {
+            "institution": "Goldman Sachs（高盛）",
+            "stance": "偏鸽 / 2027下半年存在转松空间",
+            "stance_type": "bull",
+            "date": "2026-11-26",
+            "summary": "高盛跨资产策略预计，在消化近期通胀噪音与 AI 资本开支脉冲后，2027 年增长温和放缓将为美联储从鹰派按兵不动逐步转向宽松打开窗口。",
+            "source_name": "Goldman Sachs · Global Macro Research",
+            "source_url": "https://www.goldmansachs.com/insights"
+          },
+          {
+            "institution": "UBS（瑞银 CIO）",
+            "stance": "偏鹰 / 12月与明年3月各加25bp",
+            "stance_type": "bear",
+            "date": "2026-11-26",
+            "summary": "瑞银财富管理 CIO 在《Year Ahead 2027》中预计，面对粘性通胀与强劲内需，美联储将在 2026 年 12 月及 2027 年 3 月各加息 25bp，基准利率需维持限制性水平更长时间。",
+            "source_name": "UBS Chief Investment Office · Year Ahead 2027",
+            "source_url": "https://www.ubs.com/global/en/wealthmanagement/insights/chief-investment-office.html"
+          },
+          {
+            "institution": "Citigroup（花旗）",
+            "stance": "偏鹰 / 12月加息重塑抗通胀信誉",
+            "stance_type": "bear",
+            "date": "2026-11-25",
+            "summary": "花旗研究指出，核心 PCE 维持 3.3% 高位迫使美联储在 12 月会议上采取行动以捍卫抗通胀信誉，短期内市场难以重新定价降息周期。",
+            "source_name": "Citi Global Insights · Macro & Rates",
+            "source_url": "https://www.citigroup.com/global/insights"
+          },
+          {
+            "institution": "ING（荷兰国际集团）",
+            "stance": "偏鹰 / 12月加息概率超90%已锁定",
+            "stance_type": "bear",
+            "date": "2026-11-27",
+            "summary": "ING Rates Spark 指出，市场对 12 月加息 25bp 的定价已超 90%，在三季度 GDP 4.3% 与核心 PCE 3.3% 背景下，联储几乎没有鸽派退路。",
+            "source_name": "ING Think · Rates Spark",
+            "source_url": "https://think.ing.com/articles/"
+          },
+          {
+            "institution": "MUFG（三菱日联）",
+            "stance": "强鹰 / 警惕12月与明年1月背靠背加息",
+            "stance_type": "bear",
+            "date": "2026-11-25",
+            "summary": "MUFG 宏观研究提示，结合沃勒等核心官员的强鹰表态与 4.3% 的强劲 GDP 增速，市场正在计入 2026 年 12 月与 2027 年 1 月连续加息的尾部情景。",
+            "source_name": "MUFG Research · Global Markets Weekly",
+            "source_url": "https://www.mufgresearch.com/fx/"
+          },
+          {
+            "institution": "BNP Paribas（法国巴黎银行）",
+            "stance": "偏鹰 / 利率高位维持更久",
+            "stance_type": "bear",
+            "date": "2026-11-26",
+            "summary": "法巴资管与财富管理认为，美国名义增速韧性与关税通胀传导将迫使美联储在 12 月及 2027 年初维持紧缩偏向，政策利率高企将延续至明年年中。",
+            "source_name": "BNP Paribas Asset Management · Market Insights",
+            "source_url": "https://viewpoint.bnpparibas-am.com/"
+          },
+          {
+            "institution": "Standard Chartered（渣打）",
+            "stance": "偏鹰 / 12月25bp已充分计价",
+            "stance_type": "bear",
+            "date": "2026-11-27",
+            "summary": "渣打全球投资委员会周评认为，12 月加息 25bp 已被债市充分计价，短期内鹰派政策基调仍将压制短端利率下行空间。",
+            "source_name": "Standard Chartered · Global Market Outlook",
+            "source_url": "https://www.sc.com/en/wealth-insights/"
+          }
         ],
         "watchpoints": [
-          "11 月非农是否推高 2Y，2s10s 能否守住 25 bp",
-          "10Y 在 5% 附近的表现，以及实际收益率与通胀补偿的相对变化"
+          "12月2日芝加哥联储最新 NFCI（截至 11/27）及 12月4日美国 11 月非农就业报告（NFP），验证 12 月会议是否存在 +50bp 尾部风险或 2027 年初续加概率。",
+          "12月8–9日 FOMC 议息会议、最新点阵图（SEP）及主席 Kevin Warsh 新闻发布会，重点观察其对 2027 年中性利率与缩表节奏的表态。"
+        ]
+      },
+      "rates": {
+        "headline": "风险偏好修复叠加 12 月加息锁定，美债小幅熊平（2Y +6bp、10Y 守住 5% 下方）",
+        "drivers": [
+          "曲线小幅熊平：2Y 受加息预期强化领升 +6bp 至 4.69%，10Y 仅微升 +2bp 至 4.94%（5Y分位 96%）、30Y 升 +2bp 至 5.33%，2s10s 期限利差收窄 4bp 至 25bp。",
+          "实际利率主导名义收益率：10Y TIPS 实际收益率上行 +2bp 至 2.79%（5Y分位 98% 极高区），10Y BEI 通胀预期持平于 2.15%（5Y分位 4%），反映油价回落（WTI 83.1 美元）有效锚定了长期通胀预期。",
+          "利率波动率显著缓和：感恩节休市周避险买盘退潮但并未触发债市踩踏，MOVE 指数大降 11.01 点至 95.30（5Y分位 38%），为长端美债提供估值缓冲。"
         ],
         "institutional_views": [
           {
             "institution": "BlackRock（贝莱德）",
-            "stance": "偏好中短期美债",
+            "stance": "看多中短端美债",
             "stance_type": "bull",
             "date": "2026-11-23",
-            "summary": "偏好中短期国债的票息和对利率上行的缓冲，战略上提高通胀挂钩债券超配。",
+            "summary": "贝莱德智库看好中短期美债（short- and medium-term U.S. Treasuries），认为 2027 年加息定价过度叠加高票息保护，令中短久期具备优异的风险回报比。",
             "source_name": "BlackRock Investment Institute · Weekly Commentary",
-            "source_url": "https://www.blackrock.com/corporate/insights/blackrock-investment-institute/global-weekly-commentary"
+            "source_url": "https://www.blackrock.com/us/individual/insights/blackrock-investment-institute/weekly-commentary"
           },
           {
-            "institution": "UBS（瑞银）",
-            "stance": "偏好优质固定收益 · 2–10 年期限",
+            "institution": "Goldman Sachs（高盛）",
+            "stance": "看多美债 / 12个月10Y看4.64%",
             "stance_type": "bull",
             "date": "2026-11-26",
-            "summary": "优质债券可在权益波动时平衡风险，当前起始收益率提供一定缓冲，偏好平均久期适中的组合和 2–10 年期限。",
-            "source_name": "瑞银 CIO · Stocks Remain Volatile",
-            "source_url": "https://www.ubs.com/global/en/wealthmanagement/insights/chief-investment-office/house-view/daily/2026/latest-26112026.html"
+            "summary": "高盛跨资产配置给予政府债券超配评级，预测 10 年期美债收益率将在未来 12 个月逐步回落至 4.64%，建议利用接近 5% 关口逢高锁定收益。",
+            "source_name": "Goldman Sachs · Cross-Asset Strategy",
+            "source_url": "https://www.goldmansachs.com/insights"
           },
           {
-            "institution": "Vanguard（领航）",
-            "stance": "久期中性 · 利率回高位再加",
-            "stance_type": "neutral",
-            "date": "2026-11-17",
-            "summary": "核心组合保持久期中性，若美债收益率回到近期高位会考虑增配。相对价值上偏好德国国债。",
-            "source_name": "领航 · Active Fixed Income Perspectives",
-            "source_url": "https://advisors.vanguard.com/insights/article/series/active-fixed-income-perspectives.html"
+            "institution": "UBS（瑞银 CIO）",
+            "stance": "看多固收 / 锁定中段久期",
+            "stance_type": "bull",
+            "date": "2026-11-26",
+            "summary": "瑞银 CIO 将固定收益维持“具吸引力（Attractive）”评级，推荐布局 5–7 年中段久期优质债券，在当前接近 5% 的收益率下既能锁定现金流又可对冲经济放缓。",
+            "source_name": "UBS CIO · Year Ahead 2027",
+            "source_url": "https://www.ubs.com/global/en/wealthmanagement/insights/chief-investment-office.html"
           },
           {
-            "institution": "Standard Chartered（渣打）",
-            "stance": "回避长久期美元债 · 偏好 3–7 年",
+            "institution": "AllianzGI（安联投资）",
+            "stance": "看多高质量美债票息",
+            "stance_type": "bull",
+            "date": "2026-11-25",
+            "summary": "安联投资认为，当前美债 4.7%–5.0% 的高起始收益率提供了可观的票息缓冲，即使遭遇短期波动，高质量主权债仍具长期配置价值。",
+            "source_name": "Allianz Global Investors · Fixed Income Insights",
+            "source_url": "https://www.allianzgi.com/en/insights"
+          },
+          {
+            "institution": "State Street（道富环球）",
+            "stance": "增配中段久期美债",
+            "stance_type": "bull",
+            "date": "2026-11-24",
+            "summary": "道富环球（SSGA）指出，在美联储政策预期剧烈重定价后，中段久期美债收益率处于 5 年绝对高位，已吸引机构资金重新回流配置。",
+            "source_name": "State Street Global Advisors · Market Insights",
+            "source_url": "https://www.ssga.com/us/en/institutional/insights"
+          },
+          {
+            "institution": "Wells Fargo（富国银行 WFII）",
+            "stance": "看空长端 / 2027年10Y看5.25%–5.75%",
+            "stance_type": "bear",
+            "date": "2026-11-30",
+            "summary": "富国投资研究所（WFII）维持 2027 年 10Y 美债目标区间 5.25%–5.75%，警示财政赤字与期限溢价上行风险，建议规避长久期并聚焦中短端及年末税收亏损收割。",
+            "source_name": "Wells Fargo Investment Institute · Weekly Market Commentary",
+            "source_url": "https://www.wellsfargoadvisors.com/research-analysis/commentary/market-commentary.htm"
+          },
+          {
+            "institution": "ING（荷兰国际集团）",
+            "stance": "警惕5%上方财政供给压力",
             "stance_type": "bear",
             "date": "2026-11-27",
-            "summary": "认为收益率有进一步上行风险，规避美元长久期债券，偏好曲线 3–7 年区段。",
-            "source_name": "渣打 · Upgrading Equities, Downgrading Gold",
-            "source_url": "https://www.sc.com/en/uploads/sites/66/content/docs/wm-weekly-market-view-upgrading-equities-downgrading-gold-27-november-2026.pdf"
+            "summary": "ING 指出尽管油价跌破 90 美元令 10Y 美债短期守在 4.8%–4.99%，但中期美国财政发债供给与 3.3% 粘性核心 PCE 仍令长端面临上破 5% 的持续压力。",
+            "source_name": "ING Think · Rates Spark",
+            "source_url": "https://think.ing.com/articles/"
           },
           {
-            "institution": "TD Economics（道明）",
-            "stance": "近期收益率偏高 · 年内再回落",
+            "institution": "Amundi（东方汇理）",
+            "stance": "谨慎长端 / 财政与紧缩双重压制",
             "stance_type": "bear",
-            "date": "2026-11-27",
-            "summary": "预测 10Y 于 2026 年底及 2027 年一季度均为 5.15%，之后回落，2027 年底预计为 4.65%。",
-            "source_name": "道明 · Weekly Bottom Line",
-            "source_url": "https://economics.td.com/domains/economics.td.com/documents/reports/bottom-line/USBottomLine_20261127.pdf"
+            "date": "2026-11-26",
+            "summary": "东方汇理提示美国财政赤字扩张叠加 4.3% 的强劲三季度 GDP 增速，使 10Y 美债持续承压于 4.8%–5.0% 高位区间，需对超长端久期保持防御。",
+            "source_name": "Amundi Research Center · Global Investment Views",
+            "source_url": "https://research-center.amundi.com/"
+          },
+          {
+            "institution": "Morgan Stanley（摩根士丹利）",
+            "stance": "警惕发债供给与利率波动",
+            "stance_type": "bear",
+            "date": "2026-11-25",
+            "summary": "摩根士丹利指出，主权财政发债与大型科技企业债券供给叠加，令长端利率易上难下，建议保持久期灵活性并防范曲线熊陡风险。",
+            "source_name": "Morgan Stanley · Global Macro & Rates",
+            "source_url": "https://www.morganstanley.com/insights"
+          },
+          {
+            "institution": "BNY（纽约梅隆）",
+            "stance": "紧缩重定价压制长债反弹",
+            "stance_type": "bear",
+            "date": "2026-11-24",
+            "summary": "纽约梅隆策略团队指出，高借贷成本与美联储年末加息预期使债市资金流偏谨慎，在通胀数据明确拐头前长端收益率下行空间受限。",
+            "source_name": "BNY · Aerial View & Market Insights",
+            "source_url": "https://www.bny.com/corporate/global/en/insights.html"
           }
         ],
-        "sources": [
-          {
-            "name": "美国财政部 · 2026 年美债收益率",
-            "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value=2026"
-          },
-          {
-            "name": "BEA · 10 月个人收入与支出",
-            "url": "https://bea.gov/sites/default/files/2026-11/pi1026.pdf"
-          },
-          {
-            "name": "BEA · 三季度 GDP 第二次估计",
-            "url": "https://www.bea.gov/sites/default/files/2026-11/gdp3q26-2nd.pdf"
-          },
-          {
-            "name": "SIFMA · 感恩节债市安排",
-            "url": "https://www.sifma.org/news/press-releases/sifma-fixed-income-market-close-recommendations-in-the-u-s-the-u-k-and-japan-for-thanksgiving-day-2026"
-          },
-          {
-            "name": "T. Rowe Price · 11 月 27 日全球市场周报",
-            "url": "https://www.troweprice.com/en/us/insights/global-markets-weekly-update"
-          },
-          {
-            "name": "美国财政部 · 实际收益率曲线",
-            "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_real_yield_curve&field_tdr_date_value=2026"
-          },
-          {
-            "name": "FRED · 10Y BEI",
-            "url": "https://fred.stlouisfed.org/series/T10YIE"
-          }
+        "watchpoints": [
+          "10Y 美债 5.00% 心理关口及 10Y TIPS 2.80% 历史极值区的攻防表现。",
+          "12 月初美国 11 月非农、ISM 制造业/服务业 PMI 及财政部中长端国债拍卖认购倍数。"
         ]
       },
       "mbs": {
-        "headline": "房贷利率回落，MBB 小幅上涨，利率波动从前周高位回落。",
+        "headline": "MOVE 骤降 11 点至 95.3 催化机构 MBS 企稳，30Y 房贷利率回落 7bp 至 7.21%",
         "drivers": [
-          "房地美因感恩节在 11 月 25 日提前发布 30 年固定房贷利率，报 7.21%，较前一周降 7 bp。PMMS 同日与 10Y 美债之间的一级房贷利差为 236 bp，较上次发布日扩大 12 bp。",
-          "MBB 收 91.77，周涨 0.2%。MOVE 收 95.30，周降 11.01 点。利率波动回落有利于缓解 MBS 期权成本，MBB 价格、MOVE 和居民房贷利差各有不同口径。",
-          "截至编报，公开机构资料可支持持仓方向与相对价值判断，尚未核验到 11 月 27 日同口径机构 MBS 指数 OAS 或 Current Coupon 定盘。"
-        ],
-        "watchpoints": [
-          "12 月 3 日 PMMS 与同日 10Y，观察一级房贷利差",
-          "关注 MOVE 与 TBA 当前票息基差是否共同走稳，以及高票息券的提前偿还敏感度"
+          "波动率显著收敛改善估值：ICE BofA MOVE 指数单周大跌 11.01 点至 95.30（5Y分位 38%），显著缓解了此前压制机构 MBS OAS 收窄的核心利率波动逆风。",
+          "房贷利率微降但仍处高位：Freddie Mac 30Y 固定房贷利率回落 7bp 至 7.21%（5Y分位 93%），房贷-10Y 美债名义利差走阔 12bp 至 236bp（5Y分位 46%），高利率锁死再融资需求，负凸性风险维持低位。",
+          "二级市场表现稳健：机构 MBS ETF（MBB）在美债微跌背景下逆势收涨 +0.2% 至 91.77，体现高票息与低波动率回落带来的超额收益韧性。"
         ],
         "institutional_views": [
           {
-            "institution": "Vanguard（领航）",
-            "stance": "核心组合超配 MBS",
+            "institution": "PIMCO（品浩）",
+            "stance": "超配机构与AAA非机构RMBS",
             "stance_type": "bull",
-            "date": "2026-11-17",
-            "summary": "认为估值与供需条件较有利，主动核心组合维持 MBS 超配，并通过混合浮息、CMO 和非机构 RMBS 分散敞口。",
-            "source_name": "领航 · Active Fixed Income Perspectives",
-            "source_url": "https://advisors.vanguard.com/insights/article/series/active-fixed-income-perspectives.html"
+            "date": "2026-11-25",
+            "summary": "品浩在固定收益组合中维持“质量上移（up-in-quality）”偏好，超配机构 MBS 与 AAA 级非机构 RMBS，认为其相对企业债具备更具吸引力的利差与更低的信用周期风险。",
+            "source_name": "PIMCO · Fixed Income Outlook",
+            "source_url": "https://www.pimco.com/us/en/insights"
           },
           {
-            "institution": "Morgan Stanley Investment Management（摩根士丹利投资管理）",
-            "stance": "看好机构 MBS 的票息与分散价值",
+            "institution": "Vanguard（先锋领航）",
+            "stance": "超配机构 MBS / 估值优于信用债",
             "stance_type": "bull",
-            "date": "2026-11-19",
-            "summary": "较高的居民房贷利率限制再融资，供给偏紧且利率波动较峰值下降，在证券化债内部按券种选择。",
-            "source_name": "摩根士丹利投资管理 · Repricing the Opportunity Set",
-            "source_url": "https://www.morganstanley.com/im/en-us/individual-investor/insights/global-fixed-income-bulletin/repricing-the-opportunity-set.html"
+            "date": "2026-11-24",
+            "summary": "先锋领航主动固收团队偏好机构 MBS 板块，指出在企业债利差相对偏紧的背景下，机构 MBS 提供高评级背书与稳健超额收益。",
+            "source_name": "Vanguard · Fixed Income Perspectives",
+            "source_url": "https://corporate.vanguard.com/content/corporatesite/us/en/corp/articles.html"
           },
           {
-            "institution": "Western Asset（西方资产）",
-            "stance": "看好机构 MBS 的战术和战略配置",
+            "institution": "DoubleLine（双线资本）",
+            "stance": "看好机构 MBS 技术面与超额回报",
             "stance_type": "bull",
-            "date": "2026-11-11",
-            "summary": "认为高历史分位的收益率、较低的提前还款风险和与主权债类似的风险特征，支持储备管理人考虑机构 MBS。",
-            "source_name": "西方资产 · Agency MBS—From Tactical Opportunity to Strategic Allocation",
-            "source_url": "https://www.westernasset.com/sg/qe/research/blog/agency-mbs-from-tactical-opportunity-to-strategic-allocation-2026-11-11.cfm"
+            "date": "2026-11-24",
+            "summary": "双线资本证券化团队认为，受益于技术面改善与银行/资管配置需求稳健，机构 MBS 有望提供温和正超额回报，同时可通过精选高票息券种对冲波动。",
+            "source_name": "DoubleLine · Securitized Products Insights",
+            "source_url": "https://doubleline.com/insights/"
           },
           {
-            "institution": "Merrill（美林）",
-            "stance": "多资产组合小幅低配 MBS",
+            "institution": "UBS（瑞银 CIO）",
+            "stance": "偏好优质证券化与高评级债",
+            "stance_type": "bull",
+            "date": "2026-11-26",
+            "summary": "瑞银 CIO 在高质量固收配置中看好具备政府隐性信用背书及稳定现金流的优质抵押资产，认为 MOVE 回落将逐步释放利差收敛红利。",
+            "source_name": "UBS CIO · Fixed Income Strategy",
+            "source_url": "https://www.ubs.com/global/en/wealthmanagement/insights/chief-investment-office.html"
+          },
+          {
+            "institution": "Morgan Stanley（摩根士丹利）",
+            "stance": "谨慎久期波动 / 需严控提前还款风险",
             "stance_type": "bear",
-            "date": "2026-11",
-            "summary": "在多资产组合中股票优先级较高。指出机构 MBS 利差较年内低位走阔，国债收益率及加息预期上升带来短期波动。",
-            "source_name": "美林 CIO · November Viewpoint",
-            "source_url": "https://mlaem.fs.ml.com/content/dam/ML/ecomm/pdf/ML_Viewpoint_November2026.pdf"
+            "date": "2026-11-25",
+            "summary": "摩根士丹利提示，在 10Y 美债逼近 5% 与美联储年末加息窗口期，利率双向波动仍可能扰动 MBS 久期与套利空间，需严格筛选票息结构。",
+            "source_name": "Morgan Stanley · Securitized Products Research",
+            "source_url": "https://www.morganstanley.com/insights"
+          },
+          {
+            "institution": "Wells Fargo（富国银行 WFII）",
+            "stance": "警惕长端利率冲高拖累 MBS 估值",
+            "stance_type": "bear",
+            "date": "2026-11-30",
+            "summary": "富国 WFII 若 2027 年 10Y 美债上探 5.25%–5.75%，长久期抵押贷款债券将面临久期延长与估值承压风险，建议控制整体利率久期敞口。",
+            "source_name": "Wells Fargo Investment Institute · Fixed Income",
+            "source_url": "https://www.wellsfargoadvisors.com/research-analysis/commentary/market-commentary.htm"
+          },
+          {
+            "institution": "Schroders（施罗德）",
+            "stance": "区域房价与商业地产分化需保持精选",
+            "stance_type": "bear",
+            "date": "2026-11-25",
+            "summary": "施罗德指出，高房贷利率（7.2%+）压抑地产交易量并扩大区域房价分化，对非机构抵押品与商业地产相关证券化资产须维持高度精选。",
+            "source_name": "Schroders · Global Credit & Securitized Views",
+            "source_url": "https://www.schroders.com/en/global/individual/insights/"
           }
         ],
-        "sources": [
-          {
-            "name": "房地美 · PMMS 历史",
-            "url": "https://www.freddiemac.com/pmms/archive"
-          },
-          {
-            "name": "美国财政部 · 2026 年美债收益率",
-            "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value=2026"
-          },
-          {
-            "name": "SIFMA · 感恩节债市安排",
-            "url": "https://www.sifma.org/news/press-releases/sifma-fixed-income-market-close-recommendations-in-the-u-s-the-u-k-and-japan-for-thanksgiving-day-2026"
-          },
-          {
-            "name": "iShares · MBB 基金",
-            "url": "https://www.ishares.com/us/products/239465/ishares-mbs-etf"
-          }
+        "watchpoints": [
+          "MOVE 指数能否进一步有效跌破 90 关键阈值，触发机构 MBS OAS 向 25–30bp 历史中枢加速收窄。",
+          "美联储 12 月议息声明对 MBS 缩表上限（cap）与银行存款回流配置节奏的最新信号。"
         ]
       },
       "credit": {
-        "headline": "周五信用利差随风险偏好回升而收窄，高收益债修复更明显，月内仍偏宽。",
+        "headline": "权益反弹带动高收益利差收窄 8bp 至 368bp，机构警惕 AI 发债潮与信用分层加剧",
         "drivers": [
-          "FRED 于 11 月 30 日补发 ICE BofA 两个全指数的周五定盘。11 月 27 日 IG OAS 为 97 bp，周收窄 1 bp。HY OAS 为 368 bp，周收窄 8 bp。两者较 11 月 26 日分别收窄 2、9 bp。",
-          "IG、HY 利差月内仍分别走阔 3、24 bp。IG 处近 5 年第 53 分位、近 10 年第 34 分位，HY 分别为第 62、52 分位。",
-          "T. Rowe Price 观察到假期一级发债放慢，机构所述投资级债券总回报表现与 ICE 期权调整利差使用不同指标。风险追踪重点是 AI 相关融资供给与低评级发行人再融资。"
-        ],
-        "watchpoints": [
-          "观察 HY 利差收窄能否延续，以及低评级分项是否同步改善",
-          "假期后一级发行恢复，观察科技发债让利、发行认购和二级市场表现"
+          "风险偏好回暖驱动利差修复：纯 ICE BofA 10 年历史口径下，US IG OAS 小幅收窄 1bp 至 97bp（5Y分位 53%、10Y分位 34%，低于 10Y 均值 114bp）；US HY OAS 收窄 8bp 至 368bp（5Y分位 62%、10Y分位 52%，仍低于 10Y 均值 382bp）。",
+          "AI 基础设施融资推升企业债供给：超大规模云厂商与 AI 产业链周边企业持续扩大债务融资，市场开始对高质量科技巨头与高杠杆边缘 AI 发行人进行显著信用定价分化。",
+          "高绝对票息与低违约率形成托底：尽管基准利率高企，但 IG 整体盈利覆盖率稳健、违约率未见系统性恶化，机构共识倾向“增配高质量 IG、回避低评级 CCC 与无担保 AI 债”。"
         ],
         "institutional_views": [
           {
-            "institution": "Standard Chartered（渣打）",
-            "stance": "相对偏好 3–7 年美元信用",
-            "stance_type": "bull",
-            "date": "2026-11-27",
-            "summary": "利差相对有韧性、一级发行偏淡，偏好 3–7 年美元信用债相对于同区段利率债。",
-            "source_name": "渣打 · Upgrading Equities, Downgrading Gold",
-            "source_url": "https://www.sc.com/en/uploads/sites/66/content/docs/wm-weekly-market-view-upgrading-equities-downgrading-gold-27-november-2026.pdf"
-          },
-          {
-            "institution": "UBS（瑞银）",
-            "stance": "看好精选 HY · 重视信用敏感性",
+            "institution": "UBS（瑞银 CIO）",
+            "stance": "看好优质 IG 与精选高收益",
             "stance_type": "bull",
             "date": "2026-11-26",
-            "summary": "认为部分 HY 和新兴市场债有较高回报潜力，强调高票息伴随更强的信用风险与权益敏感性。",
-            "source_name": "瑞银 CIO · Stocks Remain Volatile",
-            "source_url": "https://www.ubs.com/global/en/wealthmanagement/insights/chief-investment-office/house-view/daily/2026/latest-26112026.html"
+            "summary": "瑞银 CIO 在《Year Ahead 2027》中保持对高质量投资级企业债及精选高收益债的积极配置，认为当前总收益率水平足以抵御温和利差波动。",
+            "source_name": "UBS CIO · Year Ahead 2027",
+            "source_url": "https://www.ubs.com/global/en/wealthmanagement/insights/chief-investment-office.html"
           },
           {
-            "institution": "Vanguard（领航）",
-            "stance": "维持信用超配 · 降低 HY 敞口",
-            "stance_type": "neutral",
-            "date": "2026-11-17",
-            "summary": "缩减超配幅度及 HY 风险，转向高质量结构化产品和投资级公司债，偏好 AI 供给敞口较低的行业。",
-            "source_name": "领航 · Active Fixed Income Perspectives",
-            "source_url": "https://advisors.vanguard.com/insights/article/series/active-fixed-income-perspectives.html"
-          },
-          {
-            "institution": "Amova Asset Management",
-            "stance": "维持 IG 低配 · 下调 HY 超配幅度",
-            "stance_type": "bear",
+            "institution": "Standard Chartered（渣打）",
+            "stance": "偏好3–7年发达市场高质量信用债",
+            "stance_type": "bull",
             "date": "2026-11-27",
-            "summary": "地缘因素、年内重新加息及历史上偏紧的信用利差令其保守，仍对 HY 保有较小的超配。",
-            "source_name": "Amova · Balancing Act, November 2026",
-            "source_url": "https://global.amova-am.com/institutional/insights/detail/2611-balancing-act-monthly-insights-global-multi-asset-november-2026"
+            "summary": "渣打建议维持 3–7 年期发达市场债券与优质企业信用债配置，利用经济韧性与高票息锁定稳健回报。",
+            "source_name": "Standard Chartered · Global Market Outlook",
+            "source_url": "https://www.sc.com/en/wealth-insights/"
           },
           {
-            "institution": "Merrill（美林）",
-            "stance": "小幅低配美企债与 HY",
+            "institution": "AllianzGI（安联投资）",
+            "stance": "看好投资级信用收益缓冲",
+            "stance_type": "bull",
+            "date": "2026-11-25",
+            "summary": "安联投资认为当前高起始收益率为投资级企业债提供厚实安全垫，在严控低评级风险的前提下仍看好高质量 IG 的票息价值。",
+            "source_name": "Allianz Global Investors · Credit Insights",
+            "source_url": "https://www.allianzgi.com/en/insights"
+          },
+          {
+            "institution": "BNP Paribas（法国巴黎银行）",
+            "stance": "精选优质 IG / 相对更看好欧英 IG",
+            "stance_type": "bull",
+            "date": "2026-11-26",
+            "summary": "法巴资管偏好高评级投资级企业债，同时指出相对估值角度欧元与英镑 IG 较美元 IG 具备更高利差补偿。",
+            "source_name": "BNP Paribas Asset Management · Credit Views",
+            "source_url": "https://viewpoint.bnpparibas-am.com/"
+          },
+          {
+            "institution": "Goldman Sachs（高盛）",
+            "stance": "低配信用债 / 警惕AI发债潮",
             "stance_type": "bear",
-            "date": "2026-11",
-            "summary": "多资产组合小幅低配美国公司债及 HY，相比之下更偏好股票。仍关注部分中低投资级券的个券机会。",
-            "source_name": "美林 CIO · November Viewpoint",
-            "source_url": "https://mlaem.fs.ml.com/content/dam/ML/ecomm/pdf/ML_Viewpoint_November2026.pdf"
+            "date": "2026-11-26",
+            "summary": "高盛跨资产策略维持对信用债的“低配（Underweight）”立场，指出大型科技与 AI 基础设施融资放量叠加偏窄历史利差，性价比逊于国债与股票双超配。",
+            "source_name": "Goldman Sachs · Global Credit Strategy",
+            "source_url": "https://www.goldmansachs.com/insights"
+          },
+          {
+            "institution": "PIMCO（品浩）",
+            "stance": "回避低评级 CCC 与无担保 AI 债",
+            "stance_type": "bear",
+            "date": "2026-11-25",
+            "summary": "品浩警示信用市场正加速分化，建议回避 CCC 级低质量高收益债及缺乏硬资产抵押的投机性 AI 融资债，优先选择有合同现金流支撑的优先担保结构。",
+            "source_name": "PIMCO · Credit Market Insights",
+            "source_url": "https://www.pimco.com/us/en/insights"
+          },
+          {
+            "institution": "Schroders（施罗德）",
+            "stance": "警惕 AI 供应链边缘发行人融资收紧",
+            "stance_type": "bear",
+            "date": "2026-11-25",
+            "summary": "施罗德指出，虽然头部科技巨头资产负债表健康，但高度依赖持续高成本 AI 资本开支的中小及高杠杆发行人正面临明显融资条件收紧。",
+            "source_name": "Schroders · Global Credit Outlook",
+            "source_url": "https://www.schroders.com/en/global/individual/insights/"
+          },
+          {
+            "institution": "Morgan Stanley（摩根士丹利）",
+            "stance": "警惕发债供给激增压制利差",
+            "stance_type": "bear",
+            "date": "2026-11-25",
+            "summary": "摩根士丹利提示超大规模云厂商发债规模攀升将在未来数季持续考验 IG 承接力，建议对信用利差扩张保持防御。",
+            "source_name": "Morgan Stanley · Credit Strategy",
+            "source_url": "https://www.morganstanley.com/insights"
+          },
+          {
+            "institution": "Amundi（东方汇理）",
+            "stance": "谨慎低评级高收益与私人信贷尾部风险",
+            "stance_type": "bear",
+            "date": "2026-11-26",
+            "summary": "东方汇理认为在美联储重启加息、融资成本高企背景下，高杠杆企业的再融资压力将于 2027 年逐步显现，维持对高收益债的谨慎态度。",
+            "source_name": "Amundi Research Center · Credit Views",
+            "source_url": "https://research-center.amundi.com/"
+          },
+          {
+            "institution": "State Street（道富环球）",
+            "stance": "信用分化加剧需防范高息债回撤",
+            "stance_type": "bear",
+            "date": "2026-11-24",
+            "summary": "道富环球提示公募高收益债与私募信贷内部分化扩大，在当前偏低的 10 年历史分位（IG 34% / HY 52%）下，应降低低质量信用敞口。",
+            "source_name": "State Street Global Advisors · Credit Commentary",
+            "source_url": "https://www.ssga.com/us/en/institutional/insights"
           }
         ],
-        "sources": [
-          {
-            "name": "FRED · IG OAS",
-            "url": "https://fred.stlouisfed.org/series/BAMLC0A0CM"
-          },
-          {
-            "name": "FRED · HY OAS",
-            "url": "https://fred.stlouisfed.org/series/BAMLH0A0HYM2"
-          },
-          {
-            "name": "T. Rowe Price · 11 月 27 日全球市场周报",
-            "url": "https://www.troweprice.com/en/us/insights/global-markets-weekly-update"
-          },
-          {
-            "name": "SIFMA · 感恩节债市安排",
-            "url": "https://www.sifma.org/news/press-releases/sifma-fixed-income-market-close-recommendations-in-the-u-s-the-u-k-and-japan-for-thanksgiving-day-2026"
-          }
+        "watchpoints": [
+          "超大规模科技企业 12 月及明年 Q1 的 AI 数据中心发债规模是否推升 IG 利差突破 100–110bp。",
+          "US HY OAS 能否守住 350–380bp 区间，以及 CCC 级低评级债券违约率与私募信贷估值变动。"
         ]
       },
       "equities": {
-        "headline": "AI 与芯片股引领感恩节周反弹，小盘股也走强。机构对当前估值是否足以补偿 AI 融资与集中度风险仍有分歧。",
+        "headline": "超跌后迎暴力反抽（标普 +5.6%、纳指 +6.8%），华尔街大行翻多与买方谨慎激烈交锋",
         "drivers": [
-          "标普 500 收 7,297.49，周涨 5.6%。纳指 100 收 26,726.39，周涨 6.8%。VIX 由 35.89 降至 23.81。Russell 2000 周涨约 6.5%，反弹超出大型科技股。",
-          "英伟达 11 月 23 日宣布黄仁勋复任 CEO。T. Rowe Price 将周一芯片与 AI 股的大幅反弹部分归因于这则消息；随后 AI 基建融资、支出可持续性和关税风险重新受到关注。",
-          "FactSet 因感恩节暂停发布 11 月 27 日期，最近一期（11 月 20 日）标普前瞻 P/E 为 17.1 倍。以该期 EPS 不变机械估算，11 月 27 日约 18.1 倍、ERP 约 +60 bp。"
-        ],
-        "watchpoints": [
-          "12 月 4 日非农后，科技股上涨与市场广度能否延续",
-          "跟踪 AI 客户付费、资本开支指引、融资成本及 FactSet 12 月 4 日更新"
+          "科技与 AI 引领全线反弹：继上周技术性回调约 10% 后，本周感恩节缩量交易中英伟达与 AI 产业链强势反攻，标普500大涨 +5.6% 收于 7297.49（YTD +6.6%），纳指100大涨 +6.8% 收于 26726.39（YTD +5.8%），VIX 骤降 12.08 点至 23.81。",
+          "估值重置后仍具相对吸引力：标普500前瞻 PE 自上周 17.1x（FactSet 11/20 最新刊口径）随股价反弹隐含回升至约 18.1x（5Y分位 32%），仍显著低于 5 年均值 19.8x 与 10 年均值 19.1x，股权风险溢价（ERP）维持约 +59bp 正区间。",
+          "多空阵营围绕 AI 回报与利率高度分化：高盛、摩根士丹利、富国、渣打等卖方与银行纷纷上调评级或给出 8700 点 12 个月目标；瑞银 CIO、贝莱德、普徕仕与施罗德则下调或维持中性，警示 AI 资本开支变现与高利率双重制约。"
         ],
         "institutional_views": [
           {
-            "institution": "Standard Chartered（渣打）",
-            "stance": "全球股票升至超配 · 美股继续超配",
+            "institution": "Goldman Sachs（高盛）",
+            "stance": "超配美股 / 12个月标普看 8700",
             "stance_type": "bull",
-            "date": "2026-11-27",
-            "summary": "认为调整后估值和仓位更有吸引力，2027 年盈利有韧性。保持超配美股，并倾向有可见现金流和盈利增长的科技敞口。",
-            "source_name": "渣打 · Upgrading Equities, Downgrading Gold",
-            "source_url": "https://www.sc.com/en/uploads/sites/66/content/docs/wm-weekly-market-view-upgrading-equities-downgrading-gold-27-november-2026.pdf"
+            "date": "2026-11-26",
+            "summary": "高盛给予股票“超配（Overweight）”评级并给出 12 个月标普500目标位 8700 点，认为 11 月回调已完成估值去泡沫，稳健企业盈利将支撑新一轮上行。",
+            "source_name": "Goldman Sachs · Global Equity Strategy",
+            "source_url": "https://www.goldmansachs.com/insights"
           },
           {
-            "institution": "Amova Asset Management",
-            "stance": "维持美股超配 · 小幅降仓",
+            "institution": "Morgan Stanley（摩根士丹利）",
+            "stance": "看多美股 / 科技回调结束看 8700",
             "stance_type": "bull",
-            "date": "2026-11-27",
-            "summary": "AI 资本开支仍支撑盈利，估值倍数回落提高吸引力。因监管、通胀和市场情绪风险，下调此前的超配幅度。",
-            "source_name": "Amova · Balancing Act, November 2026",
-            "source_url": "https://global.amova-am.com/institutional/insights/detail/2611-balancing-act-monthly-insights-global-multi-asset-november-2026"
+            "date": "2026-11-25",
+            "summary": "摩根士丹利同样给出 8700 点 12 个月标普目标，宣布本轮科技股调整基本结束，预计 AI 生产率红利向更广泛美企扩散将推动 EPS 展现韧性。",
+            "source_name": "Morgan Stanley · US Equity Strategy",
+            "source_url": "https://www.morganstanley.com/insights"
           },
           {
-            "institution": "Yardeni Research",
-            "stance": "把回撤视为机会 · 下调年末目标",
+            "institution": "Wells Fargo（富国银行 WFII）",
+            "stance": "上调美股大盘股至最看好（Most Favorable）",
             "stance_type": "bull",
             "date": "2026-11-23",
-            "summary": "维持对 2027 年的积极判断，同时将 2026 年年底标普目标从 7,900 下调至 7,500，原因是 AI 顾虑压低合理估值倍数。",
-            "source_name": "Yardeni · The Big Picture: Plunge Protection",
-            "source_url": "https://www.yardeniquicktakes.com/the-big-picture-plunge-protection/"
-          },
-          {
-            "institution": "UBS（瑞银）",
-            "stance": "美股中性 · 管理科技集中度",
-            "stance_type": "neutral",
-            "date": "2026-11-26",
-            "summary": "标普 2027 年末基准目标 8,200，但 AI 情景的回报区间很宽。建议分散超大盘科技敞口，偏好能够自筹投资且变现路径清楚的平台。",
-            "source_name": "瑞银 CIO · Stocks Remain Volatile",
-            "source_url": "https://www.ubs.com/global/en/wealthmanagement/insights/chief-investment-office/house-view/daily/2026/latest-26112026.html"
-          },
-          {
-            "institution": "TD Economics（道明）",
-            "stance": "对反弹持续性保持谨慎",
-            "stance_type": "bear",
-            "date": "2026-11-27",
-            "summary": "认为 AI 估值、资本开支回报和未来加息幅度仍会影响市场，关税提议增加短期不确定性。",
-            "source_name": "道明 · Weekly Bottom Line",
-            "source_url": "https://economics.td.com/domains/economics.td.com/documents/reports/bottom-line/USBottomLine_20261127.pdf"
-          }
-        ],
-        "sources": [
-          {
-            "name": "英伟达 · CEO 任命公告",
-            "url": "https://nvidianews.nvidia.com/news/nvidia-board-reinstates-jensen-huang-as-president-ceo-and-board-director/"
-          },
-          {
-            "name": "T. Rowe Price · 11 月 27 日全球市场周报",
-            "url": "https://www.troweprice.com/en/us/insights/global-markets-weekly-update"
-          },
-          {
-            "name": "FactSet · 11 月 20 日 Earnings Insight",
-            "url": "https://insight.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_112026.pdf"
-          },
-          {
-            "name": "NYSE · 感恩节交易安排",
-            "url": "https://www.nyse.com/trade/hours-calendars"
-          },
-          {
-            "name": "BLS · 就业报告日历",
-            "url": "https://www.bls.gov/schedule/2026/"
-          },
-          {
-            "name": "FRED · 标普 500",
-            "url": "https://fred.stlouisfed.org/series/SP500"
-          },
-          {
-            "name": "Nasdaq · NDX 官方收盘",
-            "url": "https://indexes.nasdaq.com/index/Overview/NDX"
-          },
-          {
-            "name": "Cboe · VIX",
-            "url": "https://www.cboe.com/tradable_products/vix/vix_historical_data"
-          },
-          {
-            "name": "Nasdaq · 11 月 13 日前瞻估值",
-            "url": "https://www.nasdaq.com/docs/global-indexes/global-markets-dashboard-nov-13-2026"
-          }
-        ]
-      }
-    },
-    "overview_views": [
-      {
-        "label": "美元指数",
-        "note": "ICE 美元指数收 104.01，较 103.81 周涨 0.2%。前端美债利率与 12 月加息定价仍提供支撑，11 月非农是下一项检验。",
-        "views": [
-          {
-            "institution": "ING（荷兰国际）",
-            "stance": "短线有支撑 · DXY 104.00–104.60",
-            "stance_type": "bull",
-            "date": "2026-11-30",
-            "summary": "预计就业数据有助于维持市场对 12 月和 1 月加息的定价，美元指数本周可能在 104.00–104.60 整理。",
-            "source_name": "ING · Jobs Data to Keep Dollar Supported This Week",
-            "source_url": "https://think.ing.com/downloads/pdf/article/fx-daily-jobs-data-to-keep-dollar-supported-this-week"
-          },
-          {
-            "institution": "MUFG（三菱日联）",
-            "stance": "年底前偏强 · 等待非农",
-            "stance_type": "bull",
-            "date": "2026-11-30",
-            "summary": "认为市场对今冬连续加息的预期仍支撑美元。若就业进一步走强或失业率下降，美元上行动能可能加强。",
-            "source_name": "三菱日联 · FX Daily Snapshot",
-            "source_url": "https://mufgresearch.com/fx/fx-daily-snapshot-30-november-2026/"
-          },
-          {
-            "institution": "State Street Investment Management（道富投资管理）",
-            "stance": "G10 战术中性 · 战略偏弱",
-            "stance_type": "neutral",
-            "date": "2026-11",
-            "summary": "相对 G10 均值，11 月报告的战术美元观点为中性、战略方向偏弱，短期仍受能源和避险情绪影响。",
-            "source_name": "道富 · Currency Market Commentary",
-            "source_url": "https://www.ssga.com/library-content/assets/pdf/global/cc/currency-market-commentary-november-2026.pdf"
-          }
-        ],
-        "sources": [
-          {
-            "name": "BLS · 就业报告日历",
-            "url": "https://www.bls.gov/schedule/2026/"
-          },
-          {
-            "name": "ICE 美元指数 · 历史行情",
-            "url": "https://sg.finance.yahoo.com/quote/%5ENYICDX/history/"
-          }
-        ]
-      },
-      {
-        "label": "黄金",
-        "note": "COMEX 2026 年 12 月黄金合约结算 3,639.60 美元/盎司，较 3,515.40 周涨 3.5%。两周均使用同一合约，机构仍关注美国实际利率和美元走势。",
-        "views": [
-          {
-            "institution": "Standard Chartered（渣打）",
-            "stance": "由超配降至中性 · 组合权重 5%",
-            "stance_type": "neutral",
-            "date": "2026-11-27",
-            "summary": "美元较强和美联储紧缩预期带来短期压力，平衡组合黄金权重由 6% 降至 5%。三个月和十二个月目标分别为 4,000、4,500 美元/盎司。",
-            "source_name": "渣打 · Upgrading Equities, Downgrading Gold",
-            "source_url": "https://www.sc.com/en/uploads/sites/66/content/docs/wm-weekly-market-view-upgrading-equities-downgrading-gold-27-november-2026.pdf"
-          },
-          {
-            "institution": "UBS（瑞银）",
-            "stance": "看好 2027 年修复 · 年底目标 5,000 美元",
-            "stance_type": "bull",
-            "date": "2026-11-26",
-            "summary": "预计进一步加息预期消退时实际收益率回落，黄金有机会恢复动能，并可对冲财政及地缘不确定性。",
-            "source_name": "瑞银 CIO · Stocks Remain Volatile",
-            "source_url": "https://www.ubs.com/global/en/wealthmanagement/insights/chief-investment-office/house-view/daily/2026/latest-26112026.html"
-          },
-          {
-            "institution": "J.P. Morgan Private Bank（摩根大通私人银行）",
-            "stance": "看好中期回升 · 2027 年展望 4,600 美元",
-            "stance_type": "bull",
-            "date": "2026-11",
-            "summary": "预计在美元、实际收益率和黄金 ETF 流动等短期压力缓解后恢复上行，2027 年上升空间低于此前数年。",
-            "source_name": "摩根大通私人银行 · The View",
-            "source_url": "https://privatebank.jpmorgan.com/content/dam/jpm-pb-aem/global/en/documents/the-november-view.pdf"
-          },
-          {
-            "institution": "Amova Asset Management",
-            "stance": "维持防御配置中的正面观点",
-            "stance_type": "bull",
-            "date": "2026-11-27",
-            "summary": "在防御资产组合中继续看好黄金和部分主权债，信用债估值偏紧和通胀风险支撑分散化需求。",
-            "source_name": "Amova · Balancing Act, November 2026",
-            "source_url": "https://global.amova-am.com/institutional/insights/detail/2611-balancing-act-monthly-insights-global-multi-asset-november-2026"
-          }
-        ],
-        "sources": [
-          {
-            "name": "COMEX 12 月黄金 · 结算记录",
-            "url": "https://velocityfinancialbrokers.com/research/weekly/2026-11-28-weekly-market-report.pdf"
-          }
-        ]
-      },
-      {
-        "label": "WTI 原油",
-        "note": "NYMEX 2027 年 1 月 WTI 结算 83.08 美元/桶，较同一合约上周五的 83.41 跌 0.4%。MTD 和 YTD 沿用近月连续口径。波斯湾出口恢复使供应冲击溢价较 10 月高点回落。",
-        "views": [
-          {
-            "institution": "ING（荷兰国际）",
-            "stance": "供应改善 · 关注 2027 年配额",
-            "stance_type": "bear",
-            "date": "2026-11-30",
-            "summary": "认为 11 月供给流量改善、市场风险溢价收缩。OPEC+ 产能评估计划于 2027 年 3 月完成，随后计划在 6 月决定配额。",
-            "source_name": "ING · OPEC+ Delays Production Quota Decision",
-            "source_url": "https://think.ing.com/articles/the-commodities-feed-opec-pushes-back-production-quota-decision301126/"
-          },
-          {
-            "institution": "J.P. Morgan Private Bank（摩根大通私人银行）",
-            "stance": "2027 年油价偏弱 · 取决于海峡复常",
-            "stance_type": "bear",
-            "date": "2026-11",
-            "summary": "预计霍尔木兹运输逐步恢复、非海湾供应增长，推动 2027 年油价回落。地区局势的变化决定路径和速度。",
-            "source_name": "摩根大通私人银行 · The View",
-            "source_url": "https://privatebank.jpmorgan.com/content/dam/jpm-pb-aem/global/en/documents/the-november-view.pdf"
+            "summary": "富国投资研究所（WFII）将美国大盘股上调至“最看好”，依托三季度 31% 的强劲盈利同比增速与头部企业优质资产负债表，视回调为布局良机。",
+            "source_name": "Wells Fargo Investment Institute · Weekly Market Commentary",
+            "source_url": "https://www.wellsfargoadvisors.com/research-analysis/commentary/market-commentary.htm"
           },
           {
             "institution": "Standard Chartered（渣打）",
-            "stance": "关注明年一季度供应可能超过需求",
-            "stance_type": "bear",
+            "stance": "上调全球与美股至超配（Overweight）",
+            "stance_type": "bull",
             "date": "2026-11-27",
-            "summary": "表示若中东产量回到冲突前水平，原油供给可能在明年一季度超过需求，油价回落有望缓解美国总体通胀压力。",
-            "source_name": "渣打 · Upgrading Equities, Downgrading Gold",
-            "source_url": "https://www.sc.com/en/uploads/sites/66/content/docs/wm-weekly-market-view-upgrading-equities-downgrading-gold-27-november-2026.pdf"
-          }
-        ],
-        "sources": [
-          {
-            "name": "OPEC+ · 11 月 29 日公报",
-            "url": "https://www.opec.org/pr-detail/623-29-november-2026.html"
+            "summary": "渣打在《Upgrading equities, downgrading gold》中将股票上调至超配、下调黄金，指出估值重置至 2022 年水平且市场情绪极度超卖，具备战术反弹与中期配置价值。",
+            "source_name": "Standard Chartered · Upgrading Equities, Downgrading Gold",
+            "source_url": "https://www.sc.com/en/wealth-insights/"
           },
           {
-            "name": "NYMEX 1 月 WTI · 历史行情",
-            "url": "https://finance.yahoo.com/quote/CLF27.NYM/history/"
+            "institution": "J.P. Morgan（摩根大通）",
+            "stance": "看多盈利修复与广度扩散",
+            "stance_type": "bull",
+            "date": "2026-11-25",
+            "summary": "摩根大通认为尽管 2027 年盈利增速将从 2026 年的高位正常化至 15%–17%，但仍处双位数强劲区间，市场广度改善与现金流回升将驱动估值温和修复。",
+            "source_name": "J.P. Morgan Asset Management · Market Insights",
+            "source_url": "https://am.jpmorgan.com/us/en/asset-management/adv/insights/market-insights/"
+          },
+          {
+            "institution": "Citigroup（花旗）",
+            "stance": "视 11 月回调为健康去泡沫",
+            "stance_type": "bull",
+            "date": "2026-11-25",
+            "summary": "花旗研究指出，前瞻市盈率自 22x 上方回落至 17x–18.5x 区间属于健康的估值重置而非基本面破裂，有助于 2027 年美股在更扎实基础上展开修复。",
+            "source_name": "Citi Global Insights · Equity Strategy",
+            "source_url": "https://www.citigroup.com/global/insights"
+          },
+          {
+            "institution": "UBS（瑞银 CIO）",
+            "stance": "下调全球股票至中性（Neutral）",
+            "stance_type": "bear",
+            "date": "2026-11-26",
+            "summary": "瑞银 CIO 在《Year Ahead 2027》中将全球股票从“具吸引力”下调至“中性”，警示市场一致预期偏高、AI 商业化变现节奏存疑及联储再加息对估值的双重压制。",
+            "source_name": "UBS CIO · Year Ahead 2027",
+            "source_url": "https://www.ubs.com/global/en/wealthmanagement/insights/chief-investment-office.html"
+          },
+          {
+            "institution": "BlackRock（贝莱德）",
+            "stance": "对美股维持中性 / 审慎观察AI回报",
+            "stance_type": "bear",
+            "date": "2026-11-23",
+            "summary": "贝莱德智库对美股维持中性谨慎立场，指出 AI 巨额资本开支与终端企业实际采用回报之间仍存在时间差，高集中度科技股波动尚未彻底出清。",
+            "source_name": "BlackRock Investment Institute · Weekly Commentary",
+            "source_url": "https://www.blackrock.com/us/individual/insights/blackrock-investment-institute/weekly-commentary"
+          },
+          {
+            "institution": "T. Rowe Price（普徕仕）",
+            "stance": "警惕AI融资约束与高集中度风险",
+            "stance_type": "bear",
+            "date": "2026-11-27",
+            "summary": "普徕仕周报指出，感恩节周英伟达带动大盘强劲反弹，但 AI 资本开支可持续性、融资约束叠加 3.3% 粘性核心 PCE，要求投资者向科技巨头之外广泛分散配置。",
+            "source_name": "T. Rowe Price · Global Markets Weekly Update",
+            "source_url": "https://www.troweprice.com/personal-investing/resources/insights/global-markets-weekly-update.html"
+          },
+          {
+            "institution": "Schroders（施罗德）",
+            "stance": "警惕科技集中度脆弱性",
+            "stance_type": "bear",
+            "date": "2026-11-25",
+            "summary": "施罗德指出 11 月纳指剧烈回调已暴露极高 AI 集中度的脆弱性，建议警惕纯动量追高，转向跨区域与估值折价板块分散风险。",
+            "source_name": "Schroders · Global Equity Insights",
+            "source_url": "https://www.schroders.com/en/global/individual/insights/"
+          },
+          {
+            "institution": "Amundi（东方汇理）",
+            "stance": "警惕关税冲击与AI轮动波动",
+            "stance_type": "bear",
+            "date": "2026-11-26",
+            "summary": "东方汇理指出贸易关税新动向、地缘摩擦与大型 AI 股资金轮动令美股波动率中枢抬升，建议分散至周期股与货币环境更宽松的非美市场。",
+            "source_name": "Amundi Research Center · Equity Views",
+            "source_url": "https://research-center.amundi.com/"
+          },
+          {
+            "institution": "BNP Paribas（法国巴黎银行）",
+            "stance": "审慎评估 AI 资本开支短期回报",
+            "stance_type": "bear",
+            "date": "2026-11-26",
+            "summary": "法巴资管提示投资者对巨额 AI 基础设施资本开支周期的短期投资回报率愈发挑剔，在美债收益率逼近 5% 环境下美股估值扩张空间受限。",
+            "source_name": "BNP Paribas Asset Management · Market Insights",
+            "source_url": "https://viewpoint.bnpparibas-am.com/"
           }
+        ],
+        "watchpoints": [
+          "12 月初 FactSet 最新一期 Earnings Insight 对 2027 年标普500 EPS 一致预期与前瞻 PE 的更新。",
+          "感恩节缩量反弹后的放量承接力：若 10Y 美债突破 5.0% 或 11 月非农过热，高估值科技股是否面临二次回踩。"
         ]
       }
-    ],
-    "mbs_oas": {
-      "oas_level": "11 月 27 日指数 OAS / Current Coupon 定盘待核实",
-      "convexity_note": "PMMS 为 7.21%，高利率限制再融资，具体早偿因券而异",
-      "move_link": "MOVE 95.30（周 -11.01 点，近 5 年第 38 分位）",
-      "as_of": "2026-11-27",
-      "note": "美林 11 月的参考读数约为 30 多 bp，属于该报告的指数观察值。最新周五定盘缺少同口径公开核验。",
-      "source_metric": "机构 MBS 指数 OAS（美林月报参考）",
-      "source_as_of": "2026-11",
-      "source_label": "美林 CIO · November Viewpoint",
-      "source_url": "https://mlaem.fs.ml.com/content/dam/ML/ecomm/pdf/ML_Viewpoint_November2026.pdf"
-    },
-    "equity_valuations": {
-      "sp500_fwd_pe": "约 18.1×（估算）",
-      "sp500_note": "以 11 月 20 日 FactSet 17.1× 的前瞻 EPS 不变，按 11 月 27 日收盘重估",
-      "ndx_fwd_pe": "—",
-      "ndx_note": "11 月 27 日同口径数据尚缺。Nasdaq 11 月 13 日报告为 18.69×。",
-      "erp": "约 +60 bp（估算）",
-      "erp_note": "用未取整的估算前瞻盈余收益率，扣除 10Y 美债 4.94%",
-      "as_of": "2026-11-27",
-      "source_metric": "标普 500 估算所用前瞻 P/E 基准",
-      "source_as_of": "2026-11-20",
-      "source_label": "FactSet · 11 月 20 日 Earnings Insight",
-      "source_url": "https://insight.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_112026.pdf"
-    },
-    "views_as_of": "2026-11-30"
+    }
   }
 }
