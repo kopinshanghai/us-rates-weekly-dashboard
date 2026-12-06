@@ -1445,7 +1445,7 @@
       const hasLeft = chartCfg.series.some(s => s.axis !== "right");
       const hasRight = chartCfg.series.some(s => s.axis === "right");
       const isEffr2y = chartCfg.series.length === 2 && chartCfg.series[0].name === "EFFR" && chartCfg.series[1].name === "UST 2Y";
-      const padL = 52, padR = hasRight ? 54 : (isEffr2y ? 96 : 18), padT = 14, padB = 28;
+      const padL = 52, padR = isEffr2y ? 142 : 62, padT = 14, padB = 28;
       const plotW = W - padL - padR;
       const plotH = H - padT - padB;
 
@@ -1595,6 +1595,85 @@
         }
       });
 
+      // Right-edge latest-value pill badges (collision-free across all visible series)
+      const endTags = [];
+      chartCfg.series.forEach(s => {
+        const last = s.data && s.data[s.data.length - 1];
+        if (!last) return;
+        const yFn = s.axis === "right" ? yRight : yLeft;
+        const rawY = yFn(last[1]);
+        const unit = s.axis === "right" ? chartCfg.right_unit : chartCfg.left_unit;
+        const v = Number(last[1]);
+        const text = unit === "ytd%" ? `${v > 0 ? "+" : ""}${v.toFixed(1)}%` :
+                     unit === "%" ? `${v.toFixed(2)}%` :
+                     unit === "bp" ? `${Math.round(v)}bp` :
+                     unit === "nfci" ? v.toFixed(2) :
+                     Math.abs(v) >= 100 ? v.toFixed(1) : v.toFixed(2);
+        endTags.push({
+          lx: xOf(dateToIdx.get(last[0])),
+          rawY,
+          y: rawY,
+          color: s.color,
+          text
+        });
+      });
+      if (endTags.length) {
+        endTags.sort((a, b) => a.rawY - b.rawY);
+        const tagH = 15;
+        const minGap = 16;
+        const minY = padT + tagH / 2;
+        const maxY = padT + plotH - tagH / 2;
+        for (let i = 0; i < endTags.length; i++) {
+          endTags[i].y = Math.max(minY, Math.min(maxY, endTags[i].y));
+          if (i > 0 && endTags[i].y - endTags[i - 1].y < minGap) {
+            endTags[i].y = endTags[i - 1].y + minGap;
+          }
+        }
+        if (endTags[endTags.length - 1].y > maxY) {
+          endTags[endTags.length - 1].y = maxY;
+          for (let i = endTags.length - 2; i >= 0; i--) {
+            if (endTags[i + 1].y - endTags[i].y < minGap) {
+              endTags[i].y = Math.max(minY, endTags[i + 1].y - minGap);
+            }
+          }
+        }
+        ctx.save();
+        ctx.font = "bold 10.5px ui-monospace, SFMono-Regular, Menlo, sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        const pillX = W - padR + 5;
+        const pillW = 50;
+        endTags.forEach(tag => {
+          if (Math.abs(tag.y - tag.rawY) > 1.5) {
+            ctx.strokeStyle = tag.color;
+            ctx.globalAlpha = 0.55;
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(tag.lx + 3, tag.rawY);
+            ctx.lineTo(pillX, tag.y);
+            ctx.stroke();
+            ctx.globalAlpha = 1;
+          }
+          const rx = pillX, ry = tag.y - tagH / 2, r = 3.5;
+          ctx.fillStyle = tag.color;
+          ctx.beginPath();
+          ctx.moveTo(rx + r, ry);
+          ctx.lineTo(rx + pillW - r, ry);
+          ctx.quadraticCurveTo(rx + pillW, ry, rx + pillW, ry + r);
+          ctx.lineTo(rx + pillW, ry + tagH - r);
+          ctx.quadraticCurveTo(rx + pillW, ry + tagH, rx + pillW - r, ry + tagH);
+          ctx.lineTo(rx + r, ry + tagH);
+          ctx.quadraticCurveTo(rx, ry + tagH, rx, ry + tagH - r);
+          ctx.lineTo(rx, ry + r);
+          ctx.quadraticCurveTo(rx, ry, rx + r, ry);
+          ctx.closePath();
+          ctx.fill();
+          ctx.fillStyle = "#ffffff";
+          ctx.fillText(tag.text, rx + pillW / 2, tag.y + 0.5);
+        });
+        ctx.restore();
+      }
+
       // Right-edge spread callout for EFFR vs UST 2Y chart
       if (isEffr2y) {
         const sEffr = chartCfg.series[0].data;
@@ -1605,7 +1684,7 @@
           const spreadBp = Math.round((v2y - vEffr) * 100);
           const yE = yLeft(vEffr);
           const y2 = yLeft(v2y);
-          const bx = W - padR + 8;
+          const bx = W - padR + 61;
 
           // Subtle vertical bracket connecting EFFR and 2Y end levels
           ctx.save();
