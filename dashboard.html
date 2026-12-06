@@ -303,6 +303,12 @@
       gap: 10px;
       margin-bottom: 14px;
     }
+    .metrics-strip.rates-grid-3x3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    @media (max-width: 720px) {
+      .metrics-strip.rates-grid-3x3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
     .metric-pill {
       background: var(--surface-soft);
       border: 1px solid var(--border);
@@ -2754,7 +2760,19 @@
       const container = document.getElementById("modules-container");
       container.innerHTML = "";
       MODULE_META.forEach(meta => {
-        const metrics = (d.modules && d.modules[meta.id]) || [];
+        let metrics = (d.modules && d.modules[meta.id]) || [];
+        if (meta.id === "rates") {
+          const ustCards = [];
+          (d.rates || []).forEach(r => {
+            ustCards.push({ ...r, unit: "%", delta_unit: "bp" });
+            if (r.name === "UST 10Y" && d.ust_20y && d.ust_20y.close !== undefined) {
+              ustCards.push({ ...d.ust_20y, unit: "%", delta_unit: "bp" });
+            }
+          });
+          const moveMetric = ((d.modules && d.modules.mbs) || []).find(m => m.name && m.name.includes("MOVE"));
+          if (moveMetric) ustCards.push(moveMetric);
+          metrics = [...ustCards, ...metrics];
+        }
         const chartCfg = d.charts && d.charts[meta.id];
         const comm = (d.commentary && d.commentary.modules && d.commentary.modules[meta.id]) || { headline: "", drivers: [], watchpoints: [] };
 
@@ -2796,52 +2814,8 @@
           `;
         }).join("");
 
-        let ratesPctHtml = "";
-        if (meta.id === "rates" && Array.isArray(d.rates) && d.rates.some(r => r.pct_5y !== undefined)) {
-          const orderedRates = [];
-          d.rates.forEach(r => {
-            orderedRates.push({ ...r, isMove: false });
-            if (r.name === "UST 10Y" && d.ust_20y && d.ust_20y.close !== undefined) {
-              orderedRates.push({ ...d.ust_20y, isMove: false });
-            }
-          });
-          const moveMetric = ((d.modules && d.modules.mbs) || []).find(m => m.name && m.name.includes("MOVE"));
-          if (moveMetric) {
-            orderedRates.push({
-              name: "MOVE 指数 (美债波动率)",
-              close: moveMetric.close,
-              w: moveMetric.w,
-              delta_unit: moveMetric.delta_unit || "pt",
-              pct_5y: moveMetric.pct_5y,
-              min_5y: moveMetric.min_5y,
-              max_5y: moveMetric.max_5y,
-              isMove: true
-            });
-          }
-          ratesPctHtml = `
-            <div class="rates-pct-strip">
-              ${orderedRates.map(r => {
-                const valStr = r.isMove ? Number(r.close).toFixed(2) : `${Number(r.close).toFixed(2)}%`;
-                const rng = (r.min_5y !== undefined && r.max_5y !== undefined)
-                  ? (r.isMove ? `${Number(r.min_5y).toFixed(2)}–${Number(r.max_5y).toFixed(2)}` : `${Number(r.min_5y).toFixed(2)}%–${Number(r.max_5y).toFixed(2)}%`)
-                  : "";
-                const wUnit = r.isMove ? (r.delta_unit || "pt") : "bp";
-                const wBadge = (r.w !== undefined && r.w !== null)
-                  ? `<span style="font-size:11px;font-weight:700;margin-left:6px;color:${deltaColor(r.w, "rate")}">周 ${fmtDelta(r.w, wUnit)}</span>`
-                  : "";
-                return `
-                  <div class="rates-pct-item">
-                    <div class="rp-top">
-                      <span>${escapeHtml(r.name)}</span>
-                      <span class="rp-val">${valStr}${wBadge}</span>
-                    </div>
-                    ${renderPctBar(r.pct_5y, rng)}
-                  </div>
-                `;
-              }).join("")}
-            </div>
-          `;
-        }
+        // All 9 rates metrics (UST 2Y/5Y/10Y/20Y/30Y + MOVE + 2s10s/TIPS/BEI) are unified in the 3x3 .metrics-strip above
+        const ratesPctHtml = "";
 
         let fedWatchHtml = "";
         if (meta.id === "fed" && d.commentary && d.commentary.fedwatch) {
@@ -3206,7 +3180,7 @@
               <button class="btn-light" data-export-png="${meta.id}">导出本模块 PNG</button>
             </div>
           </div>
-          <div class="metrics-strip">${metricsHtml}</div>
+          <div class="metrics-strip${meta.id === "rates" ? " rates-grid-3x3" : ""}">${metricsHtml}</div>
           ${ratesPctHtml}
           <div class="chart-box">
             <div class="chart-top">
