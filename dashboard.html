@@ -477,11 +477,22 @@
     .chart-legend {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 6px;
       font-size: 12px;
       color: var(--muted);
     }
-    .legend-item { display: inline-flex; align-items: center; gap: 5px; }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      user-select: none;
+      padding: 2px 6px;
+      border-radius: 6px;
+      transition: opacity .15s ease, background .15s ease;
+    }
+    .legend-item:hover { background: rgba(36, 79, 143, 0.08); color: var(--text); }
+    .legend-item.is-hidden { opacity: 0.38; text-decoration: line-through; }
     .legend-dot { width: 10px; height: 3px; border-radius: 2px; display: inline-block; }
     .chart-canvas-wrap {
       position: relative;
@@ -1221,6 +1232,7 @@
     }
 
     // ---------- SOFR Term Structure Curve Renderer ----------
+    const sofrCurveHidden = new Set();
     function drawSofrCurveChart(canvas, sc) {
       if (!canvas || !sc || !sc.latest_values) return;
       const dpr = window.devicePixelRatio || 2;
@@ -1239,8 +1251,19 @@
       const plotW = W - padL - padR;
       const plotH = H - padT - padB;
       const tenors = sc.tenors || [];
-      const allVals = [...(sc.latest_values || []), ...(sc.friday_values || [])].filter(v => v !== null && v !== undefined);
-      if (!allVals.length || tenors.length < 2) return;
+      const showLatest = !sofrCurveHidden.has("latest");
+      const showFriday = !sofrCurveHidden.has("friday") && sc.friday_values && sc.friday_values.some(v => v !== null) && sc.friday_date !== sc.latest_date;
+      const allVals = [
+        ...(showLatest ? (sc.latest_values || []) : []),
+        ...(showFriday ? (sc.friday_values || []) : [])
+      ].filter(v => v !== null && v !== undefined);
+      if (!allVals.length || tenors.length < 2) {
+        ctx.fillStyle = "#64748b";
+        ctx.font = "12px -apple-system, PingFang SC, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("已隐藏全部曲线，点击上方图例重新显示", W / 2, H / 2);
+        return;
+      }
 
       let mn = Math.min(...allVals), mx = Math.max(...allVals);
       const span = mx - mn || 0.2;
@@ -1282,8 +1305,7 @@
         ctx.fillText(text, x, y);
       }
 
-      // Draw Friday curve (dashed gray) if distinct from latest
-      const showFriday = sc.friday_values && sc.friday_values.some(v => v !== null) && sc.friday_date !== sc.latest_date;
+      // Draw Friday curve (dashed gray) if visible and distinct from latest
       if (showFriday) {
         ctx.save();
         ctx.strokeStyle = "#64748b";
@@ -1306,30 +1328,32 @@
         });
       }
 
-      // Draw Latest curve (solid blue)
-      ctx.strokeStyle = "#244f8f";
-      ctx.lineWidth = 2.6;
-      ctx.beginPath();
-      let started = false;
-      sc.latest_values.forEach((v, i) => {
-        if (v === null || v === undefined) return;
-        if (!started) { ctx.moveTo(xOf(i), yOf(v)); started = true; }
-        else ctx.lineTo(xOf(i), yOf(v));
-      });
-      ctx.stroke();
-
-      sc.latest_values.forEach((v, i) => {
-        if (v === null || v === undefined) return;
-        const x = xOf(i), y = yOf(v);
-        ctx.fillStyle = "#ffffff";
+      // Draw Latest curve (solid blue) if visible
+      if (showLatest) {
         ctx.strokeStyle = "#244f8f";
-        ctx.lineWidth = 2.4;
-        ctx.beginPath(); ctx.arc(x, y, 4.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-      });
+        ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        let started = false;
+        sc.latest_values.forEach((v, i) => {
+          if (v === null || v === undefined) return;
+          if (!started) { ctx.moveTo(xOf(i), yOf(v)); started = true; }
+          else ctx.lineTo(xOf(i), yOf(v));
+        });
+        ctx.stroke();
+
+        sc.latest_values.forEach((v, i) => {
+          if (v === null || v === undefined) return;
+          const x = xOf(i), y = yOf(v);
+          ctx.fillStyle = "#ffffff";
+          ctx.strokeStyle = "#244f8f";
+          ctx.lineWidth = 2.4;
+          ctx.beginPath(); ctx.arc(x, y, 4.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        });
+      }
 
       // Collision-free label placement per tenor
       tenors.forEach((_, i) => {
-        const vL = sc.latest_values[i];
+        const vL = showLatest ? sc.latest_values[i] : null;
         const vF = showFriday ? sc.friday_values[i] : null;
         const x = xOf(i);
         if (vL !== null && vL !== undefined && vF !== null && vF !== undefined) {
@@ -1345,6 +1369,8 @@
           }
         } else if (vL !== null && vL !== undefined) {
           drawValLabel(Number(vL).toFixed(2) + "%", x, yOf(vL) - 11, "#1f457e", true);
+        } else if (vF !== null && vF !== undefined) {
+          drawValLabel(Number(vF).toFixed(2) + "%", x, yOf(vF) - 11, "#64748b", false);
         }
       });
     }
@@ -1374,10 +1400,18 @@
     }
 
     // ---------- Canvas YTD / Multi-Year Chart Renderer ----------
-    function drawYtdChart(canvas, chartCfg, hoverX = null, state = null) {
-      const effectiveCfg = (state && state.startDate && state.endDate)
+    function getEffectiveChartCfg(chartCfg, state) {
+      let cfg = (state && state.startDate && state.endDate)
         ? sliceChartConfig(chartCfg, state.startDate, state.endDate)
         : chartCfg;
+      if (state && state.hiddenSet && state.hiddenSet.size) {
+        cfg = { ...cfg, series: (cfg.series || []).filter((_, idx) => !state.hiddenSet.has(idx)) };
+      }
+      return cfg;
+    }
+
+    function drawYtdChart(canvas, chartCfg, hoverX = null, state = null) {
+      const effectiveCfg = getEffectiveChartCfg(chartCfg, state);
       const dpr = window.devicePixelRatio || 2;
       const rect = canvas.getBoundingClientRect();
       const W = Math.max(rect.width || 800, 320);
@@ -1394,6 +1428,15 @@
       ctx.fillStyle = "#fcfdff";
       ctx.fillRect(0, 0, W, H);
 
+      if (!chartCfg.series || !chartCfg.series.length) {
+        ctx.fillStyle = "#64748b";
+        ctx.font = "12px -apple-system, PingFang SC, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("已隐藏全部指标，点击上方图例重新显示", W / 2, H / 2);
+        return null;
+      }
+
+      const hasLeft = chartCfg.series.some(s => s.axis !== "right");
       const hasRight = chartCfg.series.some(s => s.axis === "right");
       const isEffr2y = chartCfg.series.length === 2 && chartCfg.series[0].name === "EFFR" && chartCfg.series[1].name === "UST 2Y";
       const padL = 52, padR = hasRight ? 54 : (isEffr2y ? 96 : 18), padT = 14, padB = 28;
@@ -1444,15 +1487,17 @@
         ctx.lineTo(W - padR, y);
         ctx.stroke();
 
-        const lv = lMin + (lMax - lMin) * ratio;
-        ctx.fillStyle = "#5a6b82";
-        ctx.textAlign = "right";
-        const lLabel = chartCfg.left_unit === "ytd%" ? `${lv > 0 ? "+" : ""}${lv.toFixed(0)}%` :
-                       chartCfg.left_unit === "nfci" ? lv.toFixed(2) :
-                       chartCfg.left_unit === "%" ? lv.toFixed(2) + "%" :
-                       chartCfg.left_unit === "bp" ? Math.round(lv) :
-                       Math.abs(lv) >= 100 ? Math.round(lv) : lv.toFixed(1);
-        ctx.fillText(lLabel, padL - 6, y + 3.5);
+        if (hasLeft) {
+          const lv = lMin + (lMax - lMin) * ratio;
+          ctx.fillStyle = "#5a6b82";
+          ctx.textAlign = "right";
+          const lLabel = chartCfg.left_unit === "ytd%" ? `${lv > 0 ? "+" : ""}${lv.toFixed(0)}%` :
+                         chartCfg.left_unit === "nfci" ? lv.toFixed(2) :
+                         chartCfg.left_unit === "%" ? lv.toFixed(2) + "%" :
+                         chartCfg.left_unit === "bp" ? Math.round(lv) :
+                         Math.abs(lv) >= 100 ? Math.round(lv) : lv.toFixed(1);
+          ctx.fillText(lLabel, padL - 6, y + 3.5);
+        }
 
         if (hasRight) {
           const rv = rMin + (rMax - rMin) * ratio;
@@ -1635,9 +1680,7 @@
     function bindChartHover(modId, canvas, tooltip, chartCfg) {
       canvas.onmousemove = e => {
         const st = chartStates[modId];
-        const effectiveCfg = (st && st.startDate && st.endDate)
-          ? sliceChartConfig(chartCfg, st.startDate, st.endDate)
-          : chartCfg;
+        const effectiveCfg = getEffectiveChartCfg(chartCfg, st);
         const rect = canvas.getBoundingClientRect();
         const hx = e.clientX - rect.left;
         const dpr = window.devicePixelRatio || 2;
@@ -2809,7 +2852,7 @@
               <div class="chart-box" style="margin-top:2px;">
                 <div class="chart-top">
                   <div class="chart-title">${escapeHtml(mvChart.title)}</div>
-                  <div class="chart-legend">${mvChart.series.map(s => `<span class="legend-item"><span class="legend-dot" style="background:${s.color}"></span>${escapeHtml(s.name)}</span>`).join("")}</div>
+                  <div class="chart-legend">${mvChart.series.map((s, idx) => `<span class="legend-item" data-chart-toggle="move" data-series-idx="${idx}" title="点击隐藏/显示该指标"><span class="legend-dot" style="background:${s.color}"></span>${escapeHtml(s.name)}</span>`).join("")}</div>
                 </div>
                 <div class="chart-canvas-wrap" style="height:205px;">
                   <canvas class="ytd-canvas" id="canvas-move"></canvas>
@@ -2882,8 +2925,8 @@
               <div class="chart-top">
                 <div class="chart-title">${escapeHtml(sc.title)}</div>
                 <div class="chart-legend">
-                  <span class="legend-item"><span class="legend-dot" style="background:#244f8f"></span>最新定盘 (${escapeHtml(sc.latest_date)})</span>
-                  ${showFri ? `<span class="legend-item"><span class="legend-dot" style="background:#64748b"></span>上周五收盘 (${escapeHtml(sc.friday_date)})</span>` : ""}
+                  <span class="legend-item${sofrCurveHidden.has("latest") ? " is-hidden" : ""}" data-sofr-toggle="latest" title="点击隐藏/显示该曲线"><span class="legend-dot" style="background:#244f8f"></span>最新定盘 (${escapeHtml(sc.latest_date)})</span>
+                  ${showFri ? `<span class="legend-item${sofrCurveHidden.has("friday") ? " is-hidden" : ""}" data-sofr-toggle="friday" title="点击隐藏/显示该曲线"><span class="legend-dot" style="background:#64748b"></span>上周五收盘 (${escapeHtml(sc.friday_date)})</span>` : ""}
                 </div>
               </div>
               <div class="chart-canvas-wrap" style="height:200px;">
@@ -2893,8 +2936,8 @@
           `;
         }
 
-        const legendHtml = chartCfg ? chartCfg.series.map(s =>
-          `<span class="legend-item"><span class="legend-dot" style="background:${s.color}"></span>${escapeHtml(s.name)}</span>`
+        const legendHtml = chartCfg ? chartCfg.series.map((s, idx) =>
+          `<span class="legend-item" data-chart-toggle="${meta.id}" data-series-idx="${idx}" title="点击隐藏/显示该指标"><span class="legend-dot" style="background:${s.color}"></span>${escapeHtml(s.name)}</span>`
         ).join("") : "";
 
         // Fed Watch Part 2 (Fed Speak Tracker Table) & Part 3 (Financial Conditions NFCI)
@@ -3015,7 +3058,7 @@
                 <div class="chart-box" style="margin-bottom:4px;">
                   <div class="chart-top">
                     <div class="chart-title">${escapeHtml(nfChart.title)}</div>
-                    <div class="chart-legend"><span class="legend-item"><span class="legend-dot" style="background:${escapeHtml((nfChart.series[0] && nfChart.series[0].color) || "#2c5b9c")}"></span>NFCI 金融条件指数（虚线 0.00 为松紧分界：下松上紧）</span></div>
+                    <div class="chart-legend"><span class="legend-item" data-chart-toggle="nfci" data-series-idx="0" title="点击隐藏/显示该指标"><span class="legend-dot" style="background:${escapeHtml((nfChart.series[0] && nfChart.series[0].color) || "#2c5b9c")}"></span>NFCI 金融条件指数（虚线 0.00 为松紧分界：下松上紧）</span></div>
                   </div>
                   <div class="chart-canvas-wrap" style="height:195px;">
                     <canvas class="ytd-canvas" id="canvas-nfci"></canvas>
@@ -3173,7 +3216,7 @@
         if (chartCfg) {
           const canvas = sec.querySelector(`#canvas-${meta.id}`);
           const tip = sec.querySelector(`#tip-${meta.id}`);
-          chartStates[meta.id] = { canvas, tip, cfg: chartCfg, startDate: null, endDate: null };
+          chartStates[meta.id] = { canvas, tip, cfg: chartCfg, startDate: null, endDate: null, hiddenSet: new Set() };
           bindChartHover(meta.id, canvas, tip, chartCfg);
           initRangeSlider(meta.id, sec, chartCfg);
         }
@@ -3181,7 +3224,7 @@
           const nfCanvas = sec.querySelector("#canvas-nfci");
           const nfTip = sec.querySelector("#tip-nfci");
           if (nfCanvas && nfTip) {
-            chartStates["nfci"] = { canvas: nfCanvas, tip: nfTip, cfg: d.charts.nfci, startDate: null, endDate: null };
+            chartStates["nfci"] = { canvas: nfCanvas, tip: nfTip, cfg: d.charts.nfci, startDate: null, endDate: null, hiddenSet: new Set() };
             bindChartHover("nfci", nfCanvas, nfTip, d.charts.nfci);
             initRangeSlider("nfci", sec, d.charts.nfci);
           }
@@ -3190,11 +3233,44 @@
           const mvCanvas = sec.querySelector("#canvas-move");
           const mvTip = sec.querySelector("#tip-move");
           if (mvCanvas && mvTip) {
-            chartStates["move"] = { canvas: mvCanvas, tip: mvTip, cfg: d.charts.move, startDate: null, endDate: null };
+            chartStates["move"] = { canvas: mvCanvas, tip: mvTip, cfg: d.charts.move, startDate: null, endDate: null, hiddenSet: new Set() };
             bindChartHover("move", mvCanvas, mvTip, d.charts.move);
             initRangeSlider("move", sec, d.charts.move);
           }
         }
+
+        // Clickable legend toggle for all time-series charts & SOFR curve in this module
+        sec.querySelectorAll("[data-chart-toggle]").forEach(el => {
+          el.addEventListener("click", () => {
+            const cid = el.dataset.chartToggle;
+            const sIdx = Number(el.dataset.seriesIdx);
+            const st = chartStates[cid];
+            if (!st) return;
+            if (st.hiddenSet.has(sIdx)) {
+              st.hiddenSet.delete(sIdx);
+              el.classList.remove("is-hidden");
+            } else {
+              st.hiddenSet.add(sIdx);
+              el.classList.add("is-hidden");
+            }
+            drawYtdChart(st.canvas, st.cfg, null, st);
+          });
+        });
+        sec.querySelectorAll("[data-sofr-toggle]").forEach(el => {
+          el.addEventListener("click", () => {
+            const key = el.dataset.sofrToggle;
+            if (sofrCurveHidden.has(key)) {
+              sofrCurveHidden.delete(key);
+              el.classList.remove("is-hidden");
+            } else {
+              sofrCurveHidden.add(key);
+              el.classList.add("is-hidden");
+            }
+            if (activeData && activeData.sofr_curve) {
+              drawSofrCurveChart(sec.querySelector("#canvas-sofr-curve"), activeData.sofr_curve);
+            }
+          });
+        });
 
         sec.querySelector(`[data-copy-md="${meta.id}"]`).addEventListener("click", async () => {
           try {
