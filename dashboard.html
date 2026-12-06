@@ -387,13 +387,13 @@
     }
     .rates-pct-strip {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px 14px;
       background: #f0f5fc;
       border: 1px solid #c9dbf2;
       border-radius: 9px;
-      padding: 10px 14px;
-      margin: -4px 0 14px;
+      padding: 12px 14px;
+      margin: 0 0 14px;
     }
     .rates-pct-item .rp-top {
       display: flex;
@@ -2798,17 +2798,42 @@
 
         let ratesPctHtml = "";
         if (meta.id === "rates" && Array.isArray(d.rates) && d.rates.some(r => r.pct_5y !== undefined)) {
+          const orderedRates = [];
+          d.rates.forEach(r => {
+            orderedRates.push({ ...r, isMove: false });
+            if (r.name === "UST 10Y" && d.ust_20y && d.ust_20y.close !== undefined) {
+              orderedRates.push({ ...d.ust_20y, isMove: false });
+            }
+          });
+          const moveMetric = ((d.modules && d.modules.mbs) || []).find(m => m.name && m.name.includes("MOVE"));
+          if (moveMetric) {
+            orderedRates.push({
+              name: "MOVE 指数 (美债波动率)",
+              close: moveMetric.close,
+              w: moveMetric.w,
+              delta_unit: moveMetric.delta_unit || "pt",
+              pct_5y: moveMetric.pct_5y,
+              min_5y: moveMetric.min_5y,
+              max_5y: moveMetric.max_5y,
+              isMove: true
+            });
+          }
           ratesPctHtml = `
             <div class="rates-pct-strip">
-              ${d.rates.map(r => {
+              ${orderedRates.map(r => {
+                const valStr = r.isMove ? Number(r.close).toFixed(2) : `${Number(r.close).toFixed(2)}%`;
                 const rng = (r.min_5y !== undefined && r.max_5y !== undefined)
-                  ? `${Number(r.min_5y).toFixed(2)}%–${Number(r.max_5y).toFixed(2)}%`
+                  ? (r.isMove ? `${Number(r.min_5y).toFixed(2)}–${Number(r.max_5y).toFixed(2)}` : `${Number(r.min_5y).toFixed(2)}%–${Number(r.max_5y).toFixed(2)}%`)
+                  : "";
+                const wUnit = r.isMove ? (r.delta_unit || "pt") : "bp";
+                const wBadge = (r.w !== undefined && r.w !== null)
+                  ? `<span style="font-size:11px;font-weight:700;margin-left:6px;color:${deltaColor(r.w, "rate")}">周 ${fmtDelta(r.w, wUnit)}</span>`
                   : "";
                 return `
                   <div class="rates-pct-item">
                     <div class="rp-top">
                       <span>${escapeHtml(r.name)}</span>
-                      <span class="rp-val">${Number(r.close).toFixed(2)}%</span>
+                      <span class="rp-val">${valStr}${wBadge}</span>
                     </div>
                     ${renderPctBar(r.pct_5y, rng)}
                   </div>
@@ -3182,6 +3207,7 @@
             </div>
           </div>
           <div class="metrics-strip">${metricsHtml}</div>
+          ${ratesPctHtml}
           <div class="chart-box">
             <div class="chart-top">
               <div class="chart-title">${chartCfg ? escapeHtml(chartCfg.title) : ""}</div>
@@ -3194,7 +3220,6 @@
             ${rangeSliderHtml}
           </div>
           ${fedWatchHtml}
-          ${ratesPctHtml}
           ${sofrCurveHtml}
           ${mbsExtraHtml}
           ${creditLtHtml}
